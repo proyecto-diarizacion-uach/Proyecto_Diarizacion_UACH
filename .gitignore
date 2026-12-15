@@ -6,3 +6,6 @@ modelos/*.part
 .venv/
 .DS_Store
 ~$*.xlsx
+data/callhome_spa/
+evaluacion/resultados_callhome/predicciones/
+evaluacion/resultados_callhome_ayuda/predicciones/

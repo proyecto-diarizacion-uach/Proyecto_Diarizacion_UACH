@@ -66,7 +66,7 @@ function renderTransitions(data) {
   const matrix = data.transiciones || {};
   if (speakerNames.length < 2) { node.append(element('p', 'Se necesitan al menos dos voces para ver la alternancia.', 'subtle')); return; }
   const max = Math.max(1, ...speakerNames.flatMap(a => speakerNames.map(b => (matrix[a] || {})[b] || 0)));
-  const table = element('table', undefined, 'matrix'), head = element('tr'); head.append(element('th', 'De ↓ · A →'));
+  const table = element('table', undefined, 'matrix'), head = element('tr'); head.append(element('th', 'De (fila) · A (columna)'));
   for (const name of speakerNames) { const th = element('th'); th.append(nameLabel(name)); head.append(th); }
   { const thead = element('thead'); thead.append(head); table.append(thead); }
   const body = element('tbody');
@@ -163,7 +163,7 @@ function render(data) {
   report = data; speakerNames = Object.keys(data.hablantes);
   $('result-file').textContent = `${data.nombre_archivo} · ${data.hablantes_solicitados === null ? 'Cantidad estimada automáticamente' : `Cantidad indicada: ${data.hablantes_solicitados}`}`;
   renderStats(data); renderDonut(data); renderSpeakers(data); renderComposition(data);
-  $('warnings-list').replaceChildren(...data.advertencias.map(message => element('li', `⚠ ${message}`)));
+  $('warnings-list').replaceChildren(...data.advertencias.map(message => element('li', message)));
   $('segment-filter').replaceChildren(element('option', 'Todos los hablantes'), ...speakerNames.map(name => { const option = element('option', name); option.value = name; return option; }));
   $('segment-filter').firstChild.value = '';
   applySegmentFilter();

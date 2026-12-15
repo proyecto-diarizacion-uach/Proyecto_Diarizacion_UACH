@@ -47,8 +47,8 @@ function chooseSource(mode) {
     $(id).setAttribute('aria-pressed', String(active));
   }
   $('source-description').textContent = mode === 'upload'
-    ? 'Sube un audio o grábalo ahora para comenzar el análisis.'
-    : 'Graba tu voz con el micrófono de tu equipo.';
+    ? 'Sube un archivo de audio o graba uno.'
+    : 'Graba con el micrófono de tu equipo.';
   if (mode === 'record') {
     $('record-prompt').textContent = 'Presiona para grabar';
     $('record-hint').textContent = 'Se usará el micrófono de tu equipo · el navegador pedirá permiso.';
@@ -79,9 +79,9 @@ function recordingUI(state) {
   $('record-active').hidden = !active;
   $('record-panel').classList.toggle('is-paused', state === 'paused');
   $('record-status').classList.toggle('paused', state === 'paused');
-  $('record-status').textContent = state === 'paused' ? 'Ⅱ EN PAUSA' : state === 'finishing' ? 'PREPARANDO AUDIO…' : '● GRABANDO';
-  $('pause-record').textContent = state === 'paused' ? '♩ Reanudar' : 'Ⅱ Pausar';
-  $('stop-record').textContent = state === 'paused' ? '■ Terminar' : '■ Detener';
+  $('record-status').textContent = state === 'paused' ? 'EN PAUSA' : state === 'finishing' ? 'PREPARANDO AUDIO…' : 'GRABANDO';
+  $('pause-record').textContent = state === 'paused' ? 'Reanudar' : 'Pausar';
+  $('stop-record').textContent = state === 'paused' ? 'Terminar' : 'Detener';
   $('pause-record').disabled = state === 'finishing';
   $('stop-record').disabled = state === 'finishing';
   if (state === 'recording') $('source-description').textContent = 'Hablando… puedes pausar o detener cuando quieras.';

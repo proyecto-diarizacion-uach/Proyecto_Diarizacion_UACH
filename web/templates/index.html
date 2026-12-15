@@ -3,81 +3,299 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172d2a">
-  <title>Voces · Diarización de audio</title>
+  <meta name="theme-color" content="#143829">
+  <title>dIArizat.io · Diarización de audio</title>
+  <meta name="description" content="dIArizat.io: diarización de audio local. Descubre quién habla y cuándo en una conversación.">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo-blanco.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
   <script src="{{ url_for('static', filename='controles.js') }}" defer></script>
   <script src="{{ url_for('static', filename='resultados.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='landing.js') }}" defer></script>
 </head>
-<body>
-  <header class="topbar"><a class="brand" href="/" aria-label="Voces, inicio"><span class="brand-icon" aria-hidden="true">ııı</span> voces<span class="brand-dot">.</span></a><span class="local-badge"><i></i> Procesamiento local</span></header>
+<body class="landing">
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="nav wrap">
+    <a class="logo" href="#inicio" aria-label="dIArizat.io, inicio">
+      <img class="logo-img" src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="60" height="34">
+      <span class="logo-text">dIArizat.io</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#abstract" class="pill">Abstract</a>
+      <a href="#como-funciona" class="pill">Cómo funciona</a>
+      <a href="#evaluacion" class="pill">Evaluación</a>
+      <a href="#autores" class="pill">Autores</a>
+    </nav>
+    <a href="#app" class="btn btn-verde">Probar <svg class="ico-btn" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+  </header>
+
   <main>
-    <section class="intro">
-      <div><p class="eyebrow">ESCUCHAR · DISTINGUIR · ENTENDER</p><h1>Cada voz tiene<br>su lugar.</h1><p class="lead">Descubre quién habla, cuándo interviene y cuánto participa. Empieza con una grabación.</p></div>
-      <div class="sound-art" aria-hidden="true"><div class="orbit"></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>UNA CONVERSACIÓN, MUCHAS VOCES</span></div>
-    </section>
-    <section class="panel upload-panel" aria-labelledby="upload-title">
-      <div class="section-title"><span class="step">01</span><div><h2 id="upload-title">Tu grabación</h2><p id="source-description">Sube un audio o grábalo ahora para comenzar el análisis.</p></div><span class="tag">SOLO AUDIO</span></div>
-      <form id="audio-form" data-max-mb="{{ max_mb }}">
-        <div class="source-tabs" role="group" aria-label="Origen del audio">
-          <button type="button" id="upload-tab" class="source-tab active" aria-pressed="true">↥ <span>Subir archivo</span></button>
-          <button type="button" id="record-tab" class="source-tab" aria-pressed="false">♩ <span>Grabar ahora</span></button>
+    <!-- PORTADA: a la izquierda el degradado con ondas sonoras, a la derecha la foto -->
+    <section id="inicio" class="hero">
+      <div class="hero-izq">
+        <div class="hero-texto">
+          <h1 class="hero-titulo">dIArizat.io</h1>
+          <p class="typewriter" aria-label="Quién habla, cuándo y cuánto."><span id="tipeo" aria-hidden="true"></span><span class="cursor" aria-hidden="true"></span></p>
+          <p class="hero-bajada">Software de diarización que separa las voces de una grabación y muestra los resultados en un dashboard: turnos, línea de tiempo y participación de cada hablante.</p>
+          <a href="#app" class="btn btn-crema">Prueba dIArizat.io <svg class="ico-btn" aria-hidden="true"><use href="#i-flecha"/></svg></a>
         </div>
-        <label class="dropzone" id="dropzone" for="audio-input">
-          <span class="upload-icon" aria-hidden="true">↥</span><strong id="file-title">Arrastra tu audio aquí</strong><span id="file-subtitle">o <u>selecciona un archivo de tu equipo</u></span>
-          <small>MP3, M4A, WAV, OGG, FLAC y más · Hasta {{ max_mb }} MB</small>
-          <input type="file" id="audio-input" name="audio" accept="{{ formatos }}" aria-label="Seleccionar archivo de audio">
-        </label>
-        <div id="record-panel" class="record-panel" hidden>
-          <div id="record-idle" class="record-idle">
-            <button type="button" id="start-record" class="record-orb" aria-label="Empezar a grabar"><span aria-hidden="true"></span></button>
-            <strong id="record-prompt">Presiona para grabar</strong>
-            <p id="record-hint">Se usará el micrófono de tu equipo · el navegador pedirá permiso.</p>
-          </div>
-          <div id="record-active" class="record-active" hidden>
-            <span id="record-status" class="record-status" role="status">● GRABANDO</span>
-            <strong id="record-timer" class="record-timer">00:00.0</strong>
-            <div id="record-wave" class="record-wave" aria-hidden="true"></div>
-            <div class="record-actions"><button type="button" id="pause-record" class="record-pause">Ⅱ Pausar</button><button type="button" id="stop-record" class="record-stop">■ Detener</button></div>
-          </div>
-        </div>
-        <audio id="preview" controls hidden aria-label="Escuchar audio seleccionado"></audio>
-        <div class="speaker-option"><p class="speaker-title">¿Cuántos hablantes hay? <span>(opcional)</span></p>
-          <div class="speaker-choices" role="group" aria-label="Cantidad de hablantes">
-            <button type="button" class="speaker-choice selected" data-speakers="auto" aria-pressed="true">✦ Automático</button><span class="choice-divider" aria-hidden="true"></span>
-            <button type="button" class="speaker-choice" data-speakers="1" aria-pressed="false">1</button><button type="button" class="speaker-choice" data-speakers="2" aria-pressed="false">2</button><button type="button" class="speaker-choice" data-speakers="3" aria-pressed="false">3</button><button type="button" class="speaker-choice" data-speakers="4" aria-pressed="false">4</button><button type="button" class="speaker-choice" data-speakers="5" aria-pressed="false">5</button><button type="button" class="speaker-choice" data-speakers="6" aria-pressed="false">6</button><button type="button" class="speaker-choice" data-speakers="other" aria-pressed="false">Otro…</button>
-            <input id="num-speakers" type="text" inputmode="numeric" pattern="[1-9][0-9]*" autocomplete="off" placeholder="Número" aria-label="Otra cantidad de hablantes" aria-describedby="speaker-help" hidden>
-          </div>
-          <p id="speaker-help" class="speaker-help">Déjalo en Automático si no lo sabes; el programa estimará la cantidad.</p>
-        </div>
-        <div class="form-bottom"><p><span aria-hidden="true">↳</span> El análisis se realiza en tu equipo.<br><span class="subtle">La copia de trabajo se elimina al terminar.</span></p><button type="submit" id="analyze" disabled>Diarizar audio <span aria-hidden="true">↗</span></button></div>
-      </form>
-      <div id="progress" class="progress" hidden role="status"><span class="spinner" aria-hidden="true"></span><div><strong>Estamos distinguiendo las voces…</strong><p id="elapsed">Puede tardar según la duración del audio. Mantén esta página abierta.</p></div></div>
-      <p id="error" class="error" role="alert" hidden></p>
-    </section>
-    <section id="empty-results" class="empty-results"><span aria-hidden="true">≋</span><h2>De audio a conversación</h2><p>Los hablantes, sus tiempos y los detalles aparecerán aquí.</p></section>
-    <section id="results" hidden aria-labelledby="results-title" tabindex="-1">
-      <div class="results-heading"><div><p class="eyebrow">02 / ANÁLISIS COMPLETADO</p><h2 id="results-title">Las voces de tu audio</h2><p id="result-file"></p></div><div class="actions"><button id="download-csv" class="secondary" type="button">Turnos en CSV ↓</button><button id="download" class="secondary" type="button">Descargar JSON ↓</button></div></div>
-      <div class="stats" id="stats"></div>
-      <div class="player" id="player" hidden aria-live="polite"><button type="button" id="player-stop" class="play-button" aria-label="Detener reproducción">■</button><div class="player-info"><strong id="player-title">Reproduciendo</strong><span id="player-range"></span></div><div class="player-bar" aria-hidden="true"><span id="player-progress"></span></div></div>
-      <p id="player-error" class="error" role="alert" hidden></p>
-      <div class="grid-2">
-        <div class="panel participation"><div class="section-title"><div><h3>Participación por hablante</h3><p>Porcentaje sobre el tiempo de voz atribuido. Pulsa ▶ para escuchar solo a esa voz.</p></div></div><div class="participation-body"><div id="donut" class="donut" role="img" aria-label="Gráfico de participación por hablante"></div><div id="speakers"></div></div></div>
-        <div class="panel"><div class="section-title"><div><h3>Composición del audio</h3><p>Voz atribuida, voz descartada por ser muy breve y silencio.</p></div></div><div id="composition" class="composition"></div></div>
+        <canvas id="ondas" class="ondas" aria-hidden="true"></canvas>
       </div>
-      <div class="panel timeline-panel"><div class="section-title"><div><h3>Línea de tiempo</h3><p>Quién habla en cada momento. Pulsa un tramo para reproducirlo; pulsa el fondo para saltar a ese instante.</p></div></div><div id="timeline" class="chart"></div><div id="legend" class="legend" aria-hidden="true"></div></div>
-      <div class="panel"><div class="section-title"><div><h3>Actividad a lo largo del audio</h3><p id="activity-caption">Segundos de voz de cada hablante por tramo.</p></div></div><div id="activity" class="chart"></div></div>
-      <div class="grid-2">
-        <div class="panel"><div class="section-title"><div><h3>Dinámica de los turnos</h3><p>Cuántas veces interviene cada voz y cuánto duran sus turnos.</p></div></div><div id="turns" class="turns"></div></div>
-        <div class="panel"><div class="section-title"><div><h3>Quién habla después de quién</h3><p>Número de veces que una voz toma la palabra tras otra.</p></div></div><div id="transitions" class="transitions"></div></div>
+      <figure class="hero-der">
+        <img src="{{ url_for('static', filename='img/conversacion.jpg') }}" alt="Un grupo de personas conversando sentadas en círculo" width="1100" height="1375">
+      </figure>
+    </section>
+
+    <!-- DASHBOARDS DE EJEMPLO -->
+    <section class="panel-full panel-verde">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 data-reveal>Así se ven los resultados</h2>
+          <p data-reveal>Ejemplo con una conversación de tres personas. Los datos son inventados.</p>
+        </div>
+        <div class="mockups" data-stagger>
+          <article class="card mock mock-ancha">
+            <div class="mock-head"><strong>Línea de tiempo</strong><span>00:00 – 02:30</span></div>
+            <div class="mini-timeline" aria-hidden="true">
+              <div class="lane"><b>Ana</b><div class="track"><i style="left:2%;width:18%"></i><i style="left:44%;width:12%"></i><i style="left:78%;width:16%"></i></div></div>
+              <div class="lane"><b>Luis</b><div class="track"><i class="c2" style="left:22%;width:20%"></i><i class="c2" style="left:60%;width:8%"></i></div></div>
+              <div class="lane"><b>Sofía</b><div class="track"><i class="c3" style="left:57%;width:3%"></i><i class="c3" style="left:69%;width:8%"></i><i class="c3" style="left:95%;width:4%"></i></div></div>
+            </div>
+            <div class="mock-wave" id="mock-wave" aria-hidden="true"></div>
+            <div class="mock-player"><span class="sol" aria-hidden="true"></span><span class="play-dot" aria-hidden="true"></span><span>Luis, turno 14 · 01:12 – 01:19</span></div>
+          </article>
+          <article class="card mock">
+            <div class="mock-head"><strong>Participación</strong><span>3 voces</span></div>
+            <div class="donut-row">
+              <svg viewBox="0 0 42 42" class="mini-donut" aria-hidden="true">
+                <circle r="15.9" cx="21" cy="21" fill="none" stroke="#e6dfd0" stroke-width="7"/>
+                <circle r="15.9" cx="21" cy="21" fill="none" stroke="#143829" stroke-width="7" stroke-dasharray="46 54" stroke-dashoffset="0"/>
+                <circle r="15.9" cx="21" cy="21" fill="none" stroke="#E9972D" stroke-width="7" stroke-dasharray="34 66" stroke-dashoffset="-46"/>
+                <circle r="15.9" cx="21" cy="21" fill="none" stroke="#A0361B" stroke-width="7" stroke-dasharray="20 80" stroke-dashoffset="-80"/>
+              </svg>
+              <ul class="legend-mini">
+                <li><i style="background:#143829"></i>Ana <b>46 %</b></li>
+                <li><i style="background:#E9972D"></i>Luis <b>34 %</b></li>
+                <li><i style="background:#A0361B"></i>Sofía <b>20 %</b></li>
+              </ul>
+            </div>
+          </article>
+          <article class="card mock">
+            <div class="mock-head"><strong>Turnos</strong><span>128 en total</span></div>
+            <div class="turn-bars" aria-hidden="true">
+              <div><span>Ana</span><div class="tb"><i style="width:78%"></i></div><b>52</b></div>
+              <div><span>Luis</span><div class="tb"><i class="c2" style="width:62%"></i></div><b>44</b></div>
+              <div><span>Sofía</span><div class="tb"><i class="c3" style="width:40%"></i></div><b>32</b></div>
+            </div>
+            <p class="mock-foot">Duración media: <b>3,4 s</b></p>
+          </article>
+          <article class="card mock">
+            <div class="mock-head"><strong>Grabar</strong><span class="rec-label"><i class="rec" aria-hidden="true"></i>00:42</span></div>
+            <div class="rec-art"><span class="sol grande" aria-hidden="true"></span><div class="live-bars" id="live-bars" aria-hidden="true"></div></div>
+            <p class="mock-foot">También se puede grabar desde el micrófono.</p>
+          </article>
+        </div>
       </div>
-      <aside class="warnings" aria-labelledby="warnings-title"><h3 id="warnings-title">Ten en cuenta estas limitaciones</h3><ul id="warnings-list"></ul></aside>
-      <details class="panel segments" open><summary>Ver los turnos de habla <span id="segment-count"></span></summary><div class="segments-tools"><label for="segment-filter">Mostrar</label><select id="segment-filter"><option value="">Todos los hablantes</option></select><span class="subtle">Pulsa ▶ en un turno para escuchar solo ese tramo.</span></div><div class="table-scroll"><table><thead><tr><th scope="col"><span class="visually-hidden">Reproducir</span></th><th scope="col">#</th><th scope="col">Hablante</th><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Duración</th></tr></thead><tbody id="segments-body"></tbody></table></div><button class="secondary" id="more" type="button" hidden>Mostrar más turnos</button></details>
-      <details class="panel diagnostics"><summary>Detalles técnicos del conteo</summary><div id="diagnostics" class="diagnostics-body"></div></details>
-      <p class="method" id="method"></p>
+    </section>
+
+    <!-- ABSTRACT -->
+    <section id="abstract" class="seccion wrap abstract">
+      <div>
+        <h2 data-reveal>Abstract</h2>
+        <div class="abstract-body" data-reveal>
+          <p>La diarización consiste en determinar quién habló y cuándo en una grabación con varias personas. Este proyecto implementa un sistema que funciona sin conexión y sin enviar el audio a servicios externos. El audio se decodifica a 16 kHz en un solo canal. Un detector de actividad de voz (WebRTC VAD) separa el habla del silencio en marcos de 30 ms. Cada tramo de voz se divide en ventanas de hasta 3,2 segundos y se representa con un vector de 192 dimensiones calculado por el modelo ERes2Net (3D-Speaker) mediante sherpa-onnx.</p>
+          <p>Los vectores se agrupan con agrupamiento jerárquico por distancia coseno. La cantidad de hablantes se estima con un umbral adaptativo o la indica el usuario. Las ventanas demasiado cortas se asignan a la voz más parecida. Finalmente, las etiquetas se cruzan con la detección de voz para obtener los turnos, la participación de cada hablante, las transiciones entre hablantes y advertencias sobre el conteo.</p>
+          <p>En 50 llamadas telefónicas del corpus CallHome Spanish el sistema obtiene un DER (porcentaje de error) de 33,39 % en modo automático y de 18,88 % cuando se le indica la cantidad de hablantes. La mayor parte del error viene de estimar mal el número de hablantes.</p>
+        </div>
+        <p class="keywords"><b>Palabras clave:</b> diarización de hablantes, ERes2Net, detección de actividad de voz, agrupamiento jerárquico, DER</p>
+      </div>
+      <img class="abstract-img" src="{{ url_for('static', filename='img/arcos.jpg') }}" alt="" width="414" height="736" loading="lazy">
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" class="panel-full panel-papel-oscuro">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 data-reveal>Cómo funciona</h2>
+          <p data-reveal>El programa procesa el audio en cinco pasos.</p>
+        </div>
+        <ol class="pipeline" data-stagger>
+          <li class="card etapa">
+            <span class="num">01</span>
+            <svg class="etapa-ico" viewBox="0 0 64 32" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M2 16h8l3-9 4 18 4-24 4 24 4-15 3 6h28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Decodificación</h3>
+            <p>FFmpeg convierte el archivo (MP3, M4A, OGG...) a mono de 16 kHz.</p>
+          </li>
+          <li class="card etapa">
+            <span class="num">02</span>
+            <svg class="etapa-ico" viewBox="0 0 64 32" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect x="2" y="9" width="14" height="14" rx="2" fill="currentColor"/><rect x="20" y="9" width="6" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="30" y="9" width="18" height="14" rx="2" fill="currentColor"/><rect x="52" y="9" width="10" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <h3>Detección de voz</h3>
+            <p>WebRTC VAD marca cada 30 ms si hay habla o silencio y une las pausas cortas.</p>
+          </li>
+          <li class="card etapa">
+            <span class="num">03</span>
+            <svg class="etapa-ico" viewBox="0 0 64 32" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="currentColor"><rect x="4" y="12" width="3" height="8" rx="1.5"/><rect x="10" y="6" width="3" height="20" rx="1.5"/><rect x="16" y="10" width="3" height="12" rx="1.5"/><rect x="22" y="3" width="3" height="26" rx="1.5"/><rect x="28" y="9" width="3" height="14" rx="1.5"/></g><path d="M38 16h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="2"><rect x="52" y="4" width="9" height="24" rx="2"/></g></svg>
+            <h3>Huella vocal</h3>
+            <p>ERes2Net resume cada ventana de hasta 3,2 s en un vector de 192 números.</p>
+          </li>
+          <li class="card etapa">
+            <span class="num">04</span>
+            <svg class="etapa-ico" viewBox="0 0 64 32" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="10" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="8" cy="20" r="3"/><circle cx="32" cy="8" r="3" opacity=".55"/><circle cx="37" cy="13" r="3" opacity=".55"/><circle cx="52" cy="20" r="3" opacity=".3"/><circle cx="57" cy="25" r="3" opacity=".3"/><circle cx="50" cy="26" r="3" opacity=".3"/></g></svg>
+            <h3>Agrupamiento</h3>
+            <p>Los vectores parecidos se agrupan por distancia coseno. Cada grupo es una voz.</p>
+          </li>
+          <li class="card etapa">
+            <span class="num">05</span>
+            <svg class="etapa-ico" viewBox="0 0 64 32" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="currentColor"><rect x="2" y="5" width="18" height="6" rx="3"/><rect x="34" y="5" width="12" height="6" rx="3"/><rect x="20" y="14" width="14" height="6" rx="3" opacity=".55"/><rect x="46" y="14" width="16" height="6" rx="3" opacity=".55"/><rect x="10" y="23" width="10" height="6" rx="3" opacity=".3"/></g></svg>
+            <h3>Turnos</h3>
+            <p>Se arma la línea de tiempo con quién habló en cada momento y las estadísticas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- EVALUACIÓN -->
+    <section id="evaluacion" class="panel-full panel-degradado">
+      <div class="wrap eval">
+        <div class="card eval-texto">
+          <h2 data-reveal>Evaluación</h2>
+          <p data-reveal>Probamos el sistema con 50 llamadas telefónicas en español del corpus CallHome, anotadas a mano. Medimos el DER (tasa de error de diarización) dejando que el sistema adivine la cantidad de hablantes y diciéndosela. Mientras más bajo, mejor.</p>
+          <p class="nota" data-reveal>Collar de 0,25 s; el habla superpuesta no se cuenta. Datos: CallHome Spanish (TalkBank), licencia CC BY-NC-SA 4.0.</p>
+        </div>
+        <div class="card eval-card" data-reveal>
+          <div class="eval-bars">
+            <p class="eval-titulo">Error de diarización (DER) · más bajo es mejor</p>
+            <div class="eval-row"><span>Automático</span><div class="eb"><i style="width:66.8%"></i></div><b>33,39 % <small>de error</small></b></div>
+            <div class="eval-row mejor"><span>Con la cantidad de hablantes</span><div class="eb"><i style="width:37.8%"></i></div><b>18,88 % <small>de error</small></b></div>
+          </div>
+          <div class="eval-kpis">
+            <div><strong>43,5 %</strong><span>menos error al indicar la cantidad</span></div>
+            <div><strong>42 / 50</strong><span>llamadas mejoran</span></div>
+            <div><strong>21 / 50</strong><span>veces que el conteo automático acierta</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTA -->
+    <section id="app" class="seccion wrap app" aria-label="Diarizar un audio">
+      <div class="head-row">
+        <div>
+          <h2 data-reveal>Probar con tu audio</h2>
+        </div>
+        <p data-reveal>Sube un archivo o graba desde el micrófono. Los resultados aparecen abajo.</p>
+      </div>
+      <div class="app-inner">
+        <section class="panel upload-panel" aria-labelledby="upload-title">
+              <div class="section-title"><span class="step">01</span><div><h2 id="upload-title">Tu grabación</h2><p id="source-description">Sube un archivo de audio o graba uno.</p></div><span class="tag">SOLO AUDIO</span></div>
+              <form id="audio-form" data-max-mb="{{ max_mb }}">
+                <div class="source-tabs" role="group" aria-label="Origen del audio">
+                  <button type="button" id="upload-tab" class="source-tab active" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M5 20h14"/></svg> <span>Subir archivo</span></button>
+                  <button type="button" id="record-tab" class="source-tab" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> <span>Grabar ahora</span></button>
+                </div>
+                <label class="dropzone" id="dropzone" for="audio-input">
+                  <span class="upload-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M5 20h14"/></svg></span><strong id="file-title">Arrastra tu audio aquí</strong><span id="file-subtitle">o <u>selecciona un archivo de tu equipo</u></span>
+                  <small>MP3, M4A, WAV, OGG, FLAC y más · Hasta {{ max_mb }} MB</small>
+                  <input type="file" id="audio-input" name="audio" accept="{{ formatos }}" aria-label="Seleccionar archivo de audio">
+                </label>
+                <div id="record-panel" class="record-panel" hidden>
+                  <div id="record-idle" class="record-idle">
+                    <button type="button" id="start-record" class="record-orb" aria-label="Empezar a grabar"><span aria-hidden="true"></span></button>
+                    <strong id="record-prompt">Presiona para grabar</strong>
+                    <p id="record-hint">Se usará el micrófono de tu equipo · el navegador pedirá permiso.</p>
+                  </div>
+                  <div id="record-active" class="record-active" hidden>
+                    <span id="record-status" class="record-status" role="status">GRABANDO</span>
+                    <strong id="record-timer" class="record-timer">00:00.0</strong>
+                    <div id="record-wave" class="record-wave" aria-hidden="true"></div>
+                    <div class="record-actions"><button type="button" id="pause-record" class="record-pause">Pausar</button><button type="button" id="stop-record" class="record-stop">Detener</button></div>
+                  </div>
+                </div>
+                <audio id="preview" controls hidden aria-label="Escuchar audio seleccionado"></audio>
+                <div class="speaker-option"><p class="speaker-title">¿Cuántos hablantes hay? <span>(opcional)</span></p>
+                  <div class="speaker-choices" role="group" aria-label="Cantidad de hablantes">
+                    <button type="button" class="speaker-choice selected" data-speakers="auto" aria-pressed="true">Automático</button><span class="choice-divider" aria-hidden="true"></span>
+                    <button type="button" class="speaker-choice" data-speakers="1" aria-pressed="false">1</button><button type="button" class="speaker-choice" data-speakers="2" aria-pressed="false">2</button><button type="button" class="speaker-choice" data-speakers="3" aria-pressed="false">3</button><button type="button" class="speaker-choice" data-speakers="4" aria-pressed="false">4</button><button type="button" class="speaker-choice" data-speakers="5" aria-pressed="false">5</button><button type="button" class="speaker-choice" data-speakers="6" aria-pressed="false">6</button><button type="button" class="speaker-choice" data-speakers="other" aria-pressed="false">Otro…</button>
+                    <input id="num-speakers" type="text" inputmode="numeric" pattern="[1-9][0-9]*" autocomplete="off" placeholder="Número" aria-label="Otra cantidad de hablantes" aria-describedby="speaker-help" hidden>
+                  </div>
+                  <p id="speaker-help" class="speaker-help">Déjalo en Automático si no lo sabes. Si lo sabes, indícalo: en nuestras pruebas reduce el error casi a la mitad.</p>
+                </div>
+                <div class="form-bottom"><p>El análisis se realiza en tu equipo.<br><span class="subtle">La copia de trabajo se elimina al terminar.</span></p><button type="submit" id="analyze" disabled>Diarizar audio <span aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></div>
+              </form>
+              <div id="progress" class="progress" hidden role="status"><span class="spinner" aria-hidden="true"></span><div><strong>Analizando el audio…</strong><p id="elapsed">Puede tardar según la duración del audio. Mantén esta página abierta.</p></div></div>
+              <p id="error" class="error" role="alert" hidden></p>
+            </section>
+            <section id="empty-results" class="empty-results"><span aria-hidden="true"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-5 3 10 3-14 3 14 2-7 2 2h2"/></svg></span><h2>Todavía no hay resultados</h2><p>Aparecerán aquí después de analizar un audio.</p></section>
+            <section id="results" hidden aria-labelledby="results-title" tabindex="-1">
+              <div class="results-heading"><div><h2 id="results-title">Resultados</h2><p id="result-file"></p></div><div class="actions"><button id="download-csv" class="secondary" type="button">Turnos en CSV</button><button id="download" class="secondary" type="button">Descargar JSON</button></div></div>
+              <div class="stats" id="stats"></div>
+              <div class="player" id="player" hidden aria-live="polite"><button type="button" id="player-stop" class="play-button" aria-label="Detener reproducción"></button><div class="player-info"><strong id="player-title">Reproduciendo</strong><span id="player-range"></span></div><div class="player-bar" aria-hidden="true"><span id="player-progress"></span></div></div>
+              <p id="player-error" class="error" role="alert" hidden></p>
+              <div class="grid-2">
+                <div class="panel participation"><div class="section-title"><div><h3>Participación por hablante</h3><p>Porcentaje sobre el tiempo de voz atribuido. Pulsa reproducir para escuchar solo a esa voz.</p></div></div><div class="participation-body"><div id="donut" class="donut" role="img" aria-label="Gráfico de participación por hablante"></div><div id="speakers"></div></div></div>
+                <div class="panel"><div class="section-title"><div><h3>Composición del audio</h3><p>Voz atribuida, voz descartada por ser muy breve y silencio.</p></div></div><div id="composition" class="composition"></div></div>
+              </div>
+              <div class="panel timeline-panel"><div class="section-title"><div><h3>Línea de tiempo</h3><p>Quién habla en cada momento. Pulsa un tramo para reproducirlo; pulsa el fondo para saltar a ese instante.</p></div></div><div id="timeline" class="chart"></div><div id="legend" class="legend" aria-hidden="true"></div></div>
+              <div class="panel"><div class="section-title"><div><h3>Actividad a lo largo del audio</h3><p id="activity-caption">Segundos de voz de cada hablante por tramo.</p></div></div><div id="activity" class="chart"></div></div>
+              <div class="grid-2">
+                <div class="panel"><div class="section-title"><div><h3>Dinámica de los turnos</h3><p>Cuántas veces interviene cada voz y cuánto duran sus turnos.</p></div></div><div id="turns" class="turns"></div></div>
+                <div class="panel"><div class="section-title"><div><h3>Quién habla después de quién</h3><p>Número de veces que una voz toma la palabra tras otra.</p></div></div><div id="transitions" class="transitions"></div></div>
+              </div>
+              <aside class="warnings" aria-labelledby="warnings-title"><h3 id="warnings-title">Ten en cuenta estas limitaciones</h3><ul id="warnings-list"></ul></aside>
+              <details class="panel segments" open><summary>Ver los turnos de habla <span id="segment-count"></span></summary><div class="segments-tools"><label for="segment-filter">Mostrar</label><select id="segment-filter"><option value="">Todos los hablantes</option></select><span class="subtle">Pulsa reproducir en un turno para escuchar solo ese tramo.</span></div><div class="table-scroll"><table><thead><tr><th scope="col"><span class="visually-hidden">Reproducir</span></th><th scope="col">#</th><th scope="col">Hablante</th><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Duración</th></tr></thead><tbody id="segments-body"></tbody></table></div><button class="secondary" id="more" type="button" hidden>Mostrar más turnos</button></details>
+              <details class="panel diagnostics"><summary>Detalles técnicos del conteo</summary><div id="diagnostics" class="diagnostics-body"></div></details>
+              <p class="method" id="method"></p>
+            </section>
+      </div>
+    </section>
+
+    <!-- AUTORES -->
+    <section id="autores" class="panel-full panel-verde">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 data-reveal>Autores</h2>
+          <p data-reveal>Proyecto de asignatura, Universidad Austral de Chile.</p>
+        </div>
+        <div class="autores" data-stagger>
+          <article class="card autor">
+            <img class="avatar avatar-foto" src="{{ url_for('static', filename='img/benjamin.jpg') }}" alt="Foto de Benjamin Rojas Barahona" width="64" height="64">
+            <div>
+              <h3>Benjamin Rojas Barahona</h3>
+              <p class="handle">@benrojasbarahona</p>
+              <ul class="contacto">
+                <li><span>Teléfono</span><a href="tel:+56967262087">+56 9 6726 2087</a></li>
+                <li><span>Correo</span><a href="mailto:benrojasbarahona@gmail.com">benrojasbarahona@gmail.com</a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="card autor">
+            <div class="avatar" aria-hidden="true">JM</div>
+            <div>
+              <h3>Javier Martinez</h3>
+              <p class="handle"><a href="https://github.com/notos15" rel="noopener">@notos15</a> en GitHub</p>
+              <ul class="contacto">
+                <li><span>Teléfono</span><a href="tel:+56951745226">+56 9 5174 5226</a></li>
+                <li><span>Correo</span><a href="mailto:javier.martinez02@alumnos.uach.cl">javier.martinez02@alumnos.uach.cl</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
-  <footer><span>voces. <span class="subtle">/ Acústica computacional</span></span><span>Una forma de entender lo que escuchamos.</span></footer>
+
+  <footer class="pie">
+    <div class="wrap pie-row">
+      <a class="logo claro" href="#inicio" aria-label="dIArizat.io, volver al inicio">
+        <img class="logo-img" src="{{ url_for('static', filename='img/logo-blanco.png') }}" alt="" width="60" height="34">
+        <span class="logo-text">dIArizat.io</span>
+      </a>
+      <p>Benjamin Rojas Barahona y Javier Martinez · UACH</p>
+    </div>
+  </footer>
 </body>
 </html>

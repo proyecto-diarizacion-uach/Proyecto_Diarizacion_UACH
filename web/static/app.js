@@ -29,7 +29,7 @@ function svg(tag, attrs = {}, text) {
 function dot(name) { const node = element('span', undefined, 'speaker-dot'); node.style.background = speakerColor(name); return node; }
 function nameLabel(name) { const label = element('span', undefined, 'speaker-name'); label.append(dot(name), document.createTextNode(name)); return label; }
 function playButton(key, label) {
-  const button = element('button', '▶', 'play-button'); button.type = 'button'; button.dataset.playKey = key; button.setAttribute('aria-label', label); return button;
+  const button = element('button', '', 'play-button'); button.type = 'button'; button.dataset.playKey = key; button.setAttribute('aria-label', label); return button;
 }
 function tickStep(duration, maxTicks = 8) {
   for (const step of [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200]) if (duration / step <= maxTicks) return step;
@@ -45,16 +45,16 @@ const player = {
     if (!ranges.length) return;
     this.queue = ranges; this.pos = 0; this.key = key;
     $('player-title').textContent = title; $('player').hidden = false; $('player-error').hidden = true;
-    for (const node of document.querySelectorAll(`[data-play-key="${CSS.escape(key)}"]`)) { node.classList.add('playing'); if (node.tagName === 'BUTTON') node.textContent = '■'; }
+    for (const node of document.querySelectorAll(`[data-play-key="${CSS.escape(key)}"]`)) { node.classList.add('playing'); if (node.tagName === 'BUTTON') node.textContent = ''; }
     this.start();
   },
   start() {
     const range = this.queue[this.pos];
     this.mark(range.segment);
-    $('player-range').textContent = `${range.hablante} · ${time(range.inicio)} → ${time(range.fin)}${this.queue.length > 1 ? ` · tramo ${this.pos + 1} de ${this.queue.length}` : ''}`;
+    $('player-range').textContent = `${range.hablante} · ${time(range.inicio)} – ${time(range.fin)}${this.queue.length > 1 ? ` · tramo ${this.pos + 1} de ${this.queue.length}` : ''}`;
     seekAndPlay(this.audio, range.inicio).then(() => { cancelAnimationFrame(this.raf); this.tick(); }).catch(err => {
       this.stop();
-      $('player-error').textContent = err && err.name === 'NotAllowedError' ? 'El navegador bloqueó la reproducción. Vuelve a pulsar ▶.' : 'Tu navegador no puede reproducir este formato de audio. Prueba con WAV, MP3 o M4A.';
+      $('player-error').textContent = err && err.name === 'NotAllowedError' ? 'El navegador bloqueó la reproducción. Vuelve a pulsar reproducir.' : 'Tu navegador no puede reproducir este formato de audio. Prueba con WAV, MP3 o M4A.';
       $('player-error').hidden = false;
     });
   },
@@ -79,7 +79,7 @@ const player = {
     cancelAnimationFrame(this.raf);
     if (this.key !== null && !this.audio.paused) this.audio.pause();
     this.key = null; this.queue = []; this.pos = -1; this.mark();
-    for (const node of document.querySelectorAll('.playing')) { node.classList.remove('playing'); if (node.tagName === 'BUTTON') node.textContent = '▶'; }
+    for (const node of document.querySelectorAll('.playing')) { node.classList.remove('playing'); if (node.tagName === 'BUTTON') node.textContent = ''; }
     $('player').hidden = true; $('player-progress').style.width = '0';
   },
 };
@@ -223,7 +223,7 @@ function renderTimeline(data) {
   segments.forEach((s, i) => {
     const y = top + waveHeight + 8 + speakerNames.indexOf(s.hablante) * laneHeight;
     const rect = svg('rect', {x: x(s.inicio), y: y + 3, width: Math.max(1.5, x(s.fin) - x(s.inicio)), height: laneHeight - 6, rx: 2, fill: speakerColor(s.hablante), class: 'segment-rect', 'data-play-key': `segment:${i}`, 'data-segment': i, tabindex: 0, role: 'button'});
-    rect.append(svg('title', {}, `${s.hablante} · ${time(s.inicio)} → ${time(s.fin)} (${formatSeconds(s.fin - s.inicio)}) · pulsa para reproducir`));
+    rect.append(svg('title', {}, `${s.hablante} · ${time(s.inicio)} – ${time(s.fin)} (${formatSeconds(s.fin - s.inicio)}) · pulsa para reproducir`));
     rect.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rect.dispatchEvent(new MouseEvent('click', {bubbles: true})); } });
     chart.append(rect);
   });

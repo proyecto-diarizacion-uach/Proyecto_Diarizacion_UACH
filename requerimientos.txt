@@ -33,3 +33,5 @@ python-dotenv>=1.2,<2
 # Evaluación por turnos y lectura opcional de la planilla de anotaciones
 scipy>=1.11
 openpyxl>=3.1
+# Lectura de CallHome Spanish (evaluacion/importar_callhome.py)
+pyarrow>=15

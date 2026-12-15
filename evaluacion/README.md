@@ -43,3 +43,43 @@ hasta 62 s y cuyo archivo dura 61,58 s.
 El DER depende de la precisión de la referencia. Dado que los límites manuales
 están redondeados a segundos, conviene revisarlos con escucha y marcas más
 finas antes de usar estas cifras como comparación definitiva.
+
+## Evaluación con CallHome Spanish (50 llamadas)
+
+CallHome Spanish (TalkBank) son llamadas telefónicas de 10 minutos con turnos
+anotados a mano. Se usa la copia abierta de Hugging Face
+`kamilakesbi/callhome_spa` (licencia CC BY-NC-SA 4.0: solo uso no comercial).
+Hay 140 llamadas disponibles.
+
+```bash
+.venv/bin/pip install "pyarrow>=15"
+.venv/bin/python evaluacion/importar_callhome.py --cantidad 50
+.venv/bin/python evaluacion/evaluar.py --anotaciones evaluacion/anotaciones_callhome.json --audios-dir data/callhome_spa --salida evaluacion/resultados_callhome --collar 0.25
+```
+
+La importación descarga unos 1 GB por cada 28 llamadas y deja los WAV en
+`data/callhome_spa/`, que está fuera de git. Cada llamada tarda unos 45 s en
+diarizarse.
+
+Diferencias con la evaluación anterior:
+
+- El habla superpuesta queda en `zonas_excluidas` y no se puntúa. El sistema
+  no separa voces simultáneas, y esta es la convención de md-eval sin solape.
+- `--collar 0.25` deja sin puntuar 0,25 s a cada lado de cada límite manual,
+  que es lo habitual en las publicaciones. Sin `--collar`, el DER es más estricto
+  y no se puede comparar directamente con las cifras publicadas.
+
+### Sin ayuda vs. con ayuda (cantidad de voces indicada)
+
+`--con-ayuda` le indica al sistema cuántas voces tiene cada audio, como cuando
+se elige el número en la página. Para comparar ambas tandas:
+
+```bash
+.venv/bin/python evaluacion/evaluar.py --anotaciones evaluacion/anotaciones_callhome.json --audios-dir data/callhome_spa --salida evaluacion/resultados_callhome_ayuda --collar 0.25 --con-ayuda
+.venv/bin/python evaluacion/comparar_ayuda.py
+```
+
+El resultado queda en `evaluacion/resultados_callhome_comparacion/`
+(`comparacion.html`, `.csv` y `.json`).
+
+Informe PDF: `.venv/bin/python evaluacion/informe_ayuda.py . evaluacion/Informe_CallHome_sin_vs_con_ayuda.pdf` (requiere `reportlab` y `matplotlib`).

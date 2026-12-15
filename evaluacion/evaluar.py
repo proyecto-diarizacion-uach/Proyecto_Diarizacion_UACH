@@ -1,7 +1,9 @@
 """Evalúa turnos manuales frente a la salida real del diarizador.
 
-DER sin collar, en pasos de 10 ms: (voz omitida + falsa alarma + confusión) /
-tiempo de voz de referencia. Las etiquetas se emparejan por máximo solapamiento.
+DER en pasos de 10 ms: (voz omitida + falsa alarma + confusión) / tiempo de voz de
+referencia. Las etiquetas se emparejan por máximo solapamiento. Por defecto no hay
+collar; --collar S deja sin puntuar S segundos a cada lado de los límites manuales.
+Las "zonas_excluidas" de una anotación (p. ej., habla superpuesta) tampoco se puntúan.
 """
 
 import argparse
@@ -42,9 +44,27 @@ def etiquetas_por_marco(turnos, duracion):
     return etiquetas, nombres
 
 
-def medir(referencia, sistema):
+def mascara_ignorada(caso, cantidad, collar=0.0):
+    """Marcos que no se puntúan: zonas excluidas y collar alrededor de cada límite."""
+    ignorar = np.zeros(cantidad, dtype=bool)
+    tramos = [(z["inicio"], z["fin"]) for z in caso.get("zonas_excluidas", [])]
+    if collar > 0:
+        for turno in caso["turnos"]:
+            for borde in (turno["inicio"], turno["fin"]):
+                tramos.append((borde - collar, borde + collar))
+    for inicio, fin in tramos:
+        a = max(0, int(round(inicio / PASO)))
+        b = min(cantidad, int(round(fin / PASO)))
+        ignorar[a:b] = True
+    return ignorar
+
+
+def medir(referencia, sistema, ignorar=None):
     n_ref = int(referencia.max()) + 1 if np.any(referencia >= 0) else 0
     n_sis = int(sistema.max()) + 1 if np.any(sistema >= 0) else 0
+    if ignorar is not None:
+        referencia = np.where(ignorar, -1, referencia)
+        sistema = np.where(ignorar, -1, sistema)
     coincidencias = np.zeros((n_ref, n_sis), dtype=np.int64)
     for r, s in zip(referencia, sistema):
         if r >= 0 and s >= 0:
@@ -133,7 +153,7 @@ def compactar_linea(referencia, sistema, estado, asignacion, duracion):
             "sistema": resumir(etiquetas_sistema), "evaluacion": resumir(estado)}
 
 
-def evaluar_casos(anotaciones, audios_dir, salida, reusar=False):
+def evaluar_casos(anotaciones, audios_dir, salida, reusar=False, collar=0.0, con_ayuda=False):
     salida.mkdir(parents=True, exist_ok=True)
     pred_dir = salida / "predicciones"
     pred_dir.mkdir(exist_ok=True)
@@ -147,12 +167,14 @@ def evaluar_casos(anotaciones, audios_dir, salida, reusar=False):
             reporte = json.loads(destino.read_text(encoding="utf-8"))
         else:
             print(f"Procesando {caso['id']}: {audio.name}", flush=True)
-            reporte = ejecutar_diarizacion(str(audio))
+            # Con ayuda se le indica al sistema cuántas voces tiene la referencia.
+            ayuda = len({t["hablante"] for t in caso["turnos"]}) if con_ayuda else None
+            reporte = ejecutar_diarizacion(str(audio), num_speakers=ayuda)
             destino.write_text(json.dumps(reporte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         duracion = reporte["duracion_total_archivo_seg"]
         ref, _ = etiquetas_por_marco(caso["turnos"], duracion)
         sis, _ = etiquetas_por_marco(reporte["segmentos"], duracion)
-        medidas, estados, asignacion = medir(ref, sis)
+        medidas, estados, asignacion = medir(ref, sis, mascara_ignorada(caso, len(ref), collar))
         fila = {"audio": caso["id"], "categoria": caso["categoria"], **medidas}
         resultados.append(fila)
         graficos.append((caso["id"], fila, linea_tiempo(ref, sis, estados, duracion)))
@@ -163,7 +185,9 @@ def evaluar_casos(anotaciones, audios_dir, salida, reusar=False):
         escritor.writeheader()
         escritor.writerows(resultados)
     resumen = {
-        "metodo": "DER sin collar, marcos de 10 ms, asignación óptima de etiquetas; anotaciones manuales redondeadas a segundos.",
+        "metodo": f"DER con collar de {collar:g} s, marcos de 10 ms, asignación óptima de etiquetas.",
+        "cantidad_de_voces": "indicada al sistema (con ayuda)" if con_ayuda else "estimada por el sistema (sin ayuda)",
+        "referencia": anotaciones.get("precision_anotacion", ""),
         "audios": resultados,
         "aciertos_numero": sum(x["acierto_numero"] for x in resultados),
         "total": len(resultados),
@@ -175,7 +199,8 @@ def evaluar_casos(anotaciones, audios_dir, salida, reusar=False):
         json.dumps(lineas_compactas, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     partes = ['<!doctype html><html lang="es"><meta charset="utf-8"><title>Evaluación de diarización</title>',
               '<style>body{font:18px Arial;background:#F4F3E9;color:#17372F;max-width:1100px;margin:45px auto;padding:0 25px}h1{font-size:42px}section{margin:45px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #B8C8B8;padding:9px;text-align:left}svg{width:100%;height:auto}.nota{color:#36584D}small{font-size:14px}</style>',
-              '<h1>Evaluación por turnos</h1><p class="nota">Referencia manual de la planilla. DER sin collar, a 10 ms. Límites manuales redondeados a segundos.</p>',
+              '<h1>Evaluación por turnos</h1>',
+              f'<p class="nota">{html.escape(anotaciones.get("origen", ""))} DER con collar de {collar:g} s, a 10 ms. {html.escape(anotaciones.get("precision_anotacion", ""))}</p>',
               '<p>Colores de evaluación: <span style="color:#80A84F">correcto</span>, <span style="color:#D35E4A">omisión</span>, <span style="color:#E9A448">falsa alarma</span>, <span style="color:#8758A8">confusión de voz</span>.</p>',
               '<table><tr><th>Audio</th><th>Voces manual / sistema</th><th>Error de voz</th><th>DER</th></tr>']
     for x in resultados:
@@ -194,6 +219,9 @@ if __name__ == "__main__":
     p.add_argument("--audios-dir", type=Path, required=True)
     p.add_argument("--salida", type=Path, default=Path(__file__).with_name("resultados"))
     p.add_argument("--reusar", action="store_true", help="Utiliza predicciones ya guardadas.")
+    p.add_argument("--con-ayuda", action="store_true",
+                   help="Indica al sistema la cantidad real de voces de cada audio.")
+    p.add_argument("--collar", type=float, default=0.0, help="Segundos sin puntuar a cada lado de los límites (habitual: 0.25).")
     args = p.parse_args()
     datos = json.loads(args.anotaciones.read_text(encoding="utf-8"))
-    print(json.dumps(evaluar_casos(datos, args.audios_dir, args.salida, args.reusar), ensure_ascii=False, indent=2))
+    print(json.dumps(evaluar_casos(datos, args.audios_dir, args.salida, args.reusar, args.collar, args.con_ayuda), ensure_ascii=False, indent=2))
