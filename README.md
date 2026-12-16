@@ -23,7 +23,7 @@ Incluye una página web local y un menú de consola. El procesamiento se realiza
 1. **Preparación:** se lee el archivo y se convierte a audio mono de 16 kHz.
 2. **Detección de voz:** se localizan los intervalos donde hay habla.
 3. **Huellas vocales:** un modelo preentrenado extrae características de pequeños fragmentos.
-4. **Agrupamiento:** se comparan las huellas y se agrupan las que parecen pertenecer a la misma persona.
+4. **Agrupamiento:** se comparan las huellas y se agrupan las que parecen pertenecer a la misma persona. Se usa agrupamiento espectral con la afinidad refinada de SpectralCluster (Wang et al., 2018), que también estima cuántas voces hay. Si hay menos de 150 huellas distintas (audios de unos 2 minutos o menos), se usa el agrupamiento jerárquico, porque el espectral es inestable con pocos datos. El agrupamiento jerárquico anterior sigue disponible con `agrupamiento="jerarquico"` o `evaluar.py --agrupamiento jerarquico`.
 5. **Resultados:** se etiquetan los hablantes y se suman sus tiempos de participación.
 
 Los porcentajes se calculan sobre el **tiempo total de voz atribuida**, no sobre la duración completa del archivo.

@@ -1,5 +1,8 @@
 {
-  "metodo": "DER sin collar, marcos de 10 ms, asignación óptima de etiquetas; anotaciones manuales redondeadas a segundos.",
+  "metodo": "DER con collar de 0 s, marcos de 10 ms, asignación óptima de etiquetas.",
+  "agrupamiento": "espectral",
+  "cantidad_de_voces": "estimada por el sistema (sin ayuda)",
+  "referencia": "Los límites manuales se redondearon a segundos enteros en la planilla.",
   "audios": [
     {
       "audio": "Audio 1",

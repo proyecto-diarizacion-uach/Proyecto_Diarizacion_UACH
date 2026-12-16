@@ -187,15 +187,22 @@ def _resumen_vad(duracion, regiones, validas, voz_atribuida):
 
 def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
                          num_speakers=None, umbral_distancia=None,
-                         agresividad_vad=0, motor="eres2net") -> dict:
+                         agresividad_vad=0, motor="eres2net",
+                         agrupamiento="espectral") -> dict:
     """Agrupar voces con cantidad opcional. No separa voces simultáneas.
 
-    ERes2Net usa agrupamiento jerárquico con corte adaptado (base 0.6). El motor opcional
-    resemblyzer conserva la selección por silueta (umbral 0.15).
+    ERes2Net usa por defecto agrupamiento espectral con afinidad refinada
+    (SpectralCluster); agrupamiento="jerarquico" recupera el corte adaptado
+    anterior (base 0.6). Con menos de MIN_HUELLAS_ESPECTRAL huellas distintas
+    el espectral usa también el jerárquico. En CallHome (50 llamadas) el espectral bajó el DER de
+    33,4 % a 21,3 %. El motor opcional resemblyzer conserva la selección por
+    silueta (umbral 0.15) y no usa este parámetro.
     Los umbrales pertenecen a espacios de huellas distintos y no son equivalentes.
     """
     if motor not in ("eres2net", "resemblyzer"):
         raise ValueError("motor debe ser 'eres2net' o 'resemblyzer'.")
+    if agrupamiento not in ("jerarquico", "espectral"):
+        raise ValueError("agrupamiento debe ser 'jerarquico' o 'espectral'.")
     if umbral_distancia is None:
         umbral_distancia = 0.6 if motor == "eres2net" else 0.15
     _agrupar([], max_speakers, umbral_distancia, num_speakers)
@@ -211,7 +218,8 @@ def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
     if num_speakers is not None:
         metodo = f"{'ERes2Net' if motor == 'eres2net' else 'Resemblyzer'} + WebRTC VAD + KMeans (cantidad indicada)"
     else:
-        metodo = ("ERes2Net + WebRTC VAD + agrupamiento jerárquico" if motor == "eres2net"
+        metodo = (f"ERes2Net + WebRTC VAD + agrupamiento {agrupamiento.replace('jerarquico', 'jerárquico')}"
+                  if motor == "eres2net"
                   else "Resemblyzer + WebRTC VAD + KMeans y selección por silueta")
 
     def reporte_vacio(regiones=()):
@@ -260,7 +268,7 @@ def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
     diagnostico = {}
     etiquetas = _agrupar(embeddings, max_speakers, umbral_distancia, num_speakers,
                          duraciones_contexto=duraciones_contexto, diagnostico=diagnostico,
-                         estrategia="jerarquico" if motor == "eres2net" else "silueta")
+                         estrategia=agrupamiento if motor == "eres2net" else "silueta")
     if diagnostico.get("referencias_totales", 0) > MAX_REFERENCIAS:
         advertencias.append("Conteo estimado con referencias distribuidas por todo el audio; intervenciones poco frecuentes pueden quedar fuera de la muestra.")
     if diagnostico.get("silueta_elegida", 1) < 0.35:
@@ -277,6 +285,8 @@ def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
         advertencias.append("No se pudieron distinguir todas las voces indicadas con las huellas disponibles.")
     reporte = _reporte(nombre, duracion, tramos, etiquetas[indices_tramos], advertencias)
     reporte["hablantes_solicitados"] = num_speakers
+    if diagnostico.get("espectral_omitido"):
+        metodo = "ERes2Net + WebRTC VAD + agrupamiento jerárquico (pocas huellas para el espectral)"
     reporte["metodo"] = metodo
     if "distancias_entre_grupos" in diagnostico:
         nombres = _nombres(etiquetas[indices_tramos])

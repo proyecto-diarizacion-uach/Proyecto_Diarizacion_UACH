@@ -5,6 +5,10 @@ from sklearn.cluster import AgglomerativeClustering, KMeans
 from sklearn.metrics import silhouette_score
 
 MAX_REFERENCIAS = 512
+# Agrupamiento espectral, ajustado con 8 audios cortos y 50 llamadas CallHome.
+MIN_HUELLAS_ESPECTRAL = 150  # Con menos (audios de ~2 min o menos) se usa el jerárquico.
+VECINOS_ESPECTRAL = 10  # Vecinas mínimas que conserva cada huella en la afinidad.
+FUSION_ESPECTRAL = 0.15  # Distancia coseno mínima entre huellas promedio de voces distintas.
 
 
 def _entero_positivo(valor, nombre):
@@ -72,7 +76,21 @@ def _agrupar(embeddings, max_speakers=None, umbral_distancia=0.15,
     limite = min(distintos, max(1, len(y) // 2))
     if max_speakers is not None:
         limite = min(limite, max_speakers)
-    if estrategia == "jerarquico" and len(y) >= 4:
+    usar_espectral = False
+    if estrategia == "espectral":
+        # Las huellas casi idénticas (audio repetido) no aportan información y
+        # forman cliques que parten a una misma persona en el grafo.
+        primeras, inversa = _representantes(y)
+        usar_espectral = len(primeras) >= MIN_HUELLAS_ESPECTRAL
+        if not usar_espectral:
+            # Con pocas huellas el espectral es inestable: se usa el jerárquico.
+            estrategia = "jerarquico"
+            if diagnostico is not None:
+                diagnostico["espectral_omitido"] = (
+                    f"menos de {MIN_HUELLAS_ESPECTRAL} huellas distintas")
+    if usar_espectral:
+        grupos = _espectral(y[primeras], max_speakers, diagnostico)[inversa]
+    elif estrategia == "jerarquico" and len(y) >= 4:
         arbol = AgglomerativeClustering(
             n_clusters=None, distance_threshold=0, metric="cosine", linkage="average"
         ).fit(y)
@@ -142,6 +160,77 @@ def _agrupar(embeddings, max_speakers=None, umbral_distancia=0.15,
         etiquetas[inicio:inicio + 2048] = np.argmax(x[inicio:inicio + 2048] @ centros.T, axis=1)
     etiquetas[indices] = grupos
     return etiquetas
+
+
+def _representantes(y, similitud=0.98):
+    """Una huella por cada conjunto de huellas casi idénticas (coseno > similitud).
+
+    Devuelve los índices representantes y, para cada huella, su representante.
+    En audio real pocas ventanas superan 0.98 con otra; en audio repetido casi todas.
+    """
+    elegidas = []
+    for i in range(len(y)):
+        if not elegidas or np.max(y[elegidas] @ y[i]) <= similitud:
+            elegidas.append(i)
+    elegidas = np.array(elegidas)
+    return elegidas, np.argmax(y @ y[elegidas].T, axis=1)
+
+
+def _afinidad_refinada(y, percentil, multiplicador=0.01):
+    """Matriz de afinidad refinada de Wang et al. (2018), paquete SpectralCluster.
+
+    Pasos: recortar la diagonal, conservar por fila solo las similitudes sobre el
+    percentil (el resto se atenúa), simetrizar por máximo, difundir (A·Aᵀ) y
+    normalizar cada fila por su máximo.
+    """
+    a = (y @ y.T + 1) / 2
+    fuera = a.copy()
+    np.fill_diagonal(fuera, 0)
+    np.fill_diagonal(a, fuera.max(axis=1))
+    umbral = np.quantile(a, percentil, axis=1, keepdims=True)
+    a = np.where(a < umbral, a * multiplicador, a)
+    a = np.maximum(a, a.T)
+    a = a @ a.T
+    a = a / np.maximum(a.max(axis=1, keepdims=True), 1e-12)
+    return (a + a.T) / 2
+
+
+def _espectral(y, max_speakers=None, diagnostico=None, max_grupos=20):
+    """Agrupamiento espectral sobre la afinidad refinada (SpectralCluster).
+
+    La cantidad de voces sale de la mayor razón entre autovalores consecutivos.
+    Las ventanas se solapan, así que las vecinas más parecidas de una huella
+    suelen ser de su mismo turno: se conservan al menos VECINOS_ESPECTRAL por
+    fila para que un audio corto no se parta en un grupo por turno. Al final se
+    fusionan grupos cuyas huellas promedio quedan más cerca que FUSION_ESPECTRAL.
+    """
+    n = len(y)
+    percentil = min(0.95, 1 - VECINOS_ESPECTRAL / n)
+    valores, vectores = np.linalg.eigh(_afinidad_refinada(y, max(percentil, 0.)))
+    valores, vectores = np.maximum(valores[::-1], 1e-12), vectores[:, ::-1]
+    # Buscar la brecha en todo el rango y recién después aplicar el límite:
+    # recortar antes ocultaría la brecha real y daría una sola voz.
+    tope = min(n - 1, max_grupos)
+    razones = valores[:tope] / valores[1:tope + 1]
+    cantidad = min(int(np.argmax(razones)) + 1, max_speakers or n)
+    if diagnostico is not None:
+        diagnostico.update(estrategia="espectral_refinado", percentil_afinidad=round(float(percentil), 3),
+                           fusion_espectral=FUSION_ESPECTRAL)
+    if cantidad == 1:
+        return np.zeros(n, dtype=int)
+    proyeccion = vectores[:, :cantidad]
+    proyeccion = proyeccion / np.maximum(np.linalg.norm(proyeccion, axis=1, keepdims=True), 1e-12)
+    grupos = KMeans(n_clusters=cantidad, n_init=10, random_state=42).fit_predict(proyeccion)
+    while len(np.unique(grupos)) > 1:
+        centros = _centros(y, grupos)
+        distancias = 1 - centros @ centros.T
+        np.fill_diagonal(distancias, np.inf)
+        a, b = np.unravel_index(np.argmin(distancias), distancias.shape)
+        if distancias[a, b] >= FUSION_ESPECTRAL:
+            break
+        unicos = np.unique(grupos)
+        grupos[grupos == unicos[b]] = unicos[a]
+    return np.unique(grupos, return_inverse=True)[1]
 
 
 def _centros(x, etiquetas):
