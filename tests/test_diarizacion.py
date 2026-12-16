@@ -233,6 +233,46 @@ class DiarizacionTests(unittest.TestCase):
         self.assertEqual(agrupar.call_args.kwargs['estrategia'], 'espectral')
         self.assertIn('jerárquico (pocas huellas', reporte['metodo'])
 
+    def test_cortar_en_cambios_de_hablante(self):
+        cambios = np.array([20000, 24000, 60000, 200000])
+        piezas = d._cortar_en_cambios([(0, 100000), (150000, 170000)], cambios)
+        # 20000-24000 dura menos de 0,5 s: se une al trozo anterior.
+        self.assertEqual(piezas, [(0, 24000), (24000, 60000), (60000, 100000), (150000, 170000)])
+        # Un primer trozo breve se une al siguiente; nunca se pierde tiempo de voz.
+        self.assertEqual(d._cortar_en_cambios([(0, 50000)], np.array([4000])), [(0, 50000)])
+        self.assertEqual(d._cortar_en_cambios([(0, 50000)], np.array([], dtype=int)), [(0, 50000)])
+
+    def test_reasignar_por_segmentos_usa_las_voces_ya_definidas(self):
+        embeddings = [[1., 0.], [1., .1], [0., 1.], [.1, 1.]]
+        etiquetas = np.array([0, 0, 1, 1])
+        wav = np.ones(96000) * .1
+        with patch.object(d, '_cambios_hablante', return_value=np.array([40000])), \
+                patch.object(d, '_extraer_huellas') as extraer:
+            extraer.return_value = ([[.9, .2], [.2, .9]], [(0., 2.5), (2.5, 6.)], [0, 1], [2.5, 3.5])
+            tramos, voces = d._reasignar_por_segmentos(wav, [(0, 96000)], [(0, 96000)], embeddings, etiquetas)
+        # Los trozos se cortan en el cambio de hablante y no crean voces nuevas.
+        self.assertEqual(extraer.call_args.args[2], [(0, 40000), (40000, 96000)])
+        self.assertEqual(tramos, [(0., 2.5), (2.5, 6.)])
+        self.assertEqual(voces.tolist(), [0, 1])
+
+    def test_segmentacion_solo_reasigna_con_varias_voces(self):
+        def correr(etiquetas):
+            with patch.object(d, '_cargar_audio', return_value=np.ones(96000) * .1), \
+                    patch.object(d, '_intervalos_voz', return_value=[(0, 96000)]), \
+                    patch.object(d, '_agrupar', return_value=np.array(etiquetas)), \
+                    patch.object(d, '_reasignar_por_segmentos',
+                                 return_value=([(0., 2.5), (2.5, 6.)], np.array([0, 1]))) as reasignar, \
+                    patch.object(d, '_encoder') as encoder:
+                encoder.return_value.embed_utterance.return_value = np.array([1., 0.])
+                return d.ejecutar_diarizacion('ejemplo.wav', segmentacion=True), reasignar
+        reporte, reasignar = correr([0, 0, 1, 1, 1])
+        reasignar.assert_called_once()
+        self.assertIn('segmentación pyannote', reporte['metodo'])
+        self.assertEqual(reporte['hablantes_detectados'], 2)
+        reporte, reasignar = correr([0] * 5)
+        reasignar.assert_not_called()
+        self.assertNotIn('segmentación', reporte['metodo'])
+
 
 if __name__ == '__main__':
     unittest.main()

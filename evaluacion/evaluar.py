@@ -154,7 +154,7 @@ def compactar_linea(referencia, sistema, estado, asignacion, duracion):
 
 
 def evaluar_casos(anotaciones, audios_dir, salida, reusar=False, collar=0.0, con_ayuda=False,
-                  agrupamiento="espectral"):
+                  agrupamiento="espectral", segmentacion=False):
     salida.mkdir(parents=True, exist_ok=True)
     pred_dir = salida / "predicciones"
     pred_dir.mkdir(exist_ok=True)
@@ -170,7 +170,8 @@ def evaluar_casos(anotaciones, audios_dir, salida, reusar=False, collar=0.0, con
             print(f"Procesando {caso['id']}: {audio.name}", flush=True)
             # Con ayuda se le indica al sistema cuántas voces tiene la referencia.
             ayuda = len({t["hablante"] for t in caso["turnos"]}) if con_ayuda else None
-            reporte = ejecutar_diarizacion(str(audio), num_speakers=ayuda, agrupamiento=agrupamiento)
+            reporte = ejecutar_diarizacion(str(audio), num_speakers=ayuda, agrupamiento=agrupamiento,
+                                           segmentacion=segmentacion)
             destino.write_text(json.dumps(reporte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         duracion = reporte["duracion_total_archivo_seg"]
         ref, _ = etiquetas_por_marco(caso["turnos"], duracion)
@@ -188,6 +189,7 @@ def evaluar_casos(anotaciones, audios_dir, salida, reusar=False, collar=0.0, con
     resumen = {
         "metodo": f"DER con collar de {collar:g} s, marcos de 10 ms, asignación óptima de etiquetas.",
         "agrupamiento": agrupamiento,
+        "segmentacion": "pyannote 3.0 (sherpa-onnx)" if segmentacion else "no",
         "cantidad_de_voces": "indicada al sistema (con ayuda)" if con_ayuda else "estimada por el sistema (sin ayuda)",
         "referencia": anotaciones.get("precision_anotacion", ""),
         "audios": resultados,
@@ -226,7 +228,9 @@ if __name__ == "__main__":
     p.add_argument("--collar", type=float, default=0.0, help="Segundos sin puntuar a cada lado de los límites (habitual: 0.25).")
     p.add_argument("--agrupamiento", choices=("espectral", "jerarquico"), default="espectral",
                    help="Estrategia para agrupar las huellas de voz.")
+    p.add_argument("--segmentacion", action=argparse.BooleanOptionalAction, default=False,
+                   help="Cortar las ventanas en los cambios de hablante (pyannote 3.0).")
     args = p.parse_args()
     datos = json.loads(args.anotaciones.read_text(encoding="utf-8"))
     print(json.dumps(evaluar_casos(datos, args.audios_dir, args.salida, args.reusar, args.collar, args.con_ayuda,
-                                     args.agrupamiento), ensure_ascii=False, indent=2))
+                                     args.agrupamiento, args.segmentacion), ensure_ascii=False, indent=2))
