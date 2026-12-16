@@ -114,7 +114,7 @@ function renderDiagnostics(data) {
   const items = [];
   if (diag.huellas_extraidas !== undefined) items.push(['Huellas vocales extraídas', `${diag.huellas_extraidas} (${diag.huellas_fiables} de más de 1,2 s)`]);
   if (diag.referencias_totales !== undefined) items.push(['Referencias usadas para el conteo', `${diag.referencias_utilizadas} de ${diag.referencias_totales}`]);
-  if (diag.estrategia) items.push(['Estrategia de agrupamiento', ({jerarquico_promedio_coseno: 'Jerárquica, enlace promedio, distancia coseno', kmeans_cantidad_fija: 'KMeans con cantidad indicada', cantidad_fija: 'Una sola voz indicada'})[diag.estrategia] || diag.estrategia]);
+  if (diag.estrategia) items.push(['Estrategia de agrupamiento', ({jerarquico_promedio_coseno: 'Jerárquica, enlace promedio, distancia coseno', espectral_refinado: 'Espectral con afinidad refinada (SpectralCluster)', kmeans_cantidad_fija: 'KMeans con cantidad indicada', cantidad_fija: 'Una sola voz indicada'})[diag.estrategia] || diag.estrategia]);
   if (diag.umbral_distancia !== undefined) items.push(['Umbral de distancia', String(diag.umbral_distancia)]);
   if (diag.corte_adaptado !== undefined) items.push(['Corte adaptado del árbol', `${diag.corte_adaptado} (salto ${diag.salto_fusion})`]);
   const list = element('dl', undefined, 'diag-list');

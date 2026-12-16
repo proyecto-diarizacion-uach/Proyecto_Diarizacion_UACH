@@ -108,10 +108,10 @@
         <h2 data-reveal>Abstract</h2>
         <div class="abstract-body" data-reveal>
           <p>La diarización consiste en determinar quién habló y cuándo en una grabación con varias personas. Este proyecto implementa un sistema que funciona sin conexión y sin enviar el audio a servicios externos. El audio se decodifica a 16 kHz en un solo canal. Un detector de actividad de voz (WebRTC VAD) separa el habla del silencio en marcos de 30 ms. Cada tramo de voz se divide en ventanas de hasta 3,2 segundos y se representa con un vector de 192 dimensiones calculado por el modelo ERes2Net (3D-Speaker) mediante sherpa-onnx.</p>
-          <p>Los vectores se agrupan con agrupamiento jerárquico por distancia coseno. La cantidad de hablantes se estima con un umbral adaptativo o la indica el usuario. Las ventanas demasiado cortas se asignan a la voz más parecida. Finalmente, las etiquetas se cruzan con la detección de voz para obtener los turnos, la participación de cada hablante, las transiciones entre hablantes y advertencias sobre el conteo.</p>
-          <p>En 50 llamadas telefónicas del corpus CallHome Spanish el sistema obtiene un DER (porcentaje de error) de 33,39 % en modo automático y de 18,88 % cuando se le indica la cantidad de hablantes. La mayor parte del error viene de estimar mal el número de hablantes.</p>
+          <p>Los vectores se agrupan con agrupamiento espectral sobre una matriz de afinidad refinada (SpectralCluster); en audios breves, con pocas huellas, se usa agrupamiento jerárquico por distancia coseno. La cantidad de hablantes se estima a partir de la mayor brecha entre autovalores o la indica el usuario. Las ventanas demasiado cortas se asignan a la voz más parecida. Finalmente, las etiquetas se cruzan con la detección de voz para obtener los turnos, la participación de cada hablante, las transiciones entre hablantes y advertencias sobre el conteo.</p>
+          <p>En 50 llamadas telefónicas del corpus CallHome Spanish el sistema obtiene un DER (porcentaje de error) de 21,33 % en modo automático y de 18,88 % cuando se le indica la cantidad de hablantes. El agrupamiento espectral redujo el error automático desde 33,39 %, sobre todo porque confunde menos a los hablantes.</p>
         </div>
-        <p class="keywords"><b>Palabras clave:</b> diarización de hablantes, ERes2Net, detección de actividad de voz, agrupamiento jerárquico, DER</p>
+        <p class="keywords"><b>Palabras clave:</b> diarización de hablantes, ERes2Net, detección de actividad de voz, agrupamiento espectral, DER</p>
       </div>
       <img class="abstract-img" src="{{ url_for('static', filename='img/arcos.jpg') }}" alt="" width="414" height="736" loading="lazy">
     </section>
@@ -169,13 +169,13 @@
         <div class="card eval-card" data-reveal>
           <div class="eval-bars">
             <p class="eval-titulo">Error de diarización (DER) · más bajo es mejor</p>
-            <div class="eval-row"><span>Automático</span><div class="eb"><i style="width:66.8%"></i></div><b>33,39 % <small>de error</small></b></div>
+            <div class="eval-row"><span>Automático</span><div class="eb"><i style="width:42.7%"></i></div><b>21,33 % <small>de error</small></b></div>
             <div class="eval-row mejor"><span>Con la cantidad de hablantes</span><div class="eb"><i style="width:37.8%"></i></div><b>18,88 % <small>de error</small></b></div>
           </div>
           <div class="eval-kpis">
-            <div><strong>43,5 %</strong><span>menos error al indicar la cantidad</span></div>
-            <div><strong>42 / 50</strong><span>llamadas mejoran</span></div>
-            <div><strong>21 / 50</strong><span>veces que el conteo automático acierta</span></div>
+            <div><strong>11,5 %</strong><span>menos error al indicar la cantidad</span></div>
+            <div><strong>15 / 50</strong><span>llamadas mejoran</span></div>
+            <div><strong>33 / 50</strong><span>veces que el conteo automático acierta</span></div>
           </div>
         </div>
       </div>

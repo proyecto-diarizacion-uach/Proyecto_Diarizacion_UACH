@@ -7,16 +7,320 @@
   "hablantes": {
     "Hablante 1": {
       "segundos": 1.98,
-      "porcentaje": 3.9
+      "porcentaje": 3.9,
+      "porcentaje_archivo": 2.9,
+      "turnos": 4,
+      "turno_medio_seg": 0.49,
+      "turno_mas_largo_seg": 1.53,
+      "primera_intervencion_seg": 2.37,
+      "ultima_intervencion_seg": 64.83
     },
     "Hablante 2": {
       "segundos": 35.85,
-      "porcentaje": 70.7
+      "porcentaje": 70.7,
+      "porcentaje_archivo": 53.4,
+      "turnos": 25,
+      "turno_medio_seg": 1.43,
+      "turno_mas_largo_seg": 4.5,
+      "primera_intervencion_seg": 4.26,
+      "ultima_intervencion_seg": 56.34
     },
     "Hablante 3": {
       "segundos": 12.9,
-      "porcentaje": 25.4
+      "porcentaje": 25.4,
+      "porcentaje_archivo": 19.2,
+      "turnos": 9,
+      "turno_medio_seg": 1.43,
+      "turno_mas_largo_seg": 2.19,
+      "primera_intervencion_seg": 18.84,
+      "ultima_intervencion_seg": 63.75
     }
+  },
+  "resumen": {
+    "turnos_totales": 38,
+    "cambios_de_hablante": 9,
+    "turno_medio_seg": 1.33,
+    "porcentaje_voz_archivo": 75.5,
+    "pausas_entre_turnos": 35,
+    "pausa_media_seg": 0.34,
+    "hablante_principal": "Hablante 2",
+    "turno_mas_largo": {
+      "hablante": "Hablante 2",
+      "inicio": 48.48,
+      "fin": 52.98,
+      "duracion_seg": 4.5
+    },
+    "pausa_mas_larga": {
+      "inicio": 8.67,
+      "fin": 10.65,
+      "duracion_seg": 1.98,
+      "despues_de": "Hablante 2",
+      "antes_de": "Hablante 2"
+    },
+    "equilibrio_participacion": 65.5
+  },
+  "transiciones": {
+    "Hablante 1": {
+      "Hablante 1": 2,
+      "Hablante 2": 1,
+      "Hablante 3": 0
+    },
+    "Hablante 2": {
+      "Hablante 1": 0,
+      "Hablante 2": 21,
+      "Hablante 3": 4
+    },
+    "Hablante 3": {
+      "Hablante 1": 1,
+      "Hablante 2": 3,
+      "Hablante 3": 5
+    }
+  },
+  "linea_tiempo": {
+    "paso_seg": 2,
+    "tramos": [
+      {
+        "inicio": 0,
+        "fin": 2,
+        "hablantes": {}
+      },
+      {
+        "inicio": 2,
+        "fin": 4,
+        "hablantes": {
+          "Hablante 1": 1.53
+        }
+      },
+      {
+        "inicio": 4,
+        "fin": 6,
+        "hablantes": {
+          "Hablante 2": 1.14
+        }
+      },
+      {
+        "inicio": 6,
+        "fin": 8,
+        "hablantes": {
+          "Hablante 2": 1.34
+        }
+      },
+      {
+        "inicio": 8,
+        "fin": 10,
+        "hablantes": {
+          "Hablante 2": 0.67
+        }
+      },
+      {
+        "inicio": 10,
+        "fin": 12,
+        "hablantes": {
+          "Hablante 2": 1.35
+        }
+      },
+      {
+        "inicio": 12,
+        "fin": 14,
+        "hablantes": {
+          "Hablante 2": 2.0
+        }
+      },
+      {
+        "inicio": 14,
+        "fin": 16,
+        "hablantes": {
+          "Hablante 2": 1.97
+        }
+      },
+      {
+        "inicio": 16,
+        "fin": 18,
+        "hablantes": {
+          "Hablante 2": 1.85
+        }
+      },
+      {
+        "inicio": 18,
+        "fin": 20,
+        "hablantes": {
+          "Hablante 2": 0.48,
+          "Hablante 3": 1.16
+        }
+      },
+      {
+        "inicio": 20,
+        "fin": 22,
+        "hablantes": {
+          "Hablante 3": 0.88,
+          "Hablante 2": 0.58
+        }
+      },
+      {
+        "inicio": 22,
+        "fin": 24,
+        "hablantes": {
+          "Hablante 2": 1.52
+        }
+      },
+      {
+        "inicio": 24,
+        "fin": 26,
+        "hablantes": {
+          "Hablante 2": 1.47
+        }
+      },
+      {
+        "inicio": 26,
+        "fin": 28,
+        "hablantes": {
+          "Hablante 2": 1.87
+        }
+      },
+      {
+        "inicio": 28,
+        "fin": 30,
+        "hablantes": {
+          "Hablante 2": 1.4
+        }
+      },
+      {
+        "inicio": 30,
+        "fin": 32,
+        "hablantes": {
+          "Hablante 2": 0.9,
+          "Hablante 3": 0.68
+        }
+      },
+      {
+        "inicio": 32,
+        "fin": 34,
+        "hablantes": {
+          "Hablante 3": 1.51,
+          "Hablante 2": 0.07
+        }
+      },
+      {
+        "inicio": 34,
+        "fin": 36,
+        "hablantes": {
+          "Hablante 2": 1.88
+        }
+      },
+      {
+        "inicio": 36,
+        "fin": 38,
+        "hablantes": {
+          "Hablante 2": 1.53,
+          "Hablante 3": 0.47
+        }
+      },
+      {
+        "inicio": 38,
+        "fin": 40,
+        "hablantes": {
+          "Hablante 3": 1.9,
+          "Hablante 2": 0.07
+        }
+      },
+      {
+        "inicio": 40,
+        "fin": 42,
+        "hablantes": {
+          "Hablante 2": 2.0
+        }
+      },
+      {
+        "inicio": 42,
+        "fin": 44,
+        "hablantes": {
+          "Hablante 2": 1.82
+        }
+      },
+      {
+        "inicio": 44,
+        "fin": 46,
+        "hablantes": {
+          "Hablante 2": 1.25
+        }
+      },
+      {
+        "inicio": 46,
+        "fin": 48,
+        "hablantes": {
+          "Hablante 2": 1.22
+        }
+      },
+      {
+        "inicio": 48,
+        "fin": 50,
+        "hablantes": {
+          "Hablante 2": 1.85
+        }
+      },
+      {
+        "inicio": 50,
+        "fin": 52,
+        "hablantes": {
+          "Hablante 2": 2.0
+        }
+      },
+      {
+        "inicio": 52,
+        "fin": 54,
+        "hablantes": {
+          "Hablante 2": 1.73
+        }
+      },
+      {
+        "inicio": 54,
+        "fin": 56,
+        "hablantes": {
+          "Hablante 2": 1.55
+        }
+      },
+      {
+        "inicio": 56,
+        "fin": 58,
+        "hablantes": {
+          "Hablante 2": 0.34,
+          "Hablante 3": 1.24
+        }
+      },
+      {
+        "inicio": 58,
+        "fin": 60,
+        "hablantes": {
+          "Hablante 3": 1.76
+        }
+      },
+      {
+        "inicio": 60,
+        "fin": 62,
+        "hablantes": {
+          "Hablante 3": 1.73
+        }
+      },
+      {
+        "inicio": 62,
+        "fin": 64,
+        "hablantes": {
+          "Hablante 3": 1.57
+        }
+      },
+      {
+        "inicio": 64,
+        "fin": 66,
+        "hablantes": {
+          "Hablante 1": 0.45
+        }
+      },
+      {
+        "inicio": 66,
+        "fin": 67.16,
+        "hablantes": {}
+      }
+    ]
   },
   "segmentos": [
     {
@@ -210,20 +514,453 @@
       "hablante": "Hablante 1"
     }
   ],
-  "metodo": "ERes2Net + WebRTC VAD + agrupamiento jerárquico",
+  "metodo": "ERes2Net + WebRTC VAD + agrupamiento jerárquico (pocas huellas para el espectral)",
   "advertencias": [
     "Estimación acústica: puede confundir voces parecidas o dividir una misma voz.",
     "Las voces simultáneas no se identifican por separado.",
     "Las intervenciones breves se asignan a las voces de referencia; una persona que solo habla brevemente puede no distinguirse."
   ],
+  "hablantes_solicitados": null,
   "diagnostico_conteo": {
     "referencias_totales": 39,
     "referencias_utilizadas": 39,
     "candidatos": [],
+    "espectral_omitido": "menos de 150 huellas distintas",
     "salto_fusion": 0.2658,
     "corte_adaptado": 0.6405,
     "estrategia": "jerarquico_promedio_coseno",
     "umbral_distancia": 0.6,
-    "silueta_elegida": 0.449
+    "silueta_elegida": 0.449,
+    "distancias_entre_hablantes": {
+      "Hablante 1": {
+        "Hablante 1": 0.0,
+        "Hablante 2": 0.994,
+        "Hablante 3": 0.987
+      },
+      "Hablante 2": {
+        "Hablante 1": 0.994,
+        "Hablante 2": 0.0,
+        "Hablante 3": 0.65
+      },
+      "Hablante 3": {
+        "Hablante 1": 0.987,
+        "Hablante 2": 0.65,
+        "Hablante 3": 0.0
+      }
+    },
+    "huellas_extraidas": 43,
+    "huellas_fiables": 39
+  },
+  "envolvente": {
+    "paso_seg": 0.1679,
+    "valores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.126,
+      0.157,
+      0.138,
+      0.119,
+      0.085,
+      0.073,
+      0.062,
+      0.061,
+      0.05,
+      0.05,
+      0.043,
+      0.088,
+      0.257,
+      0.289,
+      0.165,
+      0.185,
+      0.04,
+      0.022,
+      0.015,
+      0.015,
+      0.014,
+      0.3,
+      0.255,
+      0.285,
+      0.101,
+      0.053,
+      0.011,
+      0.009,
+      0.009,
+      0.008,
+      0.007,
+      0.204,
+      0.219,
+      0.124,
+      0.103,
+      0.094,
+      0.057,
+      0.005,
+      0.004,
+      0.004,
+      0.004,
+      0.003,
+      0.003,
+      0.003,
+      0.003,
+      0.003,
+      0.004,
+      0.007,
+      0.007,
+      0.009,
+      0.01,
+      0.011,
+      0.012,
+      0.015,
+      0.012,
+      0.014,
+      0.014,
+      0.094,
+      0.382,
+      0.324,
+      0.492,
+      0.389,
+      0.537,
+      0.349,
+      0.333,
+      0.132,
+      0.024,
+      0.148,
+      0.658,
+      0.579,
+      0.582,
+      0.267,
+      0.063,
+      0.021,
+      0.027,
+      0.026,
+      0.285,
+      0.675,
+      0.546,
+      0.573,
+      0.22,
+      0.121,
+      0.022,
+      0.026,
+      0.028,
+      0.294,
+      0.64,
+      0.196,
+      0.025,
+      0.493,
+      0.633,
+      0.638,
+      0.459,
+      0.517,
+      0.165,
+      0.023,
+      0.025,
+      0.019,
+      0.262,
+      0.336,
+      0.164,
+      0.392,
+      0.271,
+      0.339,
+      0.222,
+      0.107,
+      0.073,
+      0.438,
+      0.258,
+      0.092,
+      0.019,
+      0.02,
+      0.021,
+      0.31,
+      0.513,
+      0.408,
+      0.745,
+      0.444,
+      0.523,
+      0.343,
+      0.254,
+      0.038,
+      0.027,
+      0.045,
+      0.036,
+      0.173,
+      0.548,
+      0.425,
+      0.325,
+      0.502,
+      0.281,
+      0.027,
+      0.095,
+      0.461,
+      0.456,
+      0.409,
+      0.257,
+      0.047,
+      0.018,
+      0.03,
+      0.028,
+      0.216,
+      0.367,
+      0.272,
+      0.117,
+      0.035,
+      0.019,
+      0.024,
+      0.426,
+      0.557,
+      0.61,
+      0.628,
+      0.523,
+      0.453,
+      0.244,
+      0.021,
+      0.017,
+      0.02,
+      0.018,
+      0.393,
+      0.647,
+      0.554,
+      0.504,
+      0.365,
+      0.405,
+      0.445,
+      0.376,
+      0.325,
+      0.268,
+      0.069,
+      0.047,
+      0.037,
+      0.089,
+      0.656,
+      0.397,
+      0.539,
+      0.133,
+      0.416,
+      0.9,
+      0.587,
+      0.417,
+      0.193,
+      0.213,
+      0.089,
+      0.054,
+      0.021,
+      0.019,
+      0.025,
+      0.578,
+      0.602,
+      0.462,
+      0.367,
+      0.202,
+      0.046,
+      0.029,
+      0.429,
+      0.317,
+      0.401,
+      0.365,
+      0.331,
+      0.27,
+      0.238,
+      0.186,
+      0.201,
+      0.308,
+      0.137,
+      0.265,
+      0.757,
+      0.264,
+      0.284,
+      0.245,
+      0.241,
+      0.163,
+      0.172,
+      0.416,
+      1.0,
+      0.437,
+      0.168,
+      0.344,
+      0.085,
+      0.079,
+      0.369,
+      0.581,
+      0.399,
+      0.408,
+      0.104,
+      0.512,
+      0.294,
+      0.283,
+      0.132,
+      0.099,
+      0.269,
+      0.357,
+      0.251,
+      0.352,
+      0.339,
+      0.203,
+      0.034,
+      0.183,
+      0.356,
+      0.263,
+      0.38,
+      0.24,
+      0.027,
+      0.194,
+      0.339,
+      0.348,
+      0.517,
+      0.258,
+      0.259,
+      0.031,
+      0.021,
+      0.022,
+      0.019,
+      0.029,
+      0.299,
+      0.54,
+      0.311,
+      0.507,
+      0.188,
+      0.032,
+      0.023,
+      0.168,
+      0.333,
+      0.207,
+      0.033,
+      0.02,
+      0.019,
+      0.025,
+      0.473,
+      0.563,
+      0.448,
+      0.14,
+      0.015,
+      0.034,
+      0.354,
+      0.215,
+      0.105,
+      0.037,
+      0.025,
+      0.517,
+      0.186,
+      0.219,
+      0.459,
+      0.291,
+      0.405,
+      0.32,
+      0.241,
+      0.21,
+      0.248,
+      0.495,
+      0.415,
+      0.356,
+      0.304,
+      0.066,
+      0.028,
+      0.03,
+      0.2,
+      0.228,
+      0.094,
+      0.032,
+      0.022,
+      0.021,
+      0.474,
+      0.334,
+      0.15,
+      0.52,
+      0.524,
+      0.218,
+      0.034,
+      0.017,
+      0.017,
+      0.237,
+      0.414,
+      0.292,
+      0.083,
+      0.151,
+      0.534,
+      0.412,
+      0.257,
+      0.078,
+      0.019,
+      0.021,
+      0.042,
+      0.802,
+      0.387,
+      0.384,
+      0.746,
+      0.131,
+      0.31,
+      0.268,
+      0.514,
+      0.27,
+      0.025,
+      0.024,
+      0.133,
+      0.524,
+      0.881,
+      0.836,
+      0.755,
+      0.607,
+      0.253,
+      0.264,
+      0.282,
+      0.029,
+      0.024,
+      0.42,
+      0.333,
+      0.376,
+      0.239,
+      0.422,
+      0.689,
+      0.533,
+      0.756,
+      0.364,
+      0.193,
+      0.071,
+      0.023,
+      0.143,
+      0.523,
+      0.566,
+      0.507,
+      0.52,
+      0.623,
+      0.12,
+      0.034,
+      0.032,
+      0.036,
+      0.034,
+      0.032,
+      0.189,
+      0.375,
+      0.036,
+      0.031,
+      0.03,
+      0.023,
+      0.021,
+      0.02,
+      0.018,
+      0.016,
+      0.02,
+      0.011,
+      0.01,
+      0.009,
+      0.004,
+      0.0
+    ]
+  },
+  "deteccion_voz": {
+    "regiones_detectadas": 36,
+    "contextos_utilizados": 17,
+    "tiempo_voz_detectada_seg": 50.73,
+    "tiempo_voz_descartada_seg": 0.0,
+    "tiempo_sin_voz_seg": 16.43
   }
 }

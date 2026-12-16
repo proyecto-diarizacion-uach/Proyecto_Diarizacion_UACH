@@ -186,6 +186,53 @@ class DiarizacionTests(unittest.TestCase):
         self.assertEqual(len(set(d._agrupar(x, max_speakers=3,
             umbral_distancia=.6, estrategia='jerarquico'))), 3)
 
+    def voces_sinteticas(self, cantidad, por_voz=160, semilla=0):
+        rng = np.random.default_rng(semilla)
+        centros = rng.normal(size=(cantidad, 192))
+        return np.vstack([c + rng.normal(size=(por_voz, 192)) for c in centros])
+
+    def test_espectral_cuenta_voces_y_respeta_limite(self):
+        for cantidad in (1, 2, 4, 6):
+            diagnostico = {}
+            etiquetas = d._agrupar(self.voces_sinteticas(cantidad), estrategia='espectral',
+                                   diagnostico=diagnostico)
+            self.assertEqual(len(set(etiquetas)), cantidad)
+            self.assertEqual(diagnostico['estrategia'], 'espectral_refinado')
+        self.assertEqual(len(set(d._agrupar(self.voces_sinteticas(4), estrategia='espectral',
+                                            max_speakers=3))), 3)
+
+    def test_espectral_con_pocas_huellas_usa_jerarquico(self):
+        x = np.repeat(np.eye(4), 3, axis=0)
+        diagnostico = {}
+        etiquetas = d._agrupar(x, umbral_distancia=.6, estrategia='espectral', diagnostico=diagnostico)
+        self.assertEqual(len(set(etiquetas)), 4)
+        self.assertEqual(diagnostico['estrategia'], 'jerarquico_promedio_coseno')
+        self.assertIn('espectral_omitido', diagnostico)
+
+    def test_espectral_audio_repetido_no_crea_voces(self):
+        # Huellas casi idénticas repetidas se unen antes de armar el grafo.
+        base = self.voces_sinteticas(2, por_voz=40)
+        rng = np.random.default_rng(1)
+        x = np.vstack([base + 1e-3 * rng.normal(size=base.shape) for _ in range(12)])
+        diagnostico = {}
+        etiquetas = d._agrupar(x, umbral_distancia=.6, estrategia='espectral', diagnostico=diagnostico)
+        self.assertEqual(len(set(etiquetas)), 2)
+        self.assertIn('espectral_omitido', diagnostico)
+
+    def test_agrupamiento_invalido(self):
+        with self.assertRaises(ValueError):
+            d.ejecutar_diarizacion('ejemplo.wav', agrupamiento='otro')
+
+    def test_espectral_desde_ejecutar_diarizacion(self):
+        with patch.object(d, '_cargar_audio', return_value=np.ones(80000) * .1), \
+                patch.object(d, '_intervalos_voz', return_value=[(0, 25600), (48000, 80000)]), \
+                patch.object(d, '_agrupar', wraps=d._agrupar) as agrupar, \
+                patch.object(d, '_encoder') as encoder:
+            encoder.return_value.embed_utterance.side_effect = [np.array([1., 0.]), np.array([0., 1.])]
+            reporte = d.ejecutar_diarizacion('ejemplo.wav')
+        self.assertEqual(agrupar.call_args.kwargs['estrategia'], 'espectral')
+        self.assertIn('jerárquico (pocas huellas', reporte['metodo'])
+
 
 if __name__ == '__main__':
     unittest.main()

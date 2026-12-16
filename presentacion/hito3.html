@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dIArizat.io · Hito 3 · ACUS220</title>
+<link rel="icon" type="image/png" href="../web/static/img/logo.png">
+<style>
+/* Misma visual que la página: papel, grano, paleta verde/naranja,
+   Geneva para el nombre, Verdana para títulos y Heiti TC para el texto. */
+:root {
+  --verde-oscuro: #143829; --verde: #2B5B3F; --naranja: #E9972D; --siena: #C4501B; --oxido: #A0361B;
+  --crema: #f4ecdc; --tarjeta: rgba(250, 246, 237, .92); --texto: #143829; --suave: rgba(20, 56, 41, .7);
+  --linea: rgba(20, 56, 41, .18);
+  /* Colores de gráfico validados (CVD con etiquetas directas): */
+  --serie-auto: #C4501B; --serie-ayuda: #2F7A4E; --serie-antes: #8a8f86;
+  --titulo: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --cuerpo: "Heiti TC", "STHeiti", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+  --logo: Geneva, Verdana, sans-serif;
+  --ruido: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #1d1f1c; overflow: hidden; }
+body { font-family: var(--cuerpo); color: var(--texto); }
+.escenario { position: fixed; inset: 0; display: grid; place-items: center; }
+.slide {
+  position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; margin: -450px 0 0 -800px;
+  padding: 72px 96px 0; overflow: hidden; display: none; flex-direction: column;
+  background: linear-gradient(rgba(246, 240, 228, .62), rgba(246, 240, 228, .62)), url("../web/static/img/papel.jpg") center / cover;
+  background-color: #e9e1d2;
+}
+.slide.activa { display: flex; }
+.slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--ruido); background-size: 180px; opacity: .16; mix-blend-mode: multiply; z-index: 5; }
+h1, h2, h3, .num, .kpi strong { font-family: var(--titulo); font-weight: 400; margin: 0; }
+h2 { font-size: 54px; line-height: 1.08; text-transform: uppercase; letter-spacing: -.01em; }
+.antetitulo { font-size: 20px; color: var(--siena); margin: 0 0 14px; letter-spacing: .04em; }
+.bajada { font-size: 26px; line-height: 1.45; margin: 18px 0 0; max-width: 1180px; }
+.pie { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 22px 0 28px; border-top: 1px solid var(--linea); font-size: 17px; color: var(--suave); }
+.pie .marca { font-family: var(--logo); color: var(--siena); }
+.contenido { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 24px; }
+.card { background: var(--tarjeta); border-radius: 4px; padding: 30px 32px; }
+.fila { display: grid; gap: 22px; }
+.mensaje { margin-top: 30px; background: var(--verde-oscuro); color: var(--crema); border-radius: 4px; padding: 24px 32px; font-size: 25px; line-height: 1.4; }
+.mensaje b { color: var(--naranja); font-weight: 400; font-family: var(--titulo); }
+
+/* Portada */
+.portada { padding: 0; flex-direction: row; }
+.portada .izq { position: relative; width: 58%; color: var(--crema); padding: 76px 80px; display: flex; flex-direction: column;
+  background:
+    radial-gradient(70% 55% at 12% 18%, #143829 0%, rgba(20,56,41,0) 70%),
+    radial-gradient(60% 70% at 82% 42%, #E9972D 0%, rgba(233,151,45,0) 72%),
+    radial-gradient(55% 45% at 50% 62%, #C4501B 0%, rgba(196,80,27,0) 70%),
+    radial-gradient(70% 60% at 10% 95%, #2B5B3F 0%, rgba(43,91,63,0) 75%),
+    linear-gradient(155deg, #143829 0%, #A0361B 55%, #143829 100%); }
+.portada .izq::before { content: ""; position: absolute; inset: 0; background-image: var(--ruido); background-size: 160px; opacity: .45; mix-blend-mode: overlay; }
+.portada .izq > * { position: relative; z-index: 1; }
+.portada .der { width: 42%; position: relative; }
+.portada .der img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.marca-grande { display: flex; align-items: center; gap: 18px; font-family: var(--logo); font-size: 40px; }
+.marca-grande img { width: 92px; }
+.portada h1 { font-size: 84px; line-height: 1.02; margin-top: 70px; }
+.portada .hito { font-size: 30px; margin-top: 18px; color: rgba(244,236,220,.9); }
+.portada .datos { margin-top: 0; font-size: 22px; line-height: 1.6; color: rgba(244,236,220,.92); }
+.portada .datos b { font-family: var(--titulo); font-weight: 400; font-size: 26px; color: var(--crema); }
+.portada .der::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 300px; background: linear-gradient(rgba(10,22,16,.85) 35%, rgba(10,22,16,0)); }
+.portada .der .escudo { inset: 44px 44px auto auto; z-index: 2; width: 340px; height: auto; object-fit: contain; filter: drop-shadow(0 1px 6px rgba(0,0,0,.55)); }
+.ondas { display: block; width: calc(100% + 160px); height: 200px; margin: auto -80px 6px; opacity: .85; }
+
+/* Tarjetas de cifras */
+.kpis { grid-template-columns: repeat(4, 1fr); }
+.kpi strong { display: block; font-size: 58px; line-height: 1; }
+.kpi span { display: block; margin-top: 14px; font-size: 21px; line-height: 1.4; color: var(--suave); }
+
+/* Lista de pendientes */
+.pendientes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin-top: 34px; }
+.pend { background: var(--tarjeta); border-radius: 4px; padding: 18px 24px; display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px; align-items: start; }
+.pend h3 { font-size: 22px; line-height: 1.25; }
+.pend p { grid-column: 2; margin: 0; font-size: 18px; line-height: 1.4; color: var(--suave); }
+.estado { grid-row: span 2; align-self: center; text-align: center; border-radius: 9999px; padding: 8px 0; font-size: 17px; font-family: var(--titulo); }
+.hecho { background: var(--verde-oscuro); color: var(--crema); }
+.parcial { background: var(--naranja); color: var(--verde-oscuro); }
+.curso { background: transparent; color: var(--verde-oscuro); border: 2px solid var(--verde-oscuro); }
+.pendiente { background: #d9d1c1; color: var(--suave); }
+
+/* Datos */
+.dos-col { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; margin-top: 34px; }
+.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; font-size: 22px; line-height: 1.4; }
+.lista li { padding-left: 26px; position: relative; }
+.lista li::before { content: ""; position: absolute; left: 0; top: 11px; width: 12px; height: 12px; border-radius: 50%; background: var(--naranja); }
+.lista b { font-weight: 400; font-family: var(--titulo); }
+.mini-barras { display: grid; gap: 12px; margin-top: 18px; }
+.mb { display: grid; grid-template-columns: 110px 1fr 46px; align-items: center; gap: 14px; font-size: 19px; }
+.mb .t { height: 22px; background: #e6dfd0; border-radius: 4px; overflow: hidden; }
+.mb .t i { display: block; height: 100%; background: var(--verde-oscuro); border-radius: 0 4px 4px 0; }
+.mb b { font-weight: 400; text-align: right; font-family: var(--titulo); }
+h3.sub { font-size: 24px; margin-bottom: 6px; }
+.nota { font-size: 17px; color: var(--suave); margin: 18px 0 0; line-height: 1.45; }
+
+/* Pipeline */
+.pipe { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 44px; position: relative; }
+.etapa { background: var(--tarjeta); border-radius: 4px; padding: 22px 20px; min-height: 250px; position: relative; }
+.etapa .num { font-size: 20px; color: var(--naranja); }
+.etapa h3 { font-size: 22px; margin: 12px 0 10px; text-transform: uppercase; line-height: 1.2; }
+.etapa p { margin: 0; font-size: 17.5px; line-height: 1.45; }
+.etapa .tag { display: inline-block; margin-top: 14px; font-size: 14.5px; font-family: var(--titulo); padding: 5px 12px; border-radius: 9999px; }
+.etapa .tag.nuevo { background: var(--verde-oscuro); color: var(--crema); }
+.etapa .tag.prueba { border: 1.5px solid var(--verde-oscuro); }
+.eval-banda { margin-top: 14px; background: var(--verde-oscuro); color: var(--crema); border-radius: 4px; padding: 20px 26px; font-size: 21px; display: flex; gap: 22px; align-items: center; }
+.eval-banda b { font-family: var(--titulo); font-weight: 400; color: var(--naranja); white-space: nowrap; }
+
+/* Gráficos */
+.grafico { background: var(--tarjeta); border-radius: 4px; padding: 30px 34px; }
+.barra-h { display: grid; grid-template-columns: 330px 1fr 270px; gap: 20px; align-items: center; font-size: 23px; margin: 18px 0; }
+.barra-h .pista { height: 46px; background: #e6dfd0; border-radius: 4px; overflow: hidden; }
+.barra-h .pista i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.barra-h b { font-family: var(--titulo); font-weight: 400; font-size: 34px; text-align: right; white-space: nowrap; }
+.barra-h small { font-family: var(--cuerpo); font-size: 17px; color: var(--suave); }
+.eje { display: grid; grid-template-columns: 330px 1fr 270px; gap: 20px; font-size: 15px; color: var(--suave); }
+.eje div { display: flex; justify-content: space-between; border-top: 1px solid var(--linea); padding-top: 6px; }
+.apilada { display: flex; height: 46px; border-radius: 4px; overflow: hidden; background: #e6dfd0; }
+.apilada i { display: block; height: 100%; border-right: 2px solid var(--crema); }
+.apilada i:last-child { border-right: 0; }
+.leyenda { display: flex; gap: 26px; font-size: 18px; margin-top: 18px; color: var(--suave); flex-wrap: wrap; }
+.leyenda span { display: inline-flex; align-items: center; gap: 8px; }
+.leyenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 21px; }
+.tabla th { text-align: left; font-weight: 400; color: var(--suave); font-size: 17px; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+.tabla td { padding: 12px 10px; border-bottom: 1px solid var(--linea); }
+.tabla td.n { font-family: var(--titulo); text-align: right; }
+.tabla th.n { text-align: right; }
+
+/* Plataforma */
+.plat { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; margin-top: 30px; }
+.mock { background: var(--tarjeta); border-radius: 4px; padding: 22px 24px; }
+.mock-head { display: flex; justify-content: space-between; font-size: 17px; margin-bottom: 14px; }
+.mock-head strong { font-family: var(--titulo); font-weight: 400; text-transform: uppercase; }
+.mock-head span { color: var(--suave); }
+.lane { display: grid; grid-template-columns: 70px 1fr; align-items: center; font-size: 15px; margin: 9px 0; }
+.track { position: relative; height: 16px; border-radius: 9999px; background: #e6dfd0; }
+.track i { position: absolute; top: 3px; height: 10px; border-radius: 9999px; background: var(--verde-oscuro); }
+.track i.c2 { background: var(--naranja); }
+.onda { display: flex; align-items: center; gap: 2px; height: 70px; margin: 16px 0 4px; }
+.onda span { flex: 1; background: var(--verde-oscuro); opacity: .85; border-radius: 2px; }
+.onda span.a { background: var(--naranja); opacity: 1; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.chip { border: 1px solid var(--verde-oscuro); border-radius: 9999px; padding: 6px 15px; font-size: 16px; }
+.chip.on { background: var(--verde-oscuro); color: var(--crema); }
+.rec { display: flex; align-items: center; gap: 16px; }
+.rec .orb { width: 58px; height: 58px; border-radius: 50%; background: var(--siena); position: relative; flex-shrink: 0; }
+.rec .orb::after { content: ""; position: absolute; inset: 20px; border-radius: 50%; background: var(--crema); }
+.rec .vivo { display: flex; align-items: center; gap: 3px; height: 50px; flex: 1; }
+.rec .vivo span { flex: 1; background: var(--verde-oscuro); border-radius: 2px; }
+.rec .vivo span:nth-child(3n) { background: var(--naranja); }
+.mocks { display: grid; gap: 16px; }
+
+/* Decisiones */
+.decisiones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.dec { background: var(--tarjeta); border-radius: 4px; padding: 20px 22px; }
+.dec h3 { font-size: 21px; text-transform: uppercase; margin-bottom: 10px; }
+.paso { display: grid; grid-template-columns: 112px 1fr; gap: 10px; font-size: 17px; line-height: 1.38; margin: 5px 0; }
+.paso span { color: var(--siena); font-family: var(--titulo); font-size: 15px; padding-top: 3px; }
+
+/* Cierre */
+.cierre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 32px; }
+.cierre-grid h3 { font-size: 26px; text-transform: uppercase; margin-bottom: 16px; }
+.numerada { counter-reset: n; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.numerada li { counter-increment: n; display: grid; grid-template-columns: 44px 1fr; font-size: 20.5px; line-height: 1.42; }
+.numerada li::before { content: counter(n, decimal-leading-zero); font-family: var(--titulo); color: var(--naranja); }
+.numerada b { font-weight: 400; font-family: var(--titulo); }
+.refs { font-size: 16.5px; line-height: 1.45; margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+.refs i { font-style: italic; }
+.gracias { font-family: var(--titulo); font-size: 46px; margin: 0 0 6px; text-transform: uppercase; }
+
+/* Barra de navegación (no se imprime) */
+.nav { transition: opacity .3s; }
+body.quieto .nav { opacity: 0; pointer-events: none; }
+.nav { position: fixed; bottom: 14px; right: 18px; z-index: 20; display: flex; gap: 8px; align-items: center; font: 14px var(--cuerpo); color: #cfc8b8; }
+.nav button { background: rgba(20,56,41,.85); color: var(--crema); border: 0; border-radius: 9999px; padding: 8px 16px; font: inherit; cursor: pointer; }
+.progreso { position: fixed; left: 0; top: 0; height: 4px; background: var(--naranja); z-index: 20; transition: width .25s; }
+.notas { display: none; }
+body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(20,56,41,.96); color: var(--crema); font-size: 17px; line-height: 1.5; padding: 16px 24px 60px; max-height: 30vh; overflow: auto; }
+
+@media print {
+  @page { size: 1600px 900px; margin: 0; }
+  html, body { background: none; overflow: visible; height: auto; }
+  .escenario { position: static; display: block; }
+  .slide { display: flex !important; position: relative; left: 0; top: 0; margin: 0; transform: none !important; page-break-after: always; break-after: page; }
+  .nav, .progreso, .notas { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="progreso" id="progreso"></div>
+<div class="escenario" id="escenario">
+
+<!-- 1 · PORTADA -->
+<section class="slide portada" data-notas="Presentamos el cierre de dIArizat.io, nuestro sistema de diarización de hablantes. Somos Benjamin Rojas y Javier Martinez, del curso ACUS220.">
+  <div class="izq">
+    <div class="marca-grande"><img src="../web/static/img/logo-blanco.png" alt="">dIArizat.io</div>
+    <h1>Diarización<br>de hablantes</h1>
+    <p class="hito">Hito 3 · Cierre del proyecto</p>
+    <canvas class="ondas" aria-hidden="true"></canvas>
+    <div class="datos">
+      <b>Benjamin Rojas Barahona · Javier Martinez</b><br>
+      ACUS220 — Acústica Computacional con Python<br>
+      Universidad Austral de Chile · Diciembre de 2026
+    </div>
+  </div>
+  <div class="der">
+    <img src="../web/static/img/conversacion.jpg" alt="Personas conversando">
+    <img class="escudo" src="../web/static/img/uach-blanco.png" alt="Universidad Austral de Chile · Facultad de Ciencias de la Ingeniería">
+  </div>
+</section>
+
+<!-- 2 · PUNTO DE PARTIDA -->
+<section class="slide" data-notas="Recordatorio breve. El problema es saber quién habló, cuándo y cuánto en una grabación con varias personas. En el Hito 2 medimos el sistema con ocho audios propios: el DER fue 43,6 por ciento y solo en cuatro de ocho acertó la cantidad de voces. Dejamos una lista de pendientes, que es lo que revisamos ahora.">
+  <p class="antetitulo">01 · Punto de partida</p>
+  <h2>Dónde terminó el Hito 2</h2>
+  <p class="bajada">El problema sigue siendo el mismo: en una grabación con varias personas, determinar <b style="font-weight:400;font-family:var(--titulo)">quién habló, cuándo y cuánto</b>, sin enviar el audio a ningún servicio externo.</p>
+  <div class="contenido">
+    <div class="fila kpis">
+      <div class="card kpi"><strong>8</strong><span>audios propios anotados a mano (94 turnos)</span></div>
+      <div class="card kpi"><strong>43,6 %</strong><span>DER global medido en esos 8 audios</span></div>
+      <div class="card kpi"><strong>4 de 8</strong><span>audios con la cantidad de voces correcta</span></div>
+      <div class="card kpi"><strong>6</strong><span>gráficos nuevos en el dashboard web</span></div>
+    </div>
+    <div class="mensaje">Conclusión del Hito 2: <b>el sistema se equivoca sobre todo al contar las voces.</b> Por eso propusimos dejar que el usuario indique la cantidad y probar otras formas de agrupar.</div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 02</span></div>
+</section>
+
+<!-- 3 · PENDIENTES -->
+<section class="slide" data-notas="Esta es la lista de lo que quedó pendiente en el Hito 2 y su estado actual. Implementamos la cantidad de hablantes en la interfaz, la grabación directa y una interfaz nueva. Además agregamos una evaluación con un corpus externo de 50 llamadas. El agrupamiento espectral ya es el método predeterminado: en CallHome bajó el DER de 33,4 a 21,3 por ciento. Las voces breves quedaron resueltas en parte y la segmentación de sherpa-onnx quedó pendiente.">
+  <p class="antetitulo">02 · Qué hicimos desde el Hito 2</p>
+  <h2>Los pendientes, uno por uno</h2>
+  <div class="pendientes">
+    <div class="pend"><span class="estado hecho">Hecho</span><h3>Indicar cuántos hablantes hay</h3><p>Selector en la interfaz: Automático, 1 a 6 u otro número. El agrupamiento respeta esa cantidad.</p></div>
+    <div class="pend"><span class="estado hecho">Hecho</span><h3>Grabar en la plataforma</h3><p>Grabación con el micrófono, con pausa y reanudación. El audio se convierte a WAV en el navegador.</p></div>
+    <div class="pend"><span class="estado hecho">Hecho</span><h3>Evaluar con más datos</h3><p>50 llamadas del corpus CallHome Spanish, con y sin indicar la cantidad de voces. No estaba en el plan.</p></div>
+    <div class="pend"><span class="estado hecho">Hecho</span><h3>Mejorar la interfaz visual</h3><p>Página nueva: portada, abstract, cómo funciona, evaluación, herramienta y dashboard.</p></div>
+    <div class="pend"><span class="estado hecho">Hecho</span><h3>Separar mejor las voces</h3><p>Agrupamiento espectral predeterminado (SpectralCluster). En CallHome el DER baja de 33,4 % a 21,3 % y el conteo correcto sube de 21 a 33 de 50.</p></div>
+    <div class="pend"><span class="estado parcial">Parcial</span><h3>Recuperar intervenciones breves</h3><p>Los fragmentos cortos se asignan a una voz existente en vez de crear una nueva. Quien habla muy poco aún puede perderse.</p></div>
+    <div class="pend"><span class="estado pendiente">Pendiente</span><h3>Segmentación de sherpa-onnx</h3><p>Detectar cambios de hablante antes de agrupar. No alcanzamos a probarla.</p></div>
+    <div class="pend"><span class="estado pendiente">No realizado</span><h3>Configurar el tipo de ambiente</h3><p>Lo dejamos de lado: la cantidad de hablantes tenía mucho más efecto en el error.</p></div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 03</span></div>
+</section>
+
+<!-- 4 · DATOS -->
+<section class="slide" data-notas="Para medir con más rigor usamos CallHome Spanish: llamadas telefónicas reales con turnos anotados a mano. Tomamos 50 llamadas, casi cinco horas de voz anotada. La mayoría tiene dos hablantes. Tuvimos que descartar seis llamadas porque el audio estaba cortado respecto de la anotación.">
+  <p class="antetitulo">03 · Datos</p>
+  <h2>50 llamadas reales en español</h2>
+  <div class="dos-col">
+    <div class="card">
+      <ul class="lista">
+        <li><b>CallHome Spanish</b> (LDC / TalkBank): llamadas telefónicas con turnos anotados a mano, en centésimas de segundo.</li>
+        <li><b>50 llamadas</b>, WAV mono a 16 kHz, con <b>4,66 h</b> de voz anotada.</li>
+        <li>Usamos una copia abierta en Hugging Face (<i>kamilakesbi/callhome_spa</i>), porque la versión oficial tiene acceso restringido. Licencia CC BY-NC-SA 4.0.</li>
+        <li>Descartamos <b>6 llamadas</b> con el audio cortado (unos 400 s de audio frente a unos 620 s de anotación) y las reemplazamos por otras.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="sub">Hablantes por llamada</h3>
+      <div class="mini-barras">
+        <div class="mb"><span>2 voces</span><div class="t"><i style="width:100%"></i></div><b>32</b></div>
+        <div class="mb"><span>3 voces</span><div class="t"><i style="width:37.5%"></i></div><b>12</b></div>
+        <div class="mb"><span>4 voces</span><div class="t"><i style="width:6.25%"></i></div><b>2</b></div>
+        <div class="mb"><span>5 voces</span><div class="t"><i style="width:9.4%"></i></div><b>3</b></div>
+        <div class="mb"><span>7 voces</span><div class="t"><i style="width:3.1%"></i></div><b>1</b></div>
+      </div>
+      <p class="nota">Métrica: DER (tasa de error de diarización) con marcos de 10 ms y asignación óptima de etiquetas. Collar de 0,25 s en cada cambio de turno; el habla superpuesta no se puntúa.</p>
+    </div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 04</span></div>
+</section>
+
+<!-- 5 · PIPELINE -->
+<section class="slide" data-notas="El pipeline mantiene las etapas del Hito 2. Lo nuevo es la entrada por micrófono, la posibilidad de indicar la cantidad de hablantes antes de agrupar y la evaluación automática contra CallHome. El agrupamiento pasó a ser espectral; en audios cortos, de menos de 150 huellas distintas, se mantiene el jerárquico porque es más estable con pocos datos.">
+  <p class="antetitulo">04 · Pipeline actualizado</p>
+  <h2>Qué cambió en el proceso</h2>
+  <div class="contenido" style="justify-content:flex-start;padding-top:10px">
+  <div class="pipe">
+    <div class="etapa"><span class="num">01</span><h3>Entrada</h3><p>Archivo de audio o grabación desde el micrófono.</p><span class="tag nuevo">Nuevo: grabar</span></div>
+    <div class="etapa"><span class="num">02</span><h3>Decodificación</h3><p>FFmpeg convierte a mono de 16 kHz.</p></div>
+    <div class="etapa"><span class="num">03</span><h3>Detección de voz</h3><p>WebRTC VAD en marcos de 30 ms; une pausas cortas.</p></div>
+    <div class="etapa"><span class="num">04</span><h3>Huella vocal</h3><p>ERes2Net: un vector de 192 números por ventana de hasta 3,2 s.</p></div>
+    <div class="etapa"><span class="num">05</span><h3>Agrupamiento</h3><p>Espectral (SpectralCluster); jerárquico en audios cortos. Cantidad estimada o indicada.</p><span class="tag nuevo">Nuevo: cantidad</span> <span class="tag nuevo">Nuevo: espectral</span></div>
+    <div class="etapa"><span class="num">06</span><h3>Turnos y dashboard</h3><p>Línea de tiempo, participación, transiciones; CSV y JSON.</p></div>
+  </div>
+  <div class="eval-banda"><b>Nuevo: evaluación</b><span>Cada cambio se mide con <i style="font-style:normal;font-family:var(--titulo)">evaluar.py</i> sobre las 50 llamadas, en dos modos: sin ayuda (cantidad estimada) y con ayuda (cantidad real indicada).</span></div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 05</span></div>
+</section>
+
+<!-- 6 · RESULTADO PRINCIPAL -->
+<section class="slide" data-notas="El resultado principal: con el agrupamiento jerárquico anterior, el DER global automático era 33,39 por ciento. Con el espectral baja a 21,33 por ciento, un tercio menos, y el conteo correcto sube de 21 a 33 de 50 llamadas. Si además le indicamos la cantidad de hablantes, el error queda en 18,88 por ciento.">
+  <p class="antetitulo">05 · Resultados</p>
+  <h2>El agrupamiento espectral recorta un tercio del error</h2>
+  <div class="contenido">
+    <div class="grafico">
+      <div class="barra-h"><span>Jerárquico (antes)<br><small>automático, método del Hito 2</small></span><div class="pista"><i style="width:66.78%;background:var(--serie-antes)"></i></div><b>33,39 % <small>de error</small></b></div>
+      <div class="barra-h"><span>Espectral (ahora)<br><small>automático, método predeterminado</small></span><div class="pista"><i style="width:42.66%;background:var(--serie-auto)"></i></div><b>21,33 % <small>de error</small></b></div>
+      <div class="barra-h"><span>Con la cantidad<br><small>se le indica la cantidad real</small></span><div class="pista"><i style="width:37.76%;background:var(--serie-ayuda)"></i></div><b>18,88 % <small>de error</small></b></div>
+      <div class="eje"><span></span><div><span>0 %</span><span>10 %</span><span>20 %</span><span>30 %</span><span>40 %</span><span>50 %</span></div><span></span></div>
+    </div>
+    <div class="fila kpis" style="margin-top:22px">
+      <div class="card kpi"><strong>33 / 50</strong><span>llamadas con el conteo correcto (antes 21)</span></div>
+      <div class="card kpi"><strong style="font-size:46px;white-space:nowrap">41,2 → 14,8</strong><span>DER mediano automático por llamada (%); con la cantidad, 13,7</span></div>
+      <div class="card kpi"><strong>0</strong><span>llamadas con voces de más (antes 10)</span></div>
+      <div class="card kpi"><strong>11,5 %</strong><span>menos error al indicar la cantidad (antes 43,5 %)</span></div>
+    </div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>DER global, 50 llamadas CallHome Spanish · Hito 3 · 06</span></div>
+</section>
+
+<!-- 7 · DÓNDE ESTÁ EL ERROR -->
+<section class="slide" data-notas="Al separar el DER en sus tres partes se ve de dónde viene la mejora. La voz omitida y la falsa alarma no cambian, porque dependen del detector de voz. Todo el cambio está en la confusión: con el espectral baja de 27,19 a 15,13 por ciento. Además, el espectral eliminó el sobreconteo: antes 10 llamadas tenían voces de más y ahora ninguna. El error que queda es sobre todo contar de menos.">
+  <p class="antetitulo">05 · Resultados</p>
+  <h2>El error está en asignar las voces</h2>
+  <div class="dos-col" style="grid-template-columns:1.25fr 1fr">
+    <div class="grafico">
+      <h3 class="sub">DER separado en sus tres partes (% del tiempo de voz)</h3>
+      <div class="barra-h" style="grid-template-columns:220px 1fr 110px"><span>Automático</span><div class="apilada"><i style="width:6.26%;background:#8a8f86"></i><i style="width:6.14%;background:#bdb7a8"></i><i style="width:30.26%;background:var(--serie-auto)"></i></div><b style="font-size:28px">21,33</b></div>
+      <div class="barra-h" style="grid-template-columns:220px 1fr 110px"><span>Con la cantidad</span><div class="apilada"><i style="width:6.26%;background:#8a8f86"></i><i style="width:6.14%;background:#bdb7a8"></i><i style="width:25.36%;background:var(--serie-ayuda)"></i></div><b style="font-size:28px">18,88</b></div>
+      <div class="leyenda"><span><i style="background:#8a8f86"></i>Voz omitida 3,13</span><span><i style="background:#bdb7a8"></i>Falsa alarma 3,07</span><span><i style="background:var(--serie-auto)"></i>Confusión 15,13 (automático)</span><span><i style="background:var(--serie-ayuda)"></i>Confusión 12,68 (con la cantidad)</span></div>
+      <p class="nota">La escala de las barras va de 0 a 50 %.</p>
+    </div>
+    <div class="card">
+      <h3 class="sub">Conteo automático de voces (llamadas)</h3>
+      <table class="tabla">
+        <tr><th>Resultado</th><th class="n">Jerárquico</th><th class="n">Espectral</th></tr>
+        <tr><td>Acierta la cantidad</td><td class="n">21</td><td class="n">33</td></tr>
+        <tr><td>Cuenta menos voces</td><td class="n">19</td><td class="n">17</td></tr>
+        <tr><td>Cuenta más voces</td><td class="n">10</td><td class="n">0</td></tr>
+      </table>
+      <p class="nota">Omisión y falsa alarma no cambian entre modos porque dependen del detector de voz, no del agrupamiento.</p>
+    </div>
+  </div>
+  <div class="mensaje">El espectral eliminó el sobreconteo: <b>de 10 llamadas con voces de más a 0.</b> El error que queda es sobre todo contar de menos.</div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 07</span></div>
+</section>
+
+<!-- 8 · CUÁNDO NO SIRVE -->
+<section class="slide" data-notas="Con el espectral, indicar la cantidad aporta poco en promedio: el error pasa de 21,33 a 18,88 por ciento. Mejoran 15 llamadas, 24 quedan iguales y 11 empeoran. Diez de las que mejoran eran llamadas donde el sistema contaba de menos. En las que empeoran, la persona que menos habla ocupa una mediana de 14 por ciento del tiempo: obligar al sistema a buscarla termina partiendo la voz principal.">
+  <p class="antetitulo">06 · Interpretación</p>
+  <h2>Cuándo sirve indicar la cantidad</h2>
+  <div class="dos-col">
+    <div class="card">
+      <h3 class="sub">Con la cantidad: 15 mejoran, 24 iguales, 11 empeoran</h3>
+      <ul class="lista" style="margin-top:14px">
+        <li>De las 15 que mejoran, en <b>10</b> el modo automático contaba <b>menos voces</b> que las reales.</li>
+        <li>En las 11 que empeoran, la persona que menos habla ocupa una mediana de <b>14,1 %</b> del tiempo de voz, frente a <b>38,6 %</b> en las otras 39.</li>
+        <li>Al forzar esa voz, el sistema no encuentra suficiente evidencia de ella y <b>divide la voz principal</b>.</li>
+      </ul>
+      <p class="nota">Se cuenta como cambio una diferencia de más de 0,5 puntos de DER.</p>
+    </div>
+    <div class="card">
+      <h3 class="sub">DER medio por llamada según cantidad de voces</h3>
+      <table class="tabla">
+        <tr><th>Voces reales</th><th class="n">Llamadas</th><th class="n">Automático</th><th class="n">Con la cantidad</th></tr>
+        <tr><td>2</td><td class="n">32</td><td class="n">16,7 %</td><td class="n">15,4 %</td></tr>
+        <tr><td>3</td><td class="n">12</td><td class="n">32,5 %</td><td class="n">28,9 %</td></tr>
+        <tr><td>4 o más</td><td class="n">6</td><td class="n">29,1 %</td><td class="n">19,8 %</td></tr>
+      </table>
+      <p class="nota">Promedio simple de las llamadas de cada grupo; el grupo de 4 o más tiene solo 6 llamadas.</p>
+    </div>
+  </div>
+  <div class="mensaje">Con el espectral, la ayuda aporta poco en promedio (21,33 % → 18,88 %) y <b>sirve sobre todo cuando el sistema cuenta de menos.</b> Por eso la interfaz deja Automático por defecto.</div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 08</span></div>
+</section>
+
+<!-- 9 · PLATAFORMA -->
+<section class="slide" data-notas="Así quedó la plataforma. Se puede subir un archivo o grabar directamente, indicar la cantidad de hablantes y ver los resultados como dashboard: línea de tiempo, participación, turnos y quién habla después de quién. Cada tramo se puede escuchar y los resultados se exportan. Todo corre en el equipo del usuario.">
+  <p class="antetitulo">07 · Plataforma</p>
+  <h2>La herramienta, como quedó</h2>
+  <div class="plat">
+    <div class="mocks">
+      <div class="mock">
+        <div class="mock-head"><strong>Línea de tiempo</strong><span>ejemplo ilustrativo</span></div>
+        <div class="lane"><b style="font-weight:400">Voz 1</b><div class="track"><i style="left:2%;width:24%"></i><i style="left:46%;width:14%"></i><i style="left:80%;width:16%"></i></div></div>
+        <div class="lane"><b style="font-weight:400">Voz 2</b><div class="track"><i class="c2" style="left:27%;width:18%"></i><i class="c2" style="left:61%;width:18%"></i></div></div>
+        <div class="onda" id="onda-mock"></div>
+      </div>
+      <div class="mock">
+        <div class="mock-head"><strong>¿Cuántos hablantes hay?</strong><span>opcional</span></div>
+        <div class="chips"><span class="chip on">Automático</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">5</span><span class="chip">6</span><span class="chip">Otro…</span></div>
+      </div>
+      <div class="mock">
+        <div class="mock-head"><strong>Grabar ahora</strong><span>00:42</span></div>
+        <div class="rec"><span class="orb"></span><div class="vivo" id="vivo"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <ul class="lista">
+        <li><b>Subir o grabar</b> el audio desde el navegador, con pausa y reanudación.</li>
+        <li><b>Indicar la cantidad</b> de hablantes o dejarla en Automático.</li>
+        <li><b>Dashboard</b>: indicadores, participación por hablante, composición del audio, línea de tiempo, actividad, dinámica de turnos y matriz de transiciones.</li>
+        <li><b>Escuchar</b> cada tramo o solo a una persona.</li>
+        <li><b>Exportar</b> los turnos en CSV y el reporte en JSON.</li>
+        <li>Página rediseñada con abstract, pipeline y resultados de la evaluación. <b>Todo corre en local.</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 09</span></div>
+</section>
+
+<!-- 10 · DECISIONES Y DIFICULTADES -->
+<section class="slide" data-notas="Estas son las decisiones principales que tomamos y por qué. La más importante fue descartar las llamadas con audio cortado: sin esa revisión, una llamada recibía la cantidad equivocada de voces y los resultados quedaban sesgados. También cambiamos la forma de medir para que sea comparable con la literatura, por lo que el 43,6 del Hito 2 no se puede comparar directamente con estos números. Por último, el espectral creaba voces de más en audios cortos, así que lo usamos solo desde 150 huellas distintas.">
+  <p class="antetitulo">08 · Decisiones y dificultades</p>
+  <h2>Qué decidimos y por qué</h2>
+  <div class="decisiones">
+    <div class="dec"><h3>Datos externos</h3>
+      <div class="paso"><span>Pensábamos</span><div>usar la versión oficial de CallHome.</div></div>
+      <div class="paso"><span>Observamos</span><div>que tiene acceso restringido.</div></div>
+      <div class="paso"><span>Decidimos</span><div>usar la copia abierta en Hugging Face, leyendo sus archivos directamente.</div></div></div>
+    <div class="dec"><h3>Audios cortados</h3>
+      <div class="paso"><span>Pensábamos</span><div>usar las 50 primeras llamadas.</div></div>
+      <div class="paso"><span>Observamos</span><div>6 audios terminaban unos 200 s antes que su anotación: el error se inflaba y la "ayuda" indicaba voces que no se escuchaban.</div></div>
+      <div class="paso"><span>Decidimos</span><div>verificar la duración y reemplazarlos.</div></div></div>
+    <div class="dec"><h3>Cómo medir</h3>
+      <div class="paso"><span>Pensábamos</span><div>repetir la medición del Hito 2.</div></div>
+      <div class="paso"><span>Observamos</span><div>que no excluía el habla superpuesta ni usaba collar.</div></div>
+      <div class="paso"><span>Decidimos</span><div>usar collar de 0,25 s y no puntuar la superposición. El 43,6 % del Hito 2 no es comparable con estos números.</div></div></div>
+    <div class="dec"><h3>Cantidad de hablantes</h3>
+      <div class="paso"><span>Pensábamos</span><div>mejorar solo el conteo automático.</div></div>
+      <div class="paso"><span>Observamos</span><div>que la confusión explica casi todo el error.</div></div>
+      <div class="paso"><span>Decidimos</span><div>ofrecer la cantidad como opción y dejar Automático por defecto, porque a veces empeora.</div></div></div>
+    <div class="dec"><h3>Agrupamiento espectral</h3>
+      <div class="paso"><span>Pensábamos</span><div>cambiar al espectral en todos los audios.</div></div>
+      <div class="paso"><span>Observamos</span><div>que en audios cortos o repetidos creaba voces de más (hasta 16 en una grabación) y rompía pruebas que antes pasaban.</div></div>
+      <div class="paso"><span>Decidimos</span><div>una regla híbrida: espectral desde 150 huellas distintas y jerárquico por debajo.</div></div></div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 10</span></div>
+</section>
+
+<!-- 11 · CONCLUSIONES Y PRÓXIMOS PASOS -->
+<section class="slide" data-notas="Lo principal que aprendimos es que medir con datos externos cambió nuestras prioridades: el problema no es detectar la voz, sino contar y separar a las personas. Cambiar al agrupamiento espectral bajó el error automático de 33,39 a 21,33 por ciento. Como siguientes pasos queremos recuperar las intervenciones breves, probar la segmentación de sherpa-onnx y, sobre todo, desplegar la plataforma en un servidor, idealmente de la universidad.">
+  <p class="antetitulo">09 · Conclusiones</p>
+  <h2>Qué aprendimos y qué sigue</h2>
+  <div class="cierre-grid">
+    <div class="card">
+      <h3>Aprendimos</h3>
+      <ol class="numerada">
+        <li><span>Medir con <b>datos externos</b> cambió las prioridades: ocho audios propios no bastaban para decidir.</span></li>
+        <li><span>El detector de voz funciona; el error está en <b>contar y separar</b> a las personas.</span></li>
+        <li><span>El espectral baja el DER automático de <b>33,39 % a 21,33 %</b>, y la cantidad indicada lo deja en <b>18,88 %</b>.</span></li>
+        <li><span>Revisar los datos antes de medir evitó conclusiones equivocadas.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Próximos pasos</h3>
+      <ol class="numerada">
+        <li><span><b>Recuperar intervenciones breves</b> analizando varios fragmentos cortos juntos.</span></li>
+        <li><span>Probar la <b>segmentación de sherpa-onnx</b> antes de agrupar.</span></li>
+        <li><span><b>Desplegar en un servidor</b>, idealmente de la universidad: requiere HTTPS para el micrófono, límite de tamaño y borrar los audios al terminar.</span></li>
+        <li><span>Detectar el <b>habla superpuesta</b>, que hoy no se separa.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 11</span></div>
+</section>
+
+<!-- 12 · REFERENCIAS, IA Y CIERRE -->
+<section class="slide" data-notas="Estas son las referencias del proyecto y nuestra declaración de uso de inteligencia artificial. Gracias.">
+  <p class="antetitulo">10 · Referencias y uso de IA</p>
+  <h2 class="gracias">Gracias</h2>
+  <div class="dos-col" style="margin-top:22px;grid-template-columns:1.35fr 1fr">
+    <div class="card">
+      <h3 class="sub">Referencias</h3>
+      <ol class="refs">
+        <li>Canavan, A., Graff, D. y Zipperlen, G. (1997). <i>CALLHOME Spanish Speech</i>. LDC. Copia usada: <i>kamilakesbi/callhome_spa</i> (Hugging Face), CC BY-NC-SA 4.0.</li>
+        <li>Chen, Y. et al. (2023). <i>An Enhanced Res2Net with Local and Global Feature Fusion for Speaker Verification</i>. Interspeech. Modelo de 3D-Speaker.</li>
+        <li>Wang, Q. et al. (2018). <i>Speaker Diarization with LSTM</i>. ICASSP. Paquete SpectralCluster.</li>
+        <li>k2-fsa. <i>sherpa-onnx</i>. github.com/k2-fsa/sherpa-onnx</li>
+        <li>WebRTC VAD (py-webrtcvad), FFmpeg, scikit-learn, SciPy, Flask.</li>
+        <li>Fotografía de portada y texturas: <i>(completar la fuente)</i>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 class="sub">Declaración de uso de IA</h3>
+      <p style="font-size:19px;line-height:1.5;margin:10px 0 0">En esta etapa usamos Claude (Anthropic) y Codex / ChatGPT (OpenAI) como apoyo para programar los scripts de evaluación con CallHome, rediseñar la página web y preparar el informe y esta presentación. La selección de datos, la revisión de los resultados, las decisiones metodológicas y la interpretación las realizó el equipo.</p>
+    </div>
+  </div>
+  <div class="pie"><span class="marca">dIArizat.io</span><span>Benjamin Rojas Barahona · Javier Martinez · ACUS220 · UACH</span></div>
+</section>
+
+</div>
+
+<div class="notas" id="notas"></div>
+<div class="nav"><span id="contador"></span><button id="ant" aria-label="Diapositiva anterior">Anterior</button><button id="sig" aria-label="Diapositiva siguiente">Siguiente</button></div>
+
+<script>
+(function () {
+  'use strict';
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  function escalar() {
+    const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    slides.forEach((el) => { el.style.transform = `scale(${s})`; });
+  }
+  function mostrar(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('activa', k === i));
+    document.getElementById('contador').textContent = `${i + 1} / ${slides.length}`;
+    document.getElementById('progreso').style.width = `${((i + 1) / slides.length) * 100}%`;
+    document.getElementById('notas').textContent = slides[i].dataset.notas || '';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.getElementById('ant').onclick = () => mostrar(i - 1);
+  document.getElementById('sig').onclick = () => mostrar(i + 1);
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); mostrar(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); mostrar(i - 1); }
+    if (e.key === 'Home') mostrar(0);
+    if (e.key === 'End') mostrar(slides.length - 1);
+    if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('ver-notas');
+    if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  window.addEventListener('resize', escalar);
+  // Los botones se ocultan si el mouse no se mueve, para no tapar la diapositiva.
+  let quieto;
+  function despertar() { document.body.classList.remove('quieto'); clearTimeout(quieto); quieto = setTimeout(() => document.body.classList.add('quieto'), 1800); }
+  document.addEventListener('mousemove', despertar); despertar();
+
+  // Barras decorativas de los ejemplos.
+  function barras(id, n, f, activos) {
+    const c = document.getElementById(id); if (!c) return;
+    for (let k = 0; k < n; k++) {
+      const b = document.createElement('span');
+      b.style.height = Math.round((0.18 + 0.82 * Math.abs(Math.sin(k * 0.55) * Math.cos(k * f))) * 100) + '%';
+      if (activos && k >= activos[0] && k < activos[1]) b.className = 'a';
+      c.appendChild(b);
+    }
+  }
+  barras('onda-mock', 80, 0.21, [27, 45]);
+  barras('vivo', 34, 0.33);
+
+  // Ondas sonoras en la portada (igual que en la página).
+  document.querySelectorAll('canvas.ondas').forEach((canvas) => {
+    const ctx = canvas.getContext('2d');
+    const W = 928, H = 200; canvas.width = W * 2; canvas.height = H * 2; ctx.scale(2, 2);
+    const capas = [[1.6, .9, 1, .95, 2.2], [2.3, -1.3, .7, .55, 1.6], [3.1, 1.7, .5, .4, 1.3], [1.1, -.6, .8, .3, 1.2]];
+    function dibujar(t) {
+      ctx.clearRect(0, 0, W, H);
+      const habla = 0.55 + 0.45 * Math.abs(Math.sin(t * 0.9) * Math.sin(t * 0.37 + 1));
+      capas.forEach(([f, v, a, o, g]) => {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 3) {
+          const u = x / W, env = Math.exp(-Math.pow((u - 0.42) / 0.26, 2));
+          const y = H * 0.58 + Math.sin(u * Math.PI * 4 * f + t * v * 2) * env * H * 0.36 * a * habla;
+          x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(244,236,220,${o})`; ctx.lineWidth = g; ctx.stroke();
+      });
+    }
+    if (reducido) { dibujar(1); return; }
+    (function cuadro(ms) { if (canvas.offsetParent !== null) dibujar(ms / 1000); requestAnimationFrame(cuadro); })(0);
+  });
+
+  escalar(); mostrar(i);
+})();
+</script>
+</body>
+</html>
