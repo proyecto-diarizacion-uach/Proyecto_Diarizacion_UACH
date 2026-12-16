@@ -185,10 +185,106 @@ def _resumen_vad(duracion, regiones, validas, voz_atribuida):
     }
 
 
+@lru_cache(maxsize=1)
+def _segmentador():
+    """Segmentación pyannote 3.0 vía sherpa-onnx, con las huellas de ERes2Net."""
+    import sherpa_onnx
+    from modelo_voz import obtener_modelo, obtener_segmentacion
+    return sherpa_onnx.OfflineSpeakerDiarization(sherpa_onnx.OfflineSpeakerDiarizationConfig(
+        segmentation=sherpa_onnx.OfflineSpeakerSegmentationModelConfig(
+            pyannote=sherpa_onnx.OfflineSpeakerSegmentationPyannoteModelConfig(
+                model=str(obtener_segmentacion()), window_shift_ratio=0.5),
+            num_threads=2),
+        embedding=sherpa_onnx.SpeakerEmbeddingExtractorConfig(
+            model=str(obtener_modelo()), num_threads=2),
+        clustering=sherpa_onnx.FastClusteringConfig(num_clusters=-1, threshold=0.5)))
+
+
+def _cambios_hablante(wav):
+    """Muestras donde empieza o termina la voz de alguien, según la segmentación.
+
+    Solo se usan los límites: la identidad de cada voz la sigue decidiendo el
+    agrupamiento propio sobre todo el archivo.
+    """
+    resultado = _segmentador().process(np.asarray(wav, dtype=np.float32))
+    bordes = {int(round(t * SAMPLE_RATE)) for s in resultado.sort_by_start_time()
+              for t in (s.start, s.end)}
+    return np.array(sorted(b for b in bordes if 0 < b < len(wav)), dtype=np.int64)
+
+
+def _cortar_en_cambios(contextos, cambios, minimo=8000):
+    """Partir cada contexto de voz en los cambios de hablante que contiene.
+
+    Un trozo menor que `minimo` muestras (0,5 s) no basta para una huella: se
+    une al trozo anterior del mismo contexto (o al siguiente si es el primero).
+    """
+    piezas = []
+    for inicio, fin in contextos:
+        dentro = cambios[(cambios > inicio) & (cambios < fin)]
+        limites = [inicio, *dentro.tolist(), fin]
+        trozos = []
+        for a, b in zip(limites, limites[1:]):
+            if trozos and (b - a < minimo or trozos[-1][1] - trozos[-1][0] < minimo):
+                trozos[-1] = (trozos[-1][0], b)
+            else:
+                trozos.append((a, b))
+        piezas.extend(trozos)
+    return piezas
+
+
+def _reasignar_por_segmentos(wav, regiones, validas, embeddings, etiquetas):
+    """Asignar cada trozo entre cambios de hablante a la voz más parecida.
+
+    Las voces (sus huellas promedio) vienen del agrupamiento de ventanas largas,
+    que es más estable; los trozos solo deciden a quién pertenece cada tramo.
+    """
+    x = np.asarray(embeddings, dtype=float)
+    centros = _centros(x / np.linalg.norm(x, axis=1, keepdims=True), etiquetas)
+    piezas = _cortar_en_cambios(validas, _cambios_hablante(wav))
+    huellas, tramos, indices, _ = _extraer_huellas(wav, regiones, piezas)
+    y = np.asarray(huellas, dtype=float)
+    y = y / np.maximum(np.linalg.norm(y, axis=1, keepdims=True), 1e-12)
+    voces = np.unique(etiquetas)[np.argmax(y @ centros.T, axis=1)]
+    return tramos, voces[indices]
+
+
+def _normalizar_nivel(fragmento):
+    """Llevar el fragmento a un nivel RMS común (ganancia máxima ×10)."""
+    fragmento = fragmento.copy()
+    rms = float(np.sqrt(np.mean(fragmento ** 2)))
+    if rms > 1e-8:
+        fragmento = np.clip(fragmento * min(10.0, 0.0316 / rms), -1, 1)
+    return fragmento
+
+
+def _extraer_huellas(wav, regiones, validas, motor="eres2net"):
+    """Huellas por ventana y tramos de voz que cada huella representa."""
+    embeddings, tramos, indices_tramos, duraciones_contexto = [], [], [], []
+    encoder = _encoder(motor)
+    indice_region = 0
+    for inicio, fin in validas:
+        for a, b, t0, t1 in _ventanas(inicio, fin, 51200 if motor == "eres2net" else 25600):
+            indice_huella = len(embeddings)
+            embeddings.append(encoder.embed_utterance(_normalizar_nivel(wav[a:b])))
+            duraciones_contexto.append((b - a) / SAMPLE_RATE)
+            # Intersecar atribuciones con el VAD original: las pausas usadas
+            # como contexto no se contabilizan como tiempo hablado.
+            while indice_region < len(regiones) and regiones[indice_region][1] <= t0:
+                indice_region += 1
+            j = indice_region
+            while j < len(regiones) and regiones[j][0] < t1:
+                desde, hasta = max(t0, regiones[j][0]), min(t1, regiones[j][1])
+                if hasta > desde:
+                    tramos.append((desde / SAMPLE_RATE, hasta / SAMPLE_RATE))
+                    indices_tramos.append(indice_huella)
+                j += 1
+    return embeddings, tramos, indices_tramos, duraciones_contexto
+
+
 def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
                          num_speakers=None, umbral_distancia=None,
                          agresividad_vad=0, motor="eres2net",
-                         agrupamiento="espectral") -> dict:
+                         agrupamiento="espectral", segmentacion=False) -> dict:
     """Agrupar voces con cantidad opcional. No separa voces simultáneas.
 
     ERes2Net usa por defecto agrupamiento espectral con afinidad refinada
@@ -198,6 +294,11 @@ def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
     33,4 % a 21,3 %. El motor opcional resemblyzer conserva la selección por
     silueta (umbral 0.15) y no usa este parámetro.
     Los umbrales pertenecen a espacios de huellas distintos y no son equivalentes.
+    segmentacion=True: las voces se definen igual que sin ella, con las ventanas
+    largas; después cada tramo se reasigna con huellas de trozos cortados en los
+    cambios de hablante que detecta pyannote 3.0 (sherpa-onnx). Así una
+    intervención breve tiene su propia huella en vez de mezclarse con la voz
+    anterior.
     """
     if motor not in ("eres2net", "resemblyzer"):
         raise ValueError("motor debe ser 'eres2net' o 'resemblyzer'.")
@@ -242,29 +343,8 @@ def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
         advertencias.append("No se detectó voz utilizable; esto no garantiza ausencia de personas.")
         return reporte_vacio(regiones)
 
-    embeddings, tramos, indices_tramos, duraciones_contexto = [], [], [], []
-    encoder = _encoder(motor)
-    indice_region = 0
-    for inicio, fin in validas:
-        for a, b, t0, t1 in _ventanas(inicio, fin, 51200 if motor == "eres2net" else 25600):
-            fragmento = wav[a:b].copy()
-            rms = float(np.sqrt(np.mean(fragmento ** 2)))
-            if rms > 1e-8:
-                fragmento = np.clip(fragmento * min(10.0, 0.0316 / rms), -1, 1)
-            indice_huella = len(embeddings)
-            embeddings.append(encoder.embed_utterance(fragmento))
-            duraciones_contexto.append((b - a) / SAMPLE_RATE)
-            # Intersecar atribuciones con el VAD original: las pausas usadas
-            # como contexto no se contabilizan como tiempo hablado.
-            while indice_region < len(regiones) and regiones[indice_region][1] <= t0:
-                indice_region += 1
-            j = indice_region
-            while j < len(regiones) and regiones[j][0] < t1:
-                desde, hasta = max(t0, regiones[j][0]), min(t1, regiones[j][1])
-                if hasta > desde:
-                    tramos.append((desde / SAMPLE_RATE, hasta / SAMPLE_RATE))
-                    indices_tramos.append(indice_huella)
-                j += 1
+    embeddings, tramos, indices_tramos, duraciones_contexto = _extraer_huellas(
+        wav, regiones, validas, motor)
     diagnostico = {}
     etiquetas = _agrupar(embeddings, max_speakers, umbral_distancia, num_speakers,
                          duraciones_contexto=duraciones_contexto, diagnostico=diagnostico,
@@ -283,10 +363,18 @@ def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
         advertencias.append("Solo se distinguió un grupo de voz; esto no confirma que haya una sola persona.")
     if num_speakers is not None and len(np.unique(etiquetas)) != num_speakers:
         advertencias.append("No se pudieron distinguir todas las voces indicadas con las huellas disponibles.")
-    reporte = _reporte(nombre, duracion, tramos, etiquetas[indices_tramos], advertencias)
+    if segmentacion and motor == "eres2net" and len(np.unique(etiquetas)) > 1:
+        tramos, etiquetas_tramos = _reasignar_por_segmentos(
+            wav, regiones, validas, embeddings, etiquetas)
+        metodo += " + segmentación pyannote"
+        diagnostico["segmentacion"] = "pyannote 3.0: tramos reasignados en cambios de hablante"
+    else:
+        etiquetas_tramos = etiquetas[indices_tramos]
+    reporte = _reporte(nombre, duracion, tramos, etiquetas_tramos, advertencias)
     reporte["hablantes_solicitados"] = num_speakers
     if diagnostico.get("espectral_omitido"):
-        metodo = "ERes2Net + WebRTC VAD + agrupamiento jerárquico (pocas huellas para el espectral)"
+        metodo = metodo.replace("agrupamiento espectral",
+                                "agrupamiento jerárquico (pocas huellas para el espectral)")
     reporte["metodo"] = metodo
     if "distancias_entre_grupos" in diagnostico:
         nombres = _nombres(etiquetas[indices_tramos])

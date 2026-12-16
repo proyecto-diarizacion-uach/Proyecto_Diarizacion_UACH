@@ -9,6 +9,10 @@ MAX_REFERENCIAS = 512
 MIN_HUELLAS_ESPECTRAL = 150  # Con menos (audios de ~2 min o menos) se usa el jerárquico.
 VECINOS_ESPECTRAL = 10  # Vecinas mínimas que conserva cada huella en la afinidad.
 FUSION_ESPECTRAL = 0.15  # Distancia coseno mínima entre huellas promedio de voces distintas.
+# Si la mayor brecha indica una sola voz, se prueba la mejor brecha de 2 o más
+# cuando alcanza esta fracción de la primera (la fusión decide si es la misma
+# persona). Ajustado con 20 llamadas CallHome; una sola persona no se divide.
+RELACION_BRECHA = 0.75
 
 
 def _entero_positivo(valor, nombre):
@@ -212,7 +216,16 @@ def _espectral(y, max_speakers=None, diagnostico=None, max_grupos=20):
     # recortar antes ocultaría la brecha real y daría una sola voz.
     tope = min(n - 1, max_grupos)
     razones = valores[:tope] / valores[1:tope + 1]
-    cantidad = min(int(np.argmax(razones)) + 1, max_speakers or n)
+    cantidad = int(np.argmax(razones)) + 1
+    if cantidad == 1 and tope > 1:
+        # En llamadas telefónicas la primera brecha suele ganar por poco aunque
+        # haya varias voces; una sola persona deja la segunda brecha muy atrás.
+        segunda = int(np.argmax(razones[1:])) + 2
+        if razones[segunda - 1] >= RELACION_BRECHA * razones[0]:
+            cantidad = segunda
+            if diagnostico is not None:
+                diagnostico["brecha_secundaria"] = round(float(razones[segunda - 1] / razones[0]), 3)
+    cantidad = min(cantidad, max_speakers or n)
     if diagnostico is not None:
         diagnostico.update(estrategia="espectral_refinado", percentil_afinidad=round(float(percentil), 3),
                            fusion_espectral=FUSION_ESPECTRAL)
