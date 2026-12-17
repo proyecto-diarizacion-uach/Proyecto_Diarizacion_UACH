@@ -6,40 +6,40 @@
   "hablantes_detectados": 3,
   "hablantes": {
     "Hablante 1": {
-      "segundos": 1.98,
-      "porcentaje": 3.9,
-      "porcentaje_archivo": 2.9,
-      "turnos": 4,
-      "turno_medio_seg": 0.49,
+      "segundos": 4.52,
+      "porcentaje": 8.9,
+      "porcentaje_archivo": 6.7,
+      "turnos": 9,
+      "turno_medio_seg": 0.5,
       "turno_mas_largo_seg": 1.53,
       "primera_intervencion_seg": 2.37,
       "ultima_intervencion_seg": 64.83
     },
     "Hablante 2": {
-      "segundos": 35.85,
-      "porcentaje": 70.7,
-      "porcentaje_archivo": 53.4,
-      "turnos": 25,
-      "turno_medio_seg": 1.43,
+      "segundos": 29.38,
+      "porcentaje": 57.9,
+      "porcentaje_archivo": 43.7,
+      "turnos": 22,
+      "turno_medio_seg": 1.34,
       "turno_mas_largo_seg": 4.5,
       "primera_intervencion_seg": 4.26,
-      "ultima_intervencion_seg": 56.34
+      "ultima_intervencion_seg": 63.75
     },
     "Hablante 3": {
-      "segundos": 12.9,
-      "porcentaje": 25.4,
-      "porcentaje_archivo": 19.2,
-      "turnos": 9,
-      "turno_medio_seg": 1.43,
+      "segundos": 16.83,
+      "porcentaje": 33.2,
+      "porcentaje_archivo": 25.1,
+      "turnos": 12,
+      "turno_medio_seg": 1.4,
       "turno_mas_largo_seg": 2.19,
-      "primera_intervencion_seg": 18.84,
-      "ultima_intervencion_seg": 63.75
+      "primera_intervencion_seg": 15.22,
+      "ultima_intervencion_seg": 62.4
     }
   },
   "resumen": {
-    "turnos_totales": 38,
-    "cambios_de_hablante": 9,
-    "turno_medio_seg": 1.33,
+    "turnos_totales": 43,
+    "cambios_de_hablante": 20,
+    "turno_medio_seg": 1.18,
     "porcentaje_voz_archivo": 75.5,
     "pausas_entre_turnos": 35,
     "pausa_media_seg": 0.34,
@@ -55,24 +55,24 @@
       "fin": 10.65,
       "duracion_seg": 1.98,
       "despues_de": "Hablante 2",
-      "antes_de": "Hablante 2"
+      "antes_de": "Hablante 1"
     },
-    "equilibrio_participacion": 65.5
+    "equilibrio_participacion": 81.7
   },
   "transiciones": {
     "Hablante 1": {
-      "Hablante 1": 2,
-      "Hablante 2": 1,
-      "Hablante 3": 0
+      "Hablante 1": 4,
+      "Hablante 2": 3,
+      "Hablante 3": 1
     },
     "Hablante 2": {
-      "Hablante 1": 0,
-      "Hablante 2": 21,
-      "Hablante 3": 4
+      "Hablante 1": 3,
+      "Hablante 2": 13,
+      "Hablante 3": 6
     },
     "Hablante 3": {
       "Hablante 1": 1,
-      "Hablante 2": 3,
+      "Hablante 2": 6,
       "Hablante 3": 5
     }
   },
@@ -116,28 +116,33 @@
         "inicio": 10,
         "fin": 12,
         "hablantes": {
-          "Hablante 2": 1.35
+          "Hablante 1": 1.35
         }
       },
       {
         "inicio": 12,
         "fin": 14,
         "hablantes": {
-          "Hablante 2": 2.0
+          "Hablante 1": 0.01,
+          "Hablante 2": 1.99
         }
       },
       {
         "inicio": 14,
         "fin": 16,
         "hablantes": {
-          "Hablante 2": 1.97
+          "Hablante 2": 0.56,
+          "Hablante 1": 0.63,
+          "Hablante 3": 0.78
         }
       },
       {
         "inicio": 16,
         "fin": 18,
         "hablantes": {
-          "Hablante 2": 1.85
+          "Hablante 3": 0.1,
+          "Hablante 1": 0.55,
+          "Hablante 2": 1.2
         }
       },
       {
@@ -174,7 +179,8 @@
         "inicio": 26,
         "fin": 28,
         "hablantes": {
-          "Hablante 2": 1.87
+          "Hablante 3": 1.05,
+          "Hablante 2": 0.82
         }
       },
       {
@@ -196,52 +202,54 @@
         "inicio": 32,
         "fin": 34,
         "hablantes": {
-          "Hablante 3": 1.51,
-          "Hablante 2": 0.07
+          "Hablante 3": 1.58
         }
       },
       {
         "inicio": 34,
         "fin": 36,
         "hablantes": {
-          "Hablante 2": 1.88
+          "Hablante 3": 0.95,
+          "Hablante 2": 0.93
         }
       },
       {
         "inicio": 36,
         "fin": 38,
         "hablantes": {
-          "Hablante 2": 1.53,
-          "Hablante 3": 0.47
+          "Hablante 2": 0.5,
+          "Hablante 3": 1.5
         }
       },
       {
         "inicio": 38,
         "fin": 40,
         "hablantes": {
-          "Hablante 3": 1.9,
-          "Hablante 2": 0.07
+          "Hablante 3": 1.97
         }
       },
       {
         "inicio": 40,
         "fin": 42,
         "hablantes": {
-          "Hablante 2": 2.0
+          "Hablante 3": 0.02,
+          "Hablante 2": 1.98
         }
       },
       {
         "inicio": 42,
         "fin": 44,
         "hablantes": {
-          "Hablante 2": 1.82
+          "Hablante 2": 1.26,
+          "Hablante 3": 0.56
         }
       },
       {
         "inicio": 44,
         "fin": 46,
         "hablantes": {
-          "Hablante 2": 1.25
+          "Hablante 3": 0.46,
+          "Hablante 2": 0.79
         }
       },
       {
@@ -305,7 +313,8 @@
         "inicio": 62,
         "fin": 64,
         "hablantes": {
-          "Hablante 3": 1.57
+          "Hablante 3": 0.4,
+          "Hablante 2": 1.17
         }
       },
       {
@@ -345,18 +354,38 @@
     },
     {
       "inicio": 10.65,
-      "fin": 14.82,
+      "fin": 12.0122,
+      "hablante": "Hablante 1"
+    },
+    {
+      "inicio": 12.0122,
+      "fin": 14.5604,
       "hablante": "Hablante 2"
     },
     {
+      "inicio": 14.5604,
+      "fin": 14.82,
+      "hablante": "Hablante 1"
+    },
+    {
       "inicio": 14.85,
+      "fin": 15.2185,
+      "hablante": "Hablante 1"
+    },
+    {
+      "inicio": 15.2185,
+      "fin": 16.096,
+      "hablante": "Hablante 3"
+    },
+    {
+      "inicio": 16.096,
       "fin": 16.53,
-      "hablante": "Hablante 2"
+      "hablante": "Hablante 1"
     },
     {
       "inicio": 16.59,
       "fin": 16.71,
-      "hablante": "Hablante 2"
+      "hablante": "Hablante 1"
     },
     {
       "inicio": 16.74,
@@ -395,6 +424,11 @@
     },
     {
       "inicio": 26.13,
+      "fin": 27.1829,
+      "hablante": "Hablante 3"
+    },
+    {
+      "inicio": 27.1829,
       "fin": 28.56,
       "hablante": "Hablante 2"
     },
@@ -411,25 +445,25 @@
     {
       "inicio": 33.93,
       "fin": 34.95,
-      "hablante": "Hablante 2"
+      "hablante": "Hablante 3"
     },
     {
       "inicio": 35.07,
-      "fin": 37.53,
+      "fin": 36.4979,
       "hablante": "Hablante 2"
     },
     {
-      "inicio": 37.53,
+      "inicio": 36.4979,
       "fin": 38.37,
       "hablante": "Hablante 3"
     },
     {
       "inicio": 38.4,
-      "fin": 39.93,
+      "fin": 40.0247,
       "hablante": "Hablante 3"
     },
     {
-      "inicio": 39.93,
+      "inicio": 40.0247,
       "fin": 42.33,
       "hablante": "Hablante 2"
     },
@@ -441,7 +475,7 @@
     {
       "inicio": 43.44,
       "fin": 44.46,
-      "hablante": "Hablante 2"
+      "hablante": "Hablante 3"
     },
     {
       "inicio": 45.21,
@@ -496,7 +530,7 @@
     {
       "inicio": 62.58,
       "fin": 63.75,
-      "hablante": "Hablante 3"
+      "hablante": "Hablante 2"
     },
     {
       "inicio": 64.11,
@@ -514,7 +548,7 @@
       "hablante": "Hablante 1"
     }
   ],
-  "metodo": "ERes2Net + WebRTC VAD + agrupamiento jerárquico (pocas huellas para el espectral)",
+  "metodo": "ERes2Net + WebRTC VAD + agrupamiento jerárquico (pocas huellas para el espectral) + segmentación pyannote",
   "advertencias": [
     "Estimación acústica: puede confundir voces parecidas o dividir una misma voz.",
     "Las voces simultáneas no se identifican por separado.",
@@ -531,6 +565,7 @@
     "estrategia": "jerarquico_promedio_coseno",
     "umbral_distancia": 0.6,
     "silueta_elegida": 0.449,
+    "segmentacion": "pyannote 3.0: tramos reasignados en cambios de hablante",
     "distancias_entre_hablantes": {
       "Hablante 1": {
         "Hablante 1": 0.0,

@@ -198,7 +198,7 @@ def pie(canvas, doc):
     canvas.saveState()
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(colors.HexColor(TINTA2))
-    canvas.drawString(2 * cm, 1.2 * cm, "Proyecto Diarización UACH · Evaluación en CallHome Spanish · 14 de diciembre de 2026")
+    canvas.drawString(2 * cm, 1.2 * cm, "Proyecto Diarización UACH · Evaluación en CallHome Spanish · 17 de diciembre de 2026")
     canvas.drawRightString(A4[0] - 2 * cm, 1.2 * cm, f"{doc.page}")
     canvas.restoreState()
 
@@ -211,13 +211,17 @@ doc = SimpleDocTemplate(str(SALIDA), pagesize=A4, leftMargin=2 * cm, rightMargin
 H = []
 H.append(P("Evaluación del diarizador en 50 llamadas reales", h1))
 H.append(P(f'<font color="{TINTA2}">¿Cuánto mejora el resultado si se le indica al sistema cuántas voces hay? '
-           f'CallHome Spanish · 14 de diciembre de 2026</font>', base))
+           f'CallHome Spanish · 17 de diciembre de 2026</font>', base))
 H.append(Spacer(1, 8))
 
 reduccion = 100 * (der_sin - der_con) / der_sin
+ayuda_mejora = der_con < der_sin
+con_signo = lambda x: ("+" if x > 0 else "") + f1(x)
+grupos_voces = {v: (der("sin", [f for f in filas if f["voces"] == v]), der("con", [f for f in filas if f["voces"] == v]))
+                for v, _ in por_voces}
 cuadro = Table([[kpi("DER global sin ayuda", f"{f1(der_sin)} %", f"mediana {f1(med_sin)} %"),
                  kpi("DER global con ayuda", f"{f1(der_con)} %", f"mediana {f1(med_con)} %"),
-                 kpi("Reducción del error", f"{f1(reduccion)} %", f"{f1(der_sin - der_con)} puntos"),
+                 kpi("Cambio al indicar la cantidad", f"{con_signo(-reduccion)} %", f"{con_signo(der_con - der_sin)} puntos"),
                  kpi("Voces acertadas sin ayuda", f"{acierto_sin} / {N}", "cantidad exacta")]],
                colWidths=[4.25 * cm] * 4)
 cuadro.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F2F4F1")),
@@ -229,13 +233,18 @@ H.append(Spacer(1, 6))
 
 H.append(P("Resumen", h2))
 H.append(P(
-    f"Se evaluó el diarizador del proyecto (huellas vocales ERes2Net y agrupamiento jerárquico) en {N} llamadas "
+    f"Se evaluó el diarizador del proyecto (huellas vocales ERes2Net, agrupamiento espectral con regla de conteo y "
+    f"segmentación pyannote 3.0) en {N} llamadas "
     f"telefónicas de 10 minutos del corpus CallHome Spanish, comparando su salida con turnos anotados a mano. "
     f"Cada llamada se procesó dos veces: <b>sin ayuda</b>, dejando que el sistema estime cuántas personas hablan, y "
     f"<b>con ayuda</b>, indicándole la cantidad real de voces, igual que al elegir el número en la página."))
 H.append(P(
-    f"Indicar la cantidad de voces baja el DER global de <b>{f1(der_sin)} %</b> a <b>{f1(der_con)} %</b>, "
-    f"una reducción relativa del {f1(reduccion)} %. La mejora es casi toda en <b>confusión de hablante</b> "
+    (f"Indicar la cantidad de voces baja el DER global de <b>{f1(der_sin)} %</b> a <b>{f1(der_con)} %</b>, "
+     f"una reducción relativa del {f1(reduccion)} %. " if ayuda_mejora else
+     f"Indicar la cantidad de voces <b>no mejora el promedio</b>: el DER global pasa de <b>{f1(der_sin)} %</b> a "
+     f"<b>{f1(der_con)} %</b> ({f1(-reduccion)} % más), aunque la mediana por llamada baja de {f1(med_sin)} % a "
+     f"{f1(med_con)} %. ") +
+    f"La diferencia está casi toda en la <b>confusión de hablante</b> "
     f"(de {f1(parte('sin', 'confusion_seg'))} a {f1(parte('con', 'confusion_seg'))} puntos): la detección de voz "
     f"no cambia, lo que cambia es a quién se le atribuye cada tramo. "
     f"Con ayuda mejoran {mejoran} llamadas, {iguales} {'queda igual' if iguales == 1 else 'quedan iguales'} y {empeoran} empeoran."))
@@ -243,6 +252,11 @@ H.append(P(
     f"El principal punto débil del modo automático es <b>estimar la cantidad de voces</b>: acierta en {acierto_sin} de {N} "
     f"llamadas; en {sub_estima} se queda corto y en {sobre_estima} se pasa. Cuando acierta, su DER es "
     f"{f1(der('sin', acierta))} %; cuando falla, sube a {f1(der('sin', falla))} %."))
+
+H.append(P(
+    "Con el mismo método de medición, el modo automático tenía un DER de 33,4 % con el agrupamiento jerárquico del "
+    f"Hito 2 y de 21,3 % con el agrupamiento espectral sin regla de conteo ni segmentación; la versión evaluada aquí "
+    f"lo deja en {f1(der_sin)} %."))
 
 H.append(P("Datos y método", h2))
 H.append(P(
@@ -296,9 +310,13 @@ H.append(KeepTogether([
 H.append(PageBreak())
 H.append(P("Según la cantidad real de voces", h2))
 H.append(Image(str(g_voces), width=13 * cm, height=13 * cm * 3.0 / 5.6))
+_baja = [v for v, (s, c) in grupos_voces.items() if c < s - 0.5]
+_sube = [v for v, (s, c) in grupos_voces.items() if c > s + 0.5]
+_nombres = lambda vs: ", ".join(f"{v} voces" for v in vs)
 H.append(P(
-    "La ayuda reduce el error en todos los grupos. Los saltos más grandes aparecen en las llamadas de 4 o más voces, "
-    "donde el modo automático más se equivoca al contar, pero son muy pocas llamadas y esas cifras son orientativas.",
+    (f"La ayuda reduce el error en las llamadas de {_nombres(_baja)}" if _baja else "La ayuda no reduce el error en ningún grupo")
+    + (f" y lo aumenta en las de {_nombres(_sube)}. " if _sube else ". ")
+    + "Los grupos con más voces tienen muy pocas llamadas, así que esas cifras son orientativas.",
     pequeno))
 
 H.append(P("¿Cuántas voces estima el sistema sin ayuda?", h2))
@@ -333,10 +351,13 @@ for texto in [
 
 H.append(P("Conclusión", h2))
 H.append(P(
-    f"Indicar la cantidad de voces es la forma más simple de mejorar la diarización: reduce el error global en "
-    f"{f1(reduccion)} % y mejora {mejoran} de {N} llamadas. Para el modo automático, la prioridad es mejorar la "
-    f"estimación del número de hablantes, que hoy acierta en {acierto_sin} de {N} casos y explica la mayor parte de "
-    f"la diferencia. En la página conviene mantener la opción de indicar la cantidad y recomendarla cuando se conozca."))
+    (f"Indicar la cantidad de voces reduce el error global en {f1(reduccion)} % y mejora {mejoran} de {N} llamadas. "
+     if ayuda_mejora else
+     f"Con la versión actual, indicar la cantidad de voces ya no mejora el promedio ({f1(der_sin)} % frente a "
+     f"{f1(der_con)} %): mejora {mejoran} llamadas y empeora {empeoran}. Solo conviene cuando el sistema cuenta de menos; "
+     f"si alguien habla muy poco, obligar al sistema a buscarlo parte la voz principal. ")
+    + f"El modo automático acierta la cantidad en {acierto_sin} de {N} llamadas; mejorar ese conteo sigue siendo la "
+    f"prioridad. Por eso la página deja Automático por defecto y ofrece la cantidad como opción."))
 
 H.append(PageBreak())
 H.append(P("Anexo: resultados por llamada", h2))

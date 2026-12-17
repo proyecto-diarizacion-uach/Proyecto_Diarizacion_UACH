@@ -23,8 +23,9 @@ Incluye una página web local y un menú de consola. El procesamiento se realiza
 1. **Preparación:** se lee el archivo y se convierte a audio mono de 16 kHz.
 2. **Detección de voz:** se localizan los intervalos donde hay habla.
 3. **Huellas vocales:** un modelo preentrenado extrae características de pequeños fragmentos.
-4. **Agrupamiento:** se comparan las huellas y se agrupan las que parecen pertenecer a la misma persona. Se usa agrupamiento espectral con la afinidad refinada de SpectralCluster (Wang et al., 2018), que también estima cuántas voces hay. Si hay menos de 150 huellas distintas (audios de unos 2 minutos o menos), se usa el agrupamiento jerárquico, porque el espectral es inestable con pocos datos. El agrupamiento jerárquico anterior sigue disponible con `agrupamiento="jerarquico"` o `evaluar.py --agrupamiento jerarquico`.
-5. **Resultados:** se etiquetan los hablantes y se suman sus tiempos de participación.
+4. **Agrupamiento:** se comparan las huellas y se agrupan las que parecen pertenecer a la misma persona. Se usa agrupamiento espectral con la afinidad refinada de SpectralCluster (Wang et al., 2018), que también estima cuántas voces hay. Si la mayor brecha entre autovalores indica una sola voz, pero la mejor brecha de dos o más voces alcanza el 75 % de ella, se prueba esa cantidad y la fusión de voces cercanas decide si era la misma persona; así se corrigen llamadas en que varias voces quedaban en un solo grupo. Si hay menos de 150 huellas distintas (audios de unos 2 minutos o menos), se usa el agrupamiento jerárquico, porque el espectral es inestable con pocos datos. El agrupamiento jerárquico anterior sigue disponible con `agrupamiento="jerarquico"` o `evaluar.py --agrupamiento jerarquico`.
+5. **Segmentación:** el modelo pyannote segmentation 3.0 (vía sherpa-onnx) detecta los cambios de hablante. El audio se corta en esos puntos y cada trozo se asigna a la voz más parecida, de modo que una intervención breve tiene su propia huella en vez de mezclarse con la voz anterior. Las voces se definen antes, con las ventanas largas; la segmentación solo decide a quién pertenece cada tramo. Se desactiva con `segmentacion=False` o `evaluar.py --no-segmentacion`.
+6. **Resultados:** se etiquetan los hablantes y se suman sus tiempos de participación.
 
 Los porcentajes se calculan sobre el **tiempo total de voz atribuida**, no sobre la duración completa del archivo.
 
@@ -36,6 +37,7 @@ Los porcentajes se calculan sobre el **tiempo total de voz atribuida**, no sobre
 | Librosa | Preparar el audio y ajustar su frecuencia de muestreo. |
 | WebRTC VAD | Detectar los intervalos con voz. |
 | ERes2Net mediante sherpa-onnx | Extraer las huellas vocales. |
+| pyannote segmentation 3.0 mediante sherpa-onnx | Detectar los cambios de hablante (modelo MIT, CNRS; 7 MB, se descarga la primera vez). |
 | Scikit-learn | Agrupar las huellas según su similitud. |
 | NumPy | Realizar cálculos numéricos sobre audio y huellas. |
 | Flask | Servir la página local y recibir solicitudes de análisis. |
@@ -154,7 +156,7 @@ Proyecto_Diarizacion/
 │   └── Audios de prueba/
 │       ├── Hablantes por turnos/
 │       └── voces parecidas/
-├── modelos/               # Modelo descargado
+├── modelos/               # Modelos descargados (huellas y segmentación)
 ├── tests/                 # Pruebas automatizadas
 └── evaluacion/            # Anotaciones, métricas y resultados
 ```

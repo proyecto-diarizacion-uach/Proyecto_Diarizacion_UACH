@@ -97,11 +97,11 @@ h3.sub { font-size: 24px; margin-bottom: 6px; }
 .nota { font-size: 17px; color: var(--suave); margin: 18px 0 0; line-height: 1.45; }
 
 /* Pipeline */
-.pipe { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 44px; position: relative; }
-.etapa { background: var(--tarjeta); border-radius: 4px; padding: 22px 20px; min-height: 250px; position: relative; }
+.pipe { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 44px; position: relative; }
+.etapa { background: var(--tarjeta); border-radius: 4px; padding: 20px 16px; min-height: 250px; position: relative; }
 .etapa .num { font-size: 20px; color: var(--naranja); }
-.etapa h3 { font-size: 22px; margin: 12px 0 10px; text-transform: uppercase; line-height: 1.2; }
-.etapa p { margin: 0; font-size: 17.5px; line-height: 1.45; }
+.etapa h3 { font-size: 20px; margin: 12px 0 10px; text-transform: uppercase; line-height: 1.2; }
+.etapa p { margin: 0; font-size: 16.5px; line-height: 1.45; }
 .etapa .tag { display: inline-block; margin-top: 14px; font-size: 14.5px; font-family: var(--titulo); padding: 5px 12px; border-radius: 9999px; }
 .etapa .tag.nuevo { background: var(--verde-oscuro); color: var(--crema); }
 .etapa .tag.prueba { border: 1.5px solid var(--verde-oscuro); }
@@ -230,7 +230,7 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
 </section>
 
 <!-- 3 · PENDIENTES -->
-<section class="slide" data-notas="Esta es la lista de lo que quedó pendiente en el Hito 2 y su estado actual. Implementamos la cantidad de hablantes en la interfaz, la grabación directa y una interfaz nueva. Además agregamos una evaluación con un corpus externo de 50 llamadas. El agrupamiento espectral ya es el método predeterminado: en CallHome bajó el DER de 33,4 a 21,3 por ciento. Las voces breves quedaron resueltas en parte y la segmentación de sherpa-onnx quedó pendiente.">
+<section class="slide" data-notas="Esta es la lista de lo que quedó pendiente en el Hito 2 y su estado actual. Implementamos la cantidad de hablantes en la interfaz, la grabación directa y una interfaz nueva. Además agregamos una evaluación con un corpus externo de 50 llamadas. Separar mejor las voces, recuperar las intervenciones breves y la segmentación de sherpa-onnx quedaron hechos: con el agrupamiento espectral, una regla de conteo y la segmentación, el DER en CallHome bajó de 33,4 a 16 por ciento. Solo dejamos fuera el tipo de ambiente.">
   <p class="antetitulo">02 · Qué hicimos desde el Hito 2</p>
   <h2>Los pendientes, uno por uno</h2>
   <div class="pendientes">
@@ -238,9 +238,9 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
     <div class="pend"><span class="estado hecho">Hecho</span><h3>Grabar en la plataforma</h3><p>Grabación con el micrófono, con pausa y reanudación. El audio se convierte a WAV en el navegador.</p></div>
     <div class="pend"><span class="estado hecho">Hecho</span><h3>Evaluar con más datos</h3><p>50 llamadas del corpus CallHome Spanish, con y sin indicar la cantidad de voces. No estaba en el plan.</p></div>
     <div class="pend"><span class="estado hecho">Hecho</span><h3>Mejorar la interfaz visual</h3><p>Página nueva: portada, abstract, cómo funciona, evaluación, herramienta y dashboard.</p></div>
-    <div class="pend"><span class="estado hecho">Hecho</span><h3>Separar mejor las voces</h3><p>Agrupamiento espectral predeterminado (SpectralCluster). En CallHome el DER baja de 33,4 % a 21,3 % y el conteo correcto sube de 21 a 33 de 50.</p></div>
-    <div class="pend"><span class="estado parcial">Parcial</span><h3>Recuperar intervenciones breves</h3><p>Los fragmentos cortos se asignan a una voz existente en vez de crear una nueva. Quien habla muy poco aún puede perderse.</p></div>
-    <div class="pend"><span class="estado pendiente">Pendiente</span><h3>Segmentación de sherpa-onnx</h3><p>Detectar cambios de hablante antes de agrupar. No alcanzamos a probarla.</p></div>
+    <div class="pend"><span class="estado hecho">Hecho</span><h3>Separar mejor las voces</h3><p>Agrupamiento espectral (SpectralCluster) con una regla que evita juntar varias voces en una. En CallHome el DER baja de 33,4 % a 16,0 % y el conteo correcto sube de 21 a 37 de 50.</p></div>
+    <div class="pend"><span class="estado hecho">Hecho</span><h3>Recuperar intervenciones breves</h3><p>Cada intervención entre dos cambios de hablante tiene su propia huella, en vez de mezclarse con la voz anterior.</p></div>
+    <div class="pend"><span class="estado hecho">Hecho</span><h3>Segmentación de sherpa-onnx</h3><p>pyannote 3.0 detecta los cambios de hablante y cada tramo se asigna a la voz más parecida. Activada por defecto.</p></div>
     <div class="pend"><span class="estado pendiente">No realizado</span><h3>Configurar el tipo de ambiente</h3><p>Lo dejamos de lado: la cantidad de hablantes tenía mucho más efecto en el error.</p></div>
   </div>
   <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 03</span></div>
@@ -275,7 +275,7 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
 </section>
 
 <!-- 5 · PIPELINE -->
-<section class="slide" data-notas="El pipeline mantiene las etapas del Hito 2. Lo nuevo es la entrada por micrófono, la posibilidad de indicar la cantidad de hablantes antes de agrupar y la evaluación automática contra CallHome. El agrupamiento pasó a ser espectral; en audios cortos, de menos de 150 huellas distintas, se mantiene el jerárquico porque es más estable con pocos datos.">
+<section class="slide" data-notas="El pipeline mantiene las etapas del Hito 2. Lo nuevo es la entrada por micrófono, la posibilidad de indicar la cantidad de hablantes antes de agrupar y la evaluación automática contra CallHome. El agrupamiento pasó a ser espectral; en audios cortos, de menos de 150 huellas distintas, se mantiene el jerárquico porque es más estable con pocos datos. Después del agrupamiento, la segmentación de pyannote detecta los cambios de hablante y cada tramo se asigna a la voz más parecida.">
   <p class="antetitulo">04 · Pipeline actualizado</p>
   <h2>Qué cambió en el proceso</h2>
   <div class="contenido" style="justify-content:flex-start;padding-top:10px">
@@ -285,7 +285,8 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
     <div class="etapa"><span class="num">03</span><h3>Detección de voz</h3><p>WebRTC VAD en marcos de 30 ms; une pausas cortas.</p></div>
     <div class="etapa"><span class="num">04</span><h3>Huella vocal</h3><p>ERes2Net: un vector de 192 números por ventana de hasta 3,2 s.</p></div>
     <div class="etapa"><span class="num">05</span><h3>Agrupamiento</h3><p>Espectral (SpectralCluster); jerárquico en audios cortos. Cantidad estimada o indicada.</p><span class="tag nuevo">Nuevo: cantidad</span> <span class="tag nuevo">Nuevo: espectral</span></div>
-    <div class="etapa"><span class="num">06</span><h3>Turnos y dashboard</h3><p>Línea de tiempo, participación, transiciones; CSV y JSON.</p></div>
+    <div class="etapa"><span class="num">06</span><h3>Segmentación</h3><p>pyannote 3.0 detecta cambios de hablante; cada tramo va a la voz más parecida.</p><span class="tag nuevo">Nuevo: segmentación</span></div>
+    <div class="etapa"><span class="num">07</span><h3>Turnos y dashboard</h3><p>Línea de tiempo, participación, transiciones; CSV y JSON.</p></div>
   </div>
   <div class="eval-banda"><b>Nuevo: evaluación</b><span>Cada cambio se mide con <i style="font-style:normal;font-family:var(--titulo)">evaluar.py</i> sobre las 50 llamadas, en dos modos: sin ayuda (cantidad estimada) y con ayuda (cantidad real indicada).</span></div>
   </div>
@@ -293,63 +294,64 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
 </section>
 
 <!-- 6 · RESULTADO PRINCIPAL -->
-<section class="slide" data-notas="El resultado principal: con el agrupamiento jerárquico anterior, el DER global automático era 33,39 por ciento. Con el espectral baja a 21,33 por ciento, un tercio menos, y el conteo correcto sube de 21 a 33 de 50 llamadas. Si además le indicamos la cantidad de hablantes, el error queda en 18,88 por ciento.">
+<section class="slide" data-notas="El resultado principal: con el agrupamiento jerárquico del Hito 2, el DER global automático era 33,39 por ciento. Con el espectral bajó a 21,33, y con la regla de conteo y la segmentación queda en 15,95 por ciento, menos de la mitad. El conteo correcto sube de 21 a 37 de 50 llamadas. Indicar la cantidad de hablantes ya no mejora el promedio: queda en 16,74 por ciento.">
   <p class="antetitulo">05 · Resultados</p>
-  <h2>El agrupamiento espectral recorta un tercio del error</h2>
+  <h2>El error automático baja a menos de la mitad</h2>
   <div class="contenido">
     <div class="grafico">
-      <div class="barra-h"><span>Jerárquico (antes)<br><small>automático, método del Hito 2</small></span><div class="pista"><i style="width:66.78%;background:var(--serie-antes)"></i></div><b>33,39 % <small>de error</small></b></div>
-      <div class="barra-h"><span>Espectral (ahora)<br><small>automático, método predeterminado</small></span><div class="pista"><i style="width:42.66%;background:var(--serie-auto)"></i></div><b>21,33 % <small>de error</small></b></div>
-      <div class="barra-h"><span>Con la cantidad<br><small>se le indica la cantidad real</small></span><div class="pista"><i style="width:37.76%;background:var(--serie-ayuda)"></i></div><b>18,88 % <small>de error</small></b></div>
+      <div class="barra-h"><span>Jerárquico<br><small>automático, método del Hito 2</small></span><div class="pista"><i style="width:66.78%;background:var(--serie-antes)"></i></div><b>33,39 % <small>de error</small></b></div>
+      <div class="barra-h"><span>Espectral<br><small>automático, sin segmentación</small></span><div class="pista"><i style="width:42.66%;background:var(--serie-antes)"></i></div><b>21,33 % <small>de error</small></b></div>
+      <div class="barra-h"><span>Actual<br><small>espectral + regla + segmentación</small></span><div class="pista"><i style="width:31.9%;background:var(--serie-auto)"></i></div><b>15,95 % <small>de error</small></b></div>
+      <div class="barra-h"><span>Actual con la cantidad<br><small>se le indica la cantidad real</small></span><div class="pista"><i style="width:33.48%;background:var(--serie-ayuda)"></i></div><b>16,74 % <small>de error</small></b></div>
       <div class="eje"><span></span><div><span>0 %</span><span>10 %</span><span>20 %</span><span>30 %</span><span>40 %</span><span>50 %</span></div><span></span></div>
     </div>
     <div class="fila kpis" style="margin-top:22px">
-      <div class="card kpi"><strong>33 / 50</strong><span>llamadas con el conteo correcto (antes 21)</span></div>
-      <div class="card kpi"><strong style="font-size:46px;white-space:nowrap">41,2 → 14,8</strong><span>DER mediano automático por llamada (%); con la cantidad, 13,7</span></div>
+      <div class="card kpi"><strong>37 / 50</strong><span>llamadas con el conteo correcto (antes 21)</span></div>
+      <div class="card kpi"><strong style="font-size:46px;white-space:nowrap">41,2 → 11,2</strong><span>DER mediano automático por llamada (%); con la cantidad, 10,5</span></div>
       <div class="card kpi"><strong>0</strong><span>llamadas con voces de más (antes 10)</span></div>
-      <div class="card kpi"><strong>11,5 %</strong><span>menos error al indicar la cantidad (antes 43,5 %)</span></div>
+      <div class="card kpi"><strong style="font-size:46px;white-space:nowrap">27,2 → 9,8</strong><span>confusión automática (% del tiempo de voz)</span></div>
     </div>
   </div>
   <div class="pie"><span class="marca">dIArizat.io</span><span>DER global, 50 llamadas CallHome Spanish · Hito 3 · 06</span></div>
 </section>
 
 <!-- 7 · DÓNDE ESTÁ EL ERROR -->
-<section class="slide" data-notas="Al separar el DER en sus tres partes se ve de dónde viene la mejora. La voz omitida y la falsa alarma no cambian, porque dependen del detector de voz. Todo el cambio está en la confusión: con el espectral baja de 27,19 a 15,13 por ciento. Además, el espectral eliminó el sobreconteo: antes 10 llamadas tenían voces de más y ahora ninguna. El error que queda es sobre todo contar de menos.">
+<section class="slide" data-notas="Al separar el DER en sus tres partes se ve de dónde viene la mejora. La voz omitida y la falsa alarma no cambian, porque dependen del detector de voz. Todo el cambio está en la confusión: bajó de 27,19 por ciento con el jerárquico a 15,13 con el espectral y a 9,75 con la regla de conteo y la segmentación. El espectral eliminó el sobreconteo, y las llamadas donde todas las voces quedaban en una bajaron de 14 a 6. El error que queda es sobre todo contar de menos.">
   <p class="antetitulo">05 · Resultados</p>
   <h2>El error está en asignar las voces</h2>
   <div class="dos-col" style="grid-template-columns:1.25fr 1fr">
     <div class="grafico">
       <h3 class="sub">DER separado en sus tres partes (% del tiempo de voz)</h3>
-      <div class="barra-h" style="grid-template-columns:220px 1fr 110px"><span>Automático</span><div class="apilada"><i style="width:6.26%;background:#8a8f86"></i><i style="width:6.14%;background:#bdb7a8"></i><i style="width:30.26%;background:var(--serie-auto)"></i></div><b style="font-size:28px">21,33</b></div>
-      <div class="barra-h" style="grid-template-columns:220px 1fr 110px"><span>Con la cantidad</span><div class="apilada"><i style="width:6.26%;background:#8a8f86"></i><i style="width:6.14%;background:#bdb7a8"></i><i style="width:25.36%;background:var(--serie-ayuda)"></i></div><b style="font-size:28px">18,88</b></div>
-      <div class="leyenda"><span><i style="background:#8a8f86"></i>Voz omitida 3,13</span><span><i style="background:#bdb7a8"></i>Falsa alarma 3,07</span><span><i style="background:var(--serie-auto)"></i>Confusión 15,13 (automático)</span><span><i style="background:var(--serie-ayuda)"></i>Confusión 12,68 (con la cantidad)</span></div>
+      <div class="barra-h" style="grid-template-columns:220px 1fr 110px"><span>Automático</span><div class="apilada"><i style="width:6.26%;background:#8a8f86"></i><i style="width:6.14%;background:#bdb7a8"></i><i style="width:19.5%;background:var(--serie-auto)"></i></div><b style="font-size:28px">15,95</b></div>
+      <div class="barra-h" style="grid-template-columns:220px 1fr 110px"><span>Con la cantidad</span><div class="apilada"><i style="width:6.26%;background:#8a8f86"></i><i style="width:6.14%;background:#bdb7a8"></i><i style="width:21.08%;background:var(--serie-ayuda)"></i></div><b style="font-size:28px">16,74</b></div>
+      <div class="leyenda"><span><i style="background:#8a8f86"></i>Voz omitida 3,13</span><span><i style="background:#bdb7a8"></i>Falsa alarma 3,07</span><span><i style="background:var(--serie-auto)"></i>Confusión 9,75 (automático)</span><span><i style="background:var(--serie-ayuda)"></i>Confusión 10,54 (con la cantidad)</span></div>
       <p class="nota">La escala de las barras va de 0 a 50 %.</p>
     </div>
     <div class="card">
       <h3 class="sub">Conteo automático de voces (llamadas)</h3>
       <table class="tabla">
-        <tr><th>Resultado</th><th class="n">Jerárquico</th><th class="n">Espectral</th></tr>
-        <tr><td>Acierta la cantidad</td><td class="n">21</td><td class="n">33</td></tr>
-        <tr><td>Cuenta menos voces</td><td class="n">19</td><td class="n">17</td></tr>
-        <tr><td>Cuenta más voces</td><td class="n">10</td><td class="n">0</td></tr>
+        <tr><th>Resultado</th><th class="n">Jerárquico</th><th class="n">Espectral</th><th class="n">Actual</th></tr>
+        <tr><td>Acierta la cantidad</td><td class="n">21</td><td class="n">33</td><td class="n">37</td></tr>
+        <tr><td>Cuenta menos voces</td><td class="n">19</td><td class="n">17</td><td class="n">13</td></tr>
+        <tr><td>Cuenta más voces</td><td class="n">10</td><td class="n">0</td><td class="n">0</td></tr>
       </table>
       <p class="nota">Omisión y falsa alarma no cambian entre modos porque dependen del detector de voz, no del agrupamiento.</p>
     </div>
   </div>
-  <div class="mensaje">El espectral eliminó el sobreconteo: <b>de 10 llamadas con voces de más a 0.</b> El error que queda es sobre todo contar de menos.</div>
+  <div class="mensaje">La confusión baja de <b>27,19 % a 9,75 %</b> y ya no hay llamadas con voces de más. El error que queda es sobre todo contar de menos.</div>
   <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 07</span></div>
 </section>
 
 <!-- 8 · CUÁNDO NO SIRVE -->
-<section class="slide" data-notas="Con el espectral, indicar la cantidad aporta poco en promedio: el error pasa de 21,33 a 18,88 por ciento. Mejoran 15 llamadas, 24 quedan iguales y 11 empeoran. Diez de las que mejoran eran llamadas donde el sistema contaba de menos. En las que empeoran, la persona que menos habla ocupa una mediana de 14 por ciento del tiempo: obligar al sistema a buscarla termina partiendo la voz principal.">
+<section class="slide" data-notas="Con la versión actual, indicar la cantidad ya no mejora el promedio: el error pasa de 15,95 a 16,74 por ciento. Mejoran 5 llamadas, 34 quedan iguales y 11 empeoran. Las cinco que mejoran eran llamadas donde el sistema contaba de menos. En las que empeoran, la persona que menos habla ocupa una mediana de 9 por ciento del tiempo: obligar al sistema a buscarla termina partiendo la voz principal.">
   <p class="antetitulo">06 · Interpretación</p>
-  <h2>Cuándo sirve indicar la cantidad</h2>
+  <h2>Indicar la cantidad ya no ayuda en promedio</h2>
   <div class="dos-col">
     <div class="card">
-      <h3 class="sub">Con la cantidad: 15 mejoran, 24 iguales, 11 empeoran</h3>
+      <h3 class="sub">Con la cantidad: 5 mejoran, 34 iguales, 11 empeoran</h3>
       <ul class="lista" style="margin-top:14px">
-        <li>De las 15 que mejoran, en <b>10</b> el modo automático contaba <b>menos voces</b> que las reales.</li>
-        <li>En las 11 que empeoran, la persona que menos habla ocupa una mediana de <b>14,1 %</b> del tiempo de voz, frente a <b>38,6 %</b> en las otras 39.</li>
+        <li>En las <b>5</b> que mejoran, el modo automático contaba <b>menos voces</b> que las reales.</li>
+        <li>En las 11 que empeoran, la persona que menos habla ocupa una mediana de <b>9,0 %</b> del tiempo de voz, frente a <b>38,6 %</b> en las otras 39.</li>
         <li>Al forzar esa voz, el sistema no encuentra suficiente evidencia de ella y <b>divide la voz principal</b>.</li>
       </ul>
       <p class="nota">Se cuenta como cambio una diferencia de más de 0,5 puntos de DER.</p>
@@ -358,14 +360,14 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
       <h3 class="sub">DER medio por llamada según cantidad de voces</h3>
       <table class="tabla">
         <tr><th>Voces reales</th><th class="n">Llamadas</th><th class="n">Automático</th><th class="n">Con la cantidad</th></tr>
-        <tr><td>2</td><td class="n">32</td><td class="n">16,7 %</td><td class="n">15,4 %</td></tr>
-        <tr><td>3</td><td class="n">12</td><td class="n">32,5 %</td><td class="n">28,9 %</td></tr>
-        <tr><td>4 o más</td><td class="n">6</td><td class="n">29,1 %</td><td class="n">19,8 %</td></tr>
+        <tr><td>2</td><td class="n">32</td><td class="n">13,5 %</td><td class="n">12,8 %</td></tr>
+        <tr><td>3</td><td class="n">12</td><td class="n">22,6 %</td><td class="n">27,3 %</td></tr>
+        <tr><td>4 o más</td><td class="n">6</td><td class="n">17,3 %</td><td class="n">18,2 %</td></tr>
       </table>
       <p class="nota">Promedio simple de las llamadas de cada grupo; el grupo de 4 o más tiene solo 6 llamadas.</p>
     </div>
   </div>
-  <div class="mensaje">Con el espectral, la ayuda aporta poco en promedio (21,33 % → 18,88 %) y <b>sirve sobre todo cuando el sistema cuenta de menos.</b> Por eso la interfaz deja Automático por defecto.</div>
+  <div class="mensaje">Con la versión actual, indicar la cantidad empeora un poco el promedio (15,95 % → 16,74 %) y <b>solo ayuda cuando el sistema cuenta de menos.</b> Por eso la interfaz deja Automático por defecto.</div>
   <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 08</span></div>
 </section>
 
@@ -405,7 +407,7 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
 </section>
 
 <!-- 10 · DECISIONES Y DIFICULTADES -->
-<section class="slide" data-notas="Estas son las decisiones principales que tomamos y por qué. La más importante fue descartar las llamadas con audio cortado: sin esa revisión, una llamada recibía la cantidad equivocada de voces y los resultados quedaban sesgados. También cambiamos la forma de medir para que sea comparable con la literatura, por lo que el 43,6 del Hito 2 no se puede comparar directamente con estos números. Por último, el espectral creaba voces de más en audios cortos, así que lo usamos solo desde 150 huellas distintas.">
+<section class="slide" data-notas="Estas son las decisiones principales que tomamos y por qué. La más importante fue descartar las llamadas con audio cortado: sin esa revisión, una llamada recibía la cantidad equivocada de voces y los resultados quedaban sesgados. También cambiamos la forma de medir para que sea comparable con la literatura, por lo que el 43,6 del Hito 2 no se puede comparar directamente con estos números. El espectral creaba voces de más en audios cortos, así que lo usamos solo desde 150 huellas distintas. Y la segmentación, usada para agrupar, empeoraba algunas llamadas; por eso solo decide a quién pertenece cada tramo.">
   <p class="antetitulo">08 · Decisiones y dificultades</p>
   <h2>Qué decidimos y por qué</h2>
   <div class="decisiones">
@@ -429,12 +431,16 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
       <div class="paso"><span>Pensábamos</span><div>cambiar al espectral en todos los audios.</div></div>
       <div class="paso"><span>Observamos</span><div>que en audios cortos o repetidos creaba voces de más (hasta 16 en una grabación) y rompía pruebas que antes pasaban.</div></div>
       <div class="paso"><span>Decidimos</span><div>una regla híbrida: espectral desde 150 huellas distintas y jerárquico por debajo.</div></div></div>
+    <div class="dec"><h3>Segmentación</h3>
+      <div class="paso"><span>Pensábamos</span><div>cortar las ventanas en los cambios de hablante y agrupar esos trozos.</div></div>
+      <div class="paso"><span>Observamos</span><div>que mejoraba varias llamadas, pero en otras creaba voces de más (de 2 a 6) o el error subía de 15 % a 51 %.</div></div>
+      <div class="paso"><span>Decidimos</span><div>definir las voces con las ventanas largas y usar los trozos solo para asignar cada tramo.</div></div></div>
   </div>
   <div class="pie"><span class="marca">dIArizat.io</span><span>Hito 3 · 10</span></div>
 </section>
 
 <!-- 11 · CONCLUSIONES Y PRÓXIMOS PASOS -->
-<section class="slide" data-notas="Lo principal que aprendimos es que medir con datos externos cambió nuestras prioridades: el problema no es detectar la voz, sino contar y separar a las personas. Cambiar al agrupamiento espectral bajó el error automático de 33,39 a 21,33 por ciento. Como siguientes pasos queremos recuperar las intervenciones breves, probar la segmentación de sherpa-onnx y, sobre todo, desplegar la plataforma en un servidor, idealmente de la universidad.">
+<section class="slide" data-notas="Lo principal que aprendimos es que medir con datos externos cambió nuestras prioridades: el problema no es detectar la voz, sino contar y separar a las personas. El agrupamiento espectral, la regla de conteo y la segmentación bajaron el error automático de 33,39 a 15,95 por ciento. Como siguientes pasos queremos reducir el tiempo de proceso, revisar las seis llamadas que aún quedan en una sola voz y, sobre todo, desplegar la plataforma en un servidor, idealmente de la universidad.">
   <p class="antetitulo">09 · Conclusiones</p>
   <h2>Qué aprendimos y qué sigue</h2>
   <div class="cierre-grid">
@@ -443,17 +449,17 @@ body.ver-notas .notas { display: block; position: fixed; left: 0; right: 0; bott
       <ol class="numerada">
         <li><span>Medir con <b>datos externos</b> cambió las prioridades: ocho audios propios no bastaban para decidir.</span></li>
         <li><span>El detector de voz funciona; el error está en <b>contar y separar</b> a las personas.</span></li>
-        <li><span>El espectral baja el DER automático de <b>33,39 % a 21,33 %</b>, y la cantidad indicada lo deja en <b>18,88 %</b>.</span></li>
+        <li><span>El espectral, la regla de conteo y la segmentación bajan el DER automático de <b>33,39 % a 15,95 %</b>; indicar la cantidad ya no lo mejora (<b>16,74 %</b>).</span></li>
         <li><span>Revisar los datos antes de medir evitó conclusiones equivocadas.</span></li>
       </ol>
     </div>
     <div class="card">
       <h3>Próximos pasos</h3>
       <ol class="numerada">
-        <li><span><b>Recuperar intervenciones breves</b> analizando varios fragmentos cortos juntos.</span></li>
-        <li><span>Probar la <b>segmentación de sherpa-onnx</b> antes de agrupar.</span></li>
+        <li><span><b>Reducir el tiempo de proceso</b>: la segmentación agrega una segunda extracción de huellas.</span></li>
         <li><span><b>Desplegar en un servidor</b>, idealmente de la universidad: requiere HTTPS para el micrófono, límite de tamaño y borrar los audios al terminar.</span></li>
         <li><span>Detectar el <b>habla superpuesta</b>, que hoy no se separa.</span></li>
+        <li><span>Revisar las <b>6 llamadas</b> que aún quedan en una sola voz; en una domina el ruido de línea.</span></li>
       </ol>
     </div>
   </div>

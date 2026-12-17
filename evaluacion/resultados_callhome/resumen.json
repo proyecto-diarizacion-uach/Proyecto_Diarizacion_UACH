@@ -1,6 +1,7 @@
 {
   "metodo": "DER con collar de 0.25 s, marcos de 10 ms, asignación óptima de etiquetas.",
   "agrupamiento": "espectral",
+  "segmentacion": "pyannote 3.0 (sherpa-onnx)",
   "cantidad_de_voces": "estimada por el sistema (sin ayuda)",
   "referencia": "Turnos anotados a mano por TalkBank, en centésimas de segundo. El habla superpuesta queda en zonas_excluidas y no se puntúa.",
   "audios": [
@@ -15,8 +16,8 @@
       "error_tiempo_seg": -1.19,
       "omision_seg": 13.96,
       "falsa_alarma_seg": 12.77,
-      "confusion_seg": 24.23,
-      "der_pct": 16.28
+      "confusion_seg": 16.03,
+      "der_pct": 13.66
     },
     {
       "audio": "CallHome 003",
@@ -36,15 +37,15 @@
       "audio": "CallHome 004",
       "categoria": "callhome_spa",
       "hablantes_manual": 3,
-      "hablantes_sistema": 1,
-      "acierto_numero": false,
+      "hablantes_sistema": 3,
+      "acierto_numero": true,
       "voz_manual_seg": 321.31,
       "voz_sistema_seg": 312.35,
       "error_tiempo_seg": -8.96,
       "omision_seg": 14.74,
       "falsa_alarma_seg": 5.78,
-      "confusion_seg": 119.0,
-      "der_pct": 43.42
+      "confusion_seg": 13.91,
+      "der_pct": 10.72
     },
     {
       "audio": "CallHome 005",
@@ -57,8 +58,8 @@
       "error_tiempo_seg": 2.66,
       "omision_seg": 14.97,
       "falsa_alarma_seg": 17.63,
-      "confusion_seg": 45.5,
-      "der_pct": 24.77
+      "confusion_seg": 18.1,
+      "der_pct": 16.08
     },
     {
       "audio": "CallHome 006",
@@ -71,8 +72,8 @@
       "error_tiempo_seg": -1.66,
       "omision_seg": 5.64,
       "falsa_alarma_seg": 3.98,
-      "confusion_seg": 19.57,
-      "der_pct": 8.4
+      "confusion_seg": 7.53,
+      "der_pct": 4.94
     },
     {
       "audio": "CallHome 007",
@@ -85,8 +86,8 @@
       "error_tiempo_seg": -5.97,
       "omision_seg": 8.04,
       "falsa_alarma_seg": 2.07,
-      "confusion_seg": 19.86,
-      "der_pct": 7.81
+      "confusion_seg": 21.84,
+      "der_pct": 8.32
     },
     {
       "audio": "CallHome 008",
@@ -99,8 +100,8 @@
       "error_tiempo_seg": -7.02,
       "omision_seg": 9.8,
       "falsa_alarma_seg": 2.78,
-      "confusion_seg": 4.59,
-      "der_pct": 8.6
+      "confusion_seg": 4.24,
+      "der_pct": 8.43
     },
     {
       "audio": "CallHome 010",
@@ -113,8 +114,8 @@
       "error_tiempo_seg": -1.44,
       "omision_seg": 4.52,
       "falsa_alarma_seg": 3.08,
-      "confusion_seg": 16.72,
-      "der_pct": 15.08
+      "confusion_seg": 5.79,
+      "der_pct": 8.3
     },
     {
       "audio": "CallHome 011",
@@ -127,22 +128,22 @@
       "error_tiempo_seg": -23.15,
       "omision_seg": 24.3,
       "falsa_alarma_seg": 1.15,
-      "confusion_seg": 7.67,
-      "der_pct": 8.15
+      "confusion_seg": 6.11,
+      "der_pct": 7.77
     },
     {
       "audio": "CallHome 012",
       "categoria": "callhome_spa",
       "hablantes_manual": 5,
-      "hablantes_sistema": 1,
+      "hablantes_sistema": 3,
       "acierto_numero": false,
       "voz_manual_seg": 219.63,
       "voz_sistema_seg": 218.45,
       "error_tiempo_seg": -1.18,
       "omision_seg": 4.25,
       "falsa_alarma_seg": 3.07,
-      "confusion_seg": 94.56,
-      "der_pct": 46.39
+      "confusion_seg": 26.79,
+      "der_pct": 15.53
     },
     {
       "audio": "CallHome 013",
@@ -155,8 +156,8 @@
       "error_tiempo_seg": -9.49,
       "omision_seg": 14.0,
       "falsa_alarma_seg": 4.51,
-      "confusion_seg": 26.43,
-      "der_pct": 16.66
+      "confusion_seg": 17.11,
+      "der_pct": 13.2
     },
     {
       "audio": "CallHome 014",
@@ -169,8 +170,8 @@
       "error_tiempo_seg": -6.59,
       "omision_seg": 11.44,
       "falsa_alarma_seg": 4.85,
-      "confusion_seg": 20.09,
-      "der_pct": 10.26
+      "confusion_seg": 8.51,
+      "der_pct": 7.0
     },
     {
       "audio": "CallHome 015",
@@ -197,8 +198,8 @@
       "error_tiempo_seg": -22.09,
       "omision_seg": 26.76,
       "falsa_alarma_seg": 4.67,
-      "confusion_seg": 24.42,
-      "der_pct": 14.42
+      "confusion_seg": 9.64,
+      "der_pct": 10.61
     },
     {
       "audio": "CallHome 017",
@@ -211,8 +212,8 @@
       "error_tiempo_seg": -1.81,
       "omision_seg": 8.53,
       "falsa_alarma_seg": 6.72,
-      "confusion_seg": 12.95,
-      "der_pct": 7.86
+      "confusion_seg": 7.9,
+      "der_pct": 6.45
     },
     {
       "audio": "CallHome 019",
@@ -225,8 +226,8 @@
       "error_tiempo_seg": -1.64,
       "omision_seg": 3.86,
       "falsa_alarma_seg": 2.22,
-      "confusion_seg": 21.66,
-      "der_pct": 7.62
+      "confusion_seg": 5.36,
+      "der_pct": 3.14
     },
     {
       "audio": "CallHome 020",
@@ -239,8 +240,8 @@
       "error_tiempo_seg": 6.87,
       "omision_seg": 3.63,
       "falsa_alarma_seg": 10.5,
-      "confusion_seg": 65.12,
-      "der_pct": 28.34
+      "confusion_seg": 50.62,
+      "der_pct": 23.16
     },
     {
       "audio": "CallHome 021",
@@ -253,8 +254,8 @@
       "error_tiempo_seg": 34.69,
       "omision_seg": 1.71,
       "falsa_alarma_seg": 36.4,
-      "confusion_seg": 14.32,
-      "der_pct": 15.88
+      "confusion_seg": 10.29,
+      "der_pct": 14.66
     },
     {
       "audio": "CallHome 022",
@@ -267,8 +268,8 @@
       "error_tiempo_seg": -13.33,
       "omision_seg": 24.76,
       "falsa_alarma_seg": 11.43,
-      "confusion_seg": 10.64,
-      "der_pct": 12.04
+      "confusion_seg": 4.03,
+      "der_pct": 10.34
     },
     {
       "audio": "CallHome 023",
@@ -288,15 +289,15 @@
       "audio": "CallHome 024",
       "categoria": "callhome_spa",
       "hablantes_manual": 3,
-      "hablantes_sistema": 1,
-      "acierto_numero": false,
+      "hablantes_sistema": 3,
+      "acierto_numero": true,
       "voz_manual_seg": 323.66,
       "voz_sistema_seg": 328.88,
       "error_tiempo_seg": 5.22,
       "omision_seg": 10.34,
       "falsa_alarma_seg": 15.56,
-      "confusion_seg": 118.24,
-      "der_pct": 44.53
+      "confusion_seg": 63.5,
+      "der_pct": 27.62
     },
     {
       "audio": "CallHome 025",
@@ -309,36 +310,36 @@
       "error_tiempo_seg": -10.73,
       "omision_seg": 11.85,
       "falsa_alarma_seg": 1.12,
-      "confusion_seg": 33.38,
-      "der_pct": 13.63
+      "confusion_seg": 15.08,
+      "der_pct": 8.25
     },
     {
       "audio": "CallHome 026",
       "categoria": "callhome_spa",
       "hablantes_manual": 5,
-      "hablantes_sistema": 1,
+      "hablantes_sistema": 3,
       "acierto_numero": false,
       "voz_manual_seg": 302.09,
       "voz_sistema_seg": 299.17,
       "error_tiempo_seg": -2.92,
       "omision_seg": 10.27,
       "falsa_alarma_seg": 7.35,
-      "confusion_seg": 151.23,
-      "der_pct": 55.89
+      "confusion_seg": 61.41,
+      "der_pct": 26.16
     },
     {
       "audio": "CallHome 027",
       "categoria": "callhome_spa",
       "hablantes_manual": 3,
-      "hablantes_sistema": 1,
+      "hablantes_sistema": 2,
       "acierto_numero": false,
       "voz_manual_seg": 417.59,
       "voz_sistema_seg": 392.93,
       "error_tiempo_seg": -24.66,
       "omision_seg": 25.1,
       "falsa_alarma_seg": 0.44,
-      "confusion_seg": 113.55,
-      "der_pct": 33.31
+      "confusion_seg": 35.57,
+      "der_pct": 14.63
     },
     {
       "audio": "CallHome 030",
@@ -351,8 +352,8 @@
       "error_tiempo_seg": -3.08,
       "omision_seg": 18.87,
       "falsa_alarma_seg": 15.79,
-      "confusion_seg": 19.36,
-      "der_pct": 14.54
+      "confusion_seg": 9.84,
+      "der_pct": 11.98
     },
     {
       "audio": "CallHome 032",
@@ -365,8 +366,8 @@
       "error_tiempo_seg": 3.2,
       "omision_seg": 5.62,
       "falsa_alarma_seg": 8.82,
-      "confusion_seg": 22.95,
-      "der_pct": 9.62
+      "confusion_seg": 3.73,
+      "der_pct": 4.68
     },
     {
       "audio": "CallHome 033",
@@ -393,22 +394,22 @@
       "error_tiempo_seg": -1.77,
       "omision_seg": 7.81,
       "falsa_alarma_seg": 6.04,
-      "confusion_seg": 13.83,
-      "der_pct": 6.59
+      "confusion_seg": 7.78,
+      "der_pct": 5.15
     },
     {
       "audio": "CallHome 035",
       "categoria": "callhome_spa",
       "hablantes_manual": 3,
-      "hablantes_sistema": 1,
+      "hablantes_sistema": 2,
       "acierto_numero": false,
       "voz_manual_seg": 386.7,
       "voz_sistema_seg": 384.03,
       "error_tiempo_seg": -2.67,
       "omision_seg": 7.57,
       "falsa_alarma_seg": 4.9,
-      "confusion_seg": 55.7,
-      "der_pct": 17.63
+      "confusion_seg": 13.39,
+      "der_pct": 6.69
     },
     {
       "audio": "CallHome 036",
@@ -421,8 +422,8 @@
       "error_tiempo_seg": -6.71,
       "omision_seg": 8.41,
       "falsa_alarma_seg": 1.7,
-      "confusion_seg": 12.03,
-      "der_pct": 5.34
+      "confusion_seg": 2.59,
+      "der_pct": 3.06
     },
     {
       "audio": "CallHome 037",
@@ -449,22 +450,22 @@
       "error_tiempo_seg": -24.03,
       "omision_seg": 27.4,
       "falsa_alarma_seg": 3.37,
-      "confusion_seg": 44.52,
-      "der_pct": 18.99
+      "confusion_seg": 15.82,
+      "der_pct": 11.75
     },
     {
       "audio": "CallHome 039",
       "categoria": "callhome_spa",
       "hablantes_manual": 2,
-      "hablantes_sistema": 1,
-      "acierto_numero": false,
+      "hablantes_sistema": 2,
+      "acierto_numero": true,
       "voz_manual_seg": 181.63,
       "voz_sistema_seg": 154.68,
       "error_tiempo_seg": -26.95,
       "omision_seg": 31.82,
       "falsa_alarma_seg": 4.87,
-      "confusion_seg": 52.97,
-      "der_pct": 49.36
+      "confusion_seg": 6.13,
+      "der_pct": 23.58
     },
     {
       "audio": "CallHome 040",
@@ -477,8 +478,8 @@
       "error_tiempo_seg": -13.95,
       "omision_seg": 22.02,
       "falsa_alarma_seg": 8.07,
-      "confusion_seg": 10.1,
-      "der_pct": 22.43
+      "confusion_seg": 7.38,
+      "der_pct": 20.91
     },
     {
       "audio": "CallHome 041",
@@ -491,8 +492,8 @@
       "error_tiempo_seg": -0.48,
       "omision_seg": 5.33,
       "falsa_alarma_seg": 4.85,
-      "confusion_seg": 22.97,
-      "der_pct": 8.9
+      "confusion_seg": 5.83,
+      "der_pct": 4.3
     },
     {
       "audio": "CallHome 042",
@@ -505,8 +506,8 @@
       "error_tiempo_seg": 7.44,
       "omision_seg": 9.03,
       "falsa_alarma_seg": 16.47,
-      "confusion_seg": 13.26,
-      "der_pct": 9.5
+      "confusion_seg": 8.21,
+      "der_pct": 8.26
     },
     {
       "audio": "CallHome 043",
@@ -519,8 +520,8 @@
       "error_tiempo_seg": -0.78,
       "omision_seg": 9.34,
       "falsa_alarma_seg": 8.56,
-      "confusion_seg": 41.3,
-      "der_pct": 18.83
+      "confusion_seg": 36.77,
+      "der_pct": 17.39
     },
     {
       "audio": "CallHome 044",
@@ -533,22 +534,22 @@
       "error_tiempo_seg": -6.26,
       "omision_seg": 6.52,
       "falsa_alarma_seg": 0.26,
-      "confusion_seg": 18.31,
-      "der_pct": 8.94
+      "confusion_seg": 15.94,
+      "der_pct": 8.09
     },
     {
       "audio": "CallHome 045",
       "categoria": "callhome_spa",
       "hablantes_manual": 3,
-      "hablantes_sistema": 1,
-      "acierto_numero": false,
+      "hablantes_sistema": 3,
+      "acierto_numero": true,
       "voz_manual_seg": 334.79,
       "voz_sistema_seg": 330.06,
       "error_tiempo_seg": -4.73,
       "omision_seg": 8.48,
       "falsa_alarma_seg": 3.75,
-      "confusion_seg": 159.69,
-      "der_pct": 51.35
+      "confusion_seg": 71.76,
+      "der_pct": 25.09
     },
     {
       "audio": "CallHome 046",
@@ -561,8 +562,8 @@
       "error_tiempo_seg": -7.72,
       "omision_seg": 8.88,
       "falsa_alarma_seg": 1.16,
-      "confusion_seg": 24.27,
-      "der_pct": 10.24
+      "confusion_seg": 19.26,
+      "der_pct": 8.74
     },
     {
       "audio": "CallHome 047",
@@ -575,8 +576,8 @@
       "error_tiempo_seg": -1.1,
       "omision_seg": 9.58,
       "falsa_alarma_seg": 8.48,
-      "confusion_seg": 33.12,
-      "der_pct": 13.95
+      "confusion_seg": 16.37,
+      "der_pct": 9.39
     },
     {
       "audio": "CallHome 048",
@@ -589,8 +590,8 @@
       "error_tiempo_seg": -8.27,
       "omision_seg": 10.65,
       "falsa_alarma_seg": 2.38,
-      "confusion_seg": 12.31,
-      "der_pct": 7.93
+      "confusion_seg": 9.26,
+      "der_pct": 6.97
     },
     {
       "audio": "CallHome 049",
@@ -603,8 +604,8 @@
       "error_tiempo_seg": -5.21,
       "omision_seg": 7.0,
       "falsa_alarma_seg": 1.79,
-      "confusion_seg": 27.59,
-      "der_pct": 10.84
+      "confusion_seg": 25.05,
+      "der_pct": 10.08
     },
     {
       "audio": "CallHome 050",
@@ -617,8 +618,8 @@
       "error_tiempo_seg": 147.96,
       "omision_seg": 11.61,
       "falsa_alarma_seg": 159.57,
-      "confusion_seg": 35.16,
-      "der_pct": 72.11
+      "confusion_seg": 20.83,
+      "der_pct": 67.11
     },
     {
       "audio": "CallHome 051",
@@ -631,8 +632,8 @@
       "error_tiempo_seg": -4.95,
       "omision_seg": 8.59,
       "falsa_alarma_seg": 3.64,
-      "confusion_seg": 35.95,
-      "der_pct": 13.07
+      "confusion_seg": 45.0,
+      "der_pct": 15.53
     },
     {
       "audio": "CallHome 052",
@@ -659,8 +660,8 @@
       "error_tiempo_seg": -23.14,
       "omision_seg": 29.82,
       "falsa_alarma_seg": 6.68,
-      "confusion_seg": 27.26,
-      "der_pct": 15.5
+      "confusion_seg": 12.68,
+      "der_pct": 11.95
     },
     {
       "audio": "CallHome 054",
@@ -673,8 +674,8 @@
       "error_tiempo_seg": 3.52,
       "omision_seg": 0.26,
       "falsa_alarma_seg": 3.78,
-      "confusion_seg": 9.99,
-      "der_pct": 7.49
+      "confusion_seg": 4.52,
+      "der_pct": 4.57
     },
     {
       "audio": "CallHome 055",
@@ -687,8 +688,8 @@
       "error_tiempo_seg": 5.26,
       "omision_seg": 6.16,
       "falsa_alarma_seg": 11.42,
-      "confusion_seg": 22.68,
-      "der_pct": 10.88
+      "confusion_seg": 15.52,
+      "der_pct": 8.94
     },
     {
       "audio": "CallHome 056",
@@ -701,11 +702,11 @@
       "error_tiempo_seg": -1.42,
       "omision_seg": 8.09,
       "falsa_alarma_seg": 6.67,
-      "confusion_seg": 53.86,
-      "der_pct": 19.42
+      "confusion_seg": 47.88,
+      "der_pct": 17.72
     }
   ],
-  "aciertos_numero": 33,
+  "aciertos_numero": 37,
   "total": 50,
-  "der_global_pct": 21.33
+  "der_global_pct": 15.95
 }
