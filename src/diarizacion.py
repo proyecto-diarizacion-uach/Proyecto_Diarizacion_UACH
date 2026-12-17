@@ -284,7 +284,7 @@ def _extraer_huellas(wav, regiones, validas, motor="eres2net"):
 def ejecutar_diarizacion(audio_path: str, max_speakers=None, *,
                          num_speakers=None, umbral_distancia=None,
                          agresividad_vad=0, motor="eres2net",
-                         agrupamiento="espectral", segmentacion=False) -> dict:
+                         agrupamiento="espectral", segmentacion=True) -> dict:
     """Agrupar voces con cantidad opcional. No separa voces simultáneas.
 
     ERes2Net usa por defecto agrupamiento espectral con afinidad refinada

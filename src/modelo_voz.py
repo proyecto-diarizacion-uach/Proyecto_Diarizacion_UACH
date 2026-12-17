@@ -25,9 +25,9 @@ URL_SEGMENTACION = ("https://github.com/k2-fsa/sherpa-onnx/releases/download/spe
 SHA256_SEGMENTACION = "220ad67ca923bef2fa91f2390c786097bf305bceb5e261d4af67b38e938e1079"
 
 
-def _verificar(ruta, esperado=SHA256):
+def _verificar(ruta, esperado=None):
     with open(ruta, "rb") as archivo:
-        return hashlib.file_digest(archivo, "sha256").hexdigest() == esperado
+        return hashlib.file_digest(archivo, "sha256").hexdigest() == (esperado or SHA256)
 
 
 def obtener_segmentacion():

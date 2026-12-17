@@ -1,6 +1,7 @@
 {
   "metodo": "DER con collar de 0 s, marcos de 10 ms, asignación óptima de etiquetas.",
   "agrupamiento": "espectral",
+  "segmentacion": "pyannote 3.0 (sherpa-onnx)",
   "cantidad_de_voces": "estimada por el sistema (sin ayuda)",
   "referencia": "Los límites manuales se redondearon a segundos enteros en la planilla.",
   "audios": [
@@ -15,8 +16,8 @@
       "error_tiempo_seg": 6.16,
       "omision_seg": 8.65,
       "falsa_alarma_seg": 14.81,
-      "confusion_seg": 2.77,
-      "der_pct": 69.03
+      "confusion_seg": 3.85,
+      "der_pct": 71.87
     },
     {
       "audio": "Audio 2",
@@ -29,8 +30,8 @@
       "error_tiempo_seg": 6.52,
       "omision_seg": 2.47,
       "falsa_alarma_seg": 8.99,
-      "confusion_seg": 7.25,
-      "der_pct": 71.96
+      "confusion_seg": 7.98,
+      "der_pct": 74.77
     },
     {
       "audio": "Audio 3",
@@ -43,8 +44,8 @@
       "error_tiempo_seg": 8.96,
       "omision_seg": 5.33,
       "falsa_alarma_seg": 14.29,
-      "confusion_seg": 1.6,
-      "der_pct": 49.35
+      "confusion_seg": 3.66,
+      "der_pct": 54.14
     },
     {
       "audio": "Audio 4",
@@ -57,8 +58,8 @@
       "error_tiempo_seg": 2.73,
       "omision_seg": 8.49,
       "falsa_alarma_seg": 11.22,
-      "confusion_seg": 9.95,
-      "der_pct": 61.79
+      "confusion_seg": 6.98,
+      "der_pct": 55.6
     },
     {
       "audio": "Audio 5",
@@ -71,8 +72,8 @@
       "error_tiempo_seg": 5.78,
       "omision_seg": 1.16,
       "falsa_alarma_seg": 6.94,
-      "confusion_seg": 12.4,
-      "der_pct": 37.56
+      "confusion_seg": 12.42,
+      "der_pct": 37.6
     },
     {
       "audio": "Audio 6",
@@ -85,8 +86,8 @@
       "error_tiempo_seg": 5.16,
       "omision_seg": 2.69,
       "falsa_alarma_seg": 7.85,
-      "confusion_seg": 1.91,
-      "der_pct": 15.76
+      "confusion_seg": 2.07,
+      "der_pct": 15.96
     },
     {
       "audio": "Audio 7",
@@ -99,8 +100,8 @@
       "error_tiempo_seg": 3.83,
       "omision_seg": 4.11,
       "falsa_alarma_seg": 7.94,
-      "confusion_seg": 7.38,
-      "der_pct": 27.76
+      "confusion_seg": 3.96,
+      "der_pct": 22.87
     },
     {
       "audio": "Audio 8",
@@ -119,5 +120,5 @@
   ],
   "aciertos_numero": 4,
   "total": 8,
-  "der_global_pct": 43.56
+  "der_global_pct": 42.96
 }

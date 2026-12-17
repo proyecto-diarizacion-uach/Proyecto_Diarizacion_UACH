@@ -80,12 +80,16 @@ class AudioRealTests(unittest.TestCase):
                     sf.write(ruta, audio, sr)
                     resultado = self.comprobar(ruta)
                     if nombre == 'tono':
-                        # Mantener la identidad, además de acertar el conteo.
+                        # Mantener la identidad, además de acertar el conteo: el
+                        # tramo con otro tono sigue siendo la misma voz que el
+                        # segundo 3 (sin cambios). Los nombres «Hablante N» dependen
+                        # del orden de aparición, así que no se comparan.
+                        def voz_en(reporte, segundo):
+                            return next(s['hablante'] for s in reporte['segmentos']
+                                        if s['inicio'] <= segundo < s['fin'])
                         for segundo in (9, 11, 13, 15):
-                            def voz_en(reporte):
-                                return next(s['hablante'] for s in reporte['segmentos']
-                                            if s['inicio'] <= segundo < s['fin'])
-                            self.assertEqual(voz_en(resultado), voz_en(referencia))
+                            self.assertEqual(voz_en(resultado, segundo) == voz_en(resultado, 3),
+                                             voz_en(referencia, segundo) == voz_en(referencia, 3))
 
 
 if __name__ == '__main__':

@@ -58,8 +58,24 @@ Hay 140 llamadas disponibles.
 ```
 
 La importación descarga unos 1 GB por cada 28 llamadas y deja los WAV en
-`data/callhome_spa/`, que está fuera de git. Cada llamada tarda unos 45 s en
-diarizarse.
+`data/callhome_spa/`, que está fuera de git. La segmentación (activa por
+defecto) agrega el paso de pyannote y una segunda extracción de huellas, por lo
+que cada llamada tarda varias veces más que sin ella; `--no-segmentacion`
+reproduce la versión anterior.
+
+### Resultados (sin ayuda, collar 0,25 s)
+
+| Versión | DER | Conteo correcto | DER mediano | Confusión |
+|---|---|---|---|---|
+| Jerárquico (Hito 2) | 33,39 % | 21/50 | 41,2 % | 27,19 % |
+| Espectral | 21,33 % | 33/50 | 14,8 % | 15,13 % |
+| Espectral + regla de conteo + segmentación (actual) | **15,95 %** | **37/50** | **11,2 %** | **9,75 %** |
+
+La voz omitida (3,13 %) y la falsa alarma (3,07 %) son iguales en las tres
+versiones porque dependen del detector de voz. La regla de conteo se ajustó con
+las primeras 20 llamadas; en las otras 30 el DER pasó de 21,68 % a 15,96 %, igual
+que en el total, así que no depende de las llamadas usadas para ajustarla.
+En las 8 grabaciones propias el DER pasó de 43,56 % a 42,96 %.
 
 Diferencias con la evaluación anterior:
 

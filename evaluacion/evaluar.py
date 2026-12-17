@@ -154,7 +154,7 @@ def compactar_linea(referencia, sistema, estado, asignacion, duracion):
 
 
 def evaluar_casos(anotaciones, audios_dir, salida, reusar=False, collar=0.0, con_ayuda=False,
-                  agrupamiento="espectral", segmentacion=False):
+                  agrupamiento="espectral", segmentacion=True):
     salida.mkdir(parents=True, exist_ok=True)
     pred_dir = salida / "predicciones"
     pred_dir.mkdir(exist_ok=True)
@@ -228,7 +228,7 @@ if __name__ == "__main__":
     p.add_argument("--collar", type=float, default=0.0, help="Segundos sin puntuar a cada lado de los límites (habitual: 0.25).")
     p.add_argument("--agrupamiento", choices=("espectral", "jerarquico"), default="espectral",
                    help="Estrategia para agrupar las huellas de voz.")
-    p.add_argument("--segmentacion", action=argparse.BooleanOptionalAction, default=False,
+    p.add_argument("--segmentacion", action=argparse.BooleanOptionalAction, default=True,
                    help="Cortar las ventanas en los cambios de hablante (pyannote 3.0).")
     args = p.parse_args()
     datos = json.loads(args.anotaciones.read_text(encoding="utf-8"))

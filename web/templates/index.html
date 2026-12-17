@@ -108,10 +108,10 @@
         <h2 data-reveal>Abstract</h2>
         <div class="abstract-body" data-reveal>
           <p>La diarización consiste en determinar quién habló y cuándo en una grabación con varias personas. Este proyecto implementa un sistema que funciona sin conexión y sin enviar el audio a servicios externos. El audio se decodifica a 16 kHz en un solo canal. Un detector de actividad de voz (WebRTC VAD) separa el habla del silencio en marcos de 30 ms. Cada tramo de voz se divide en ventanas de hasta 3,2 segundos y se representa con un vector de 192 dimensiones calculado por el modelo ERes2Net (3D-Speaker) mediante sherpa-onnx.</p>
-          <p>Los vectores se agrupan con agrupamiento espectral sobre una matriz de afinidad refinada (SpectralCluster); en audios breves, con pocas huellas, se usa agrupamiento jerárquico por distancia coseno. La cantidad de hablantes se estima a partir de la mayor brecha entre autovalores o la indica el usuario. Las ventanas demasiado cortas se asignan a la voz más parecida. Finalmente, las etiquetas se cruzan con la detección de voz para obtener los turnos, la participación de cada hablante, las transiciones entre hablantes y advertencias sobre el conteo.</p>
-          <p>En 50 llamadas telefónicas del corpus CallHome Spanish el sistema obtiene un DER (porcentaje de error) de 21,33 % en modo automático y de 18,88 % cuando se le indica la cantidad de hablantes. El agrupamiento espectral redujo el error automático desde 33,39 %, sobre todo porque confunde menos a los hablantes.</p>
+          <p>Los vectores se agrupan con agrupamiento espectral sobre una matriz de afinidad refinada (SpectralCluster); en audios breves, con pocas huellas, se usa agrupamiento jerárquico por distancia coseno. La cantidad de hablantes se estima a partir de la mayor brecha entre autovalores, con una regla que evita juntar varias voces en una, o la indica el usuario. Después, el modelo de segmentación pyannote 3.0 detecta los cambios de hablante y cada tramo entre dos cambios se asigna a la voz más parecida, de modo que las intervenciones breves no se mezclan con la voz anterior. Finalmente, las etiquetas se cruzan con la detección de voz para obtener los turnos, la participación de cada hablante, las transiciones entre hablantes y advertencias sobre el conteo.</p>
+          <p>En 50 llamadas telefónicas del corpus CallHome Spanish el sistema obtiene un DER (porcentaje de error) de 15,95 % en modo automático y acierta la cantidad de hablantes en 37 de las 50. El agrupamiento espectral, la regla de conteo y la segmentación redujeron el error automático desde 33,39 %, sobre todo porque confunde menos a los hablantes. Indicar la cantidad ya no mejora el promedio (16,74 %); conviene solo cuando el sistema cuenta menos voces de las que hay.</p>
         </div>
-        <p class="keywords"><b>Palabras clave:</b> diarización de hablantes, ERes2Net, detección de actividad de voz, agrupamiento espectral, DER</p>
+        <p class="keywords"><b>Palabras clave:</b> diarización de hablantes, ERes2Net, detección de actividad de voz, agrupamiento espectral, segmentación, DER</p>
       </div>
       <img class="abstract-img" src="{{ url_for('static', filename='img/arcos.jpg') }}" alt="" width="414" height="736" loading="lazy">
     </section>
@@ -121,7 +121,7 @@
       <div class="wrap">
         <div class="head-row">
           <h2 data-reveal>Cómo funciona</h2>
-          <p data-reveal>El programa procesa el audio en cinco pasos.</p>
+          <p data-reveal>El programa procesa el audio en seis pasos.</p>
         </div>
         <ol class="pipeline" data-stagger>
           <li class="card etapa">
@@ -146,10 +146,16 @@
             <span class="num">04</span>
             <svg class="etapa-ico" viewBox="0 0 64 32" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="10" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="8" cy="20" r="3"/><circle cx="32" cy="8" r="3" opacity=".55"/><circle cx="37" cy="13" r="3" opacity=".55"/><circle cx="52" cy="20" r="3" opacity=".3"/><circle cx="57" cy="25" r="3" opacity=".3"/><circle cx="50" cy="26" r="3" opacity=".3"/></g></svg>
             <h3>Agrupamiento</h3>
-            <p>Los vectores parecidos se agrupan por distancia coseno. Cada grupo es una voz.</p>
+            <p>Agrupamiento espectral: los vectores parecidos forman grupos. Cada grupo es una voz.</p>
           </li>
           <li class="card etapa">
             <span class="num">05</span>
+            <svg class="etapa-ico" viewBox="0 0 64 32" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M2 16h60" stroke="currentColor" stroke-width="2" opacity=".35"/><g fill="currentColor"><rect x="2" y="11" width="16" height="10" rx="2"/><rect x="24" y="11" width="8" height="10" rx="2" opacity=".55"/><rect x="38" y="11" width="24" height="10" rx="2"/></g><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 5v22M35 5v22"/></g></svg>
+            <h3>Segmentación</h3>
+            <p>pyannote 3.0 detecta los cambios de hablante; cada tramo va a la voz más parecida.</p>
+          </li>
+          <li class="card etapa">
+            <span class="num">06</span>
             <svg class="etapa-ico" viewBox="0 0 64 32" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="currentColor"><rect x="2" y="5" width="18" height="6" rx="3"/><rect x="34" y="5" width="12" height="6" rx="3"/><rect x="20" y="14" width="14" height="6" rx="3" opacity=".55"/><rect x="46" y="14" width="16" height="6" rx="3" opacity=".55"/><rect x="10" y="23" width="10" height="6" rx="3" opacity=".3"/></g></svg>
             <h3>Turnos</h3>
             <p>Se arma la línea de tiempo con quién habló en cada momento y las estadísticas.</p>
@@ -163,19 +169,19 @@
       <div class="wrap eval">
         <div class="card eval-texto">
           <h2 data-reveal>Evaluación</h2>
-          <p data-reveal>Probamos el sistema con 50 llamadas telefónicas en español del corpus CallHome, anotadas a mano. Medimos el DER (tasa de error de diarización) dejando que el sistema adivine la cantidad de hablantes y diciéndosela. Mientras más bajo, mejor.</p>
+          <p data-reveal>Probamos el sistema con 50 llamadas telefónicas en español del corpus CallHome, anotadas a mano. Medimos el DER (tasa de error de diarización) dejando que el sistema adivine la cantidad de hablantes y diciéndosela. Mientras más bajo, mejor. Con la versión actual, indicar la cantidad ya no mejora el promedio: ayuda solo cuando el sistema cuenta menos voces.</p>
           <p class="nota" data-reveal>Collar de 0,25 s; el habla superpuesta no se cuenta. Datos: CallHome Spanish (TalkBank), licencia CC BY-NC-SA 4.0.</p>
         </div>
         <div class="card eval-card" data-reveal>
           <div class="eval-bars">
             <p class="eval-titulo">Error de diarización (DER) · más bajo es mejor</p>
-            <div class="eval-row"><span>Automático</span><div class="eb"><i style="width:42.7%"></i></div><b>21,33 % <small>de error</small></b></div>
-            <div class="eval-row mejor"><span>Con la cantidad de hablantes</span><div class="eb"><i style="width:37.8%"></i></div><b>18,88 % <small>de error</small></b></div>
+            <div class="eval-row mejor"><span>Automático</span><div class="eb"><i style="width:31.9%"></i></div><b>15,95 % <small>de error</small></b></div>
+            <div class="eval-row"><span>Con la cantidad de hablantes</span><div class="eb"><i style="width:33.5%"></i></div><b>16,74 % <small>de error</small></b></div>
           </div>
           <div class="eval-kpis">
-            <div><strong>11,5 %</strong><span>menos error al indicar la cantidad</span></div>
-            <div><strong>15 / 50</strong><span>llamadas mejoran</span></div>
-            <div><strong>33 / 50</strong><span>veces que el conteo automático acierta</span></div>
+            <div><strong>52 %</strong><span>menos error que el método inicial (33,39 %)</span></div>
+            <div><strong>11,2 %</strong><span>error mediano por llamada</span></div>
+            <div><strong>37 / 50</strong><span>veces que el conteo automático acierta</span></div>
           </div>
         </div>
       </div>

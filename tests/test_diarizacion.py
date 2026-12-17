@@ -88,7 +88,7 @@ class DiarizacionTests(unittest.TestCase):
             ruta = Path(tmp) / 'silencio.wav'
             sf.write(ruta, np.zeros(32000), 16000)
             with patch.object(d, '_encoder') as encoder:
-                reporte = d.ejecutar_diarizacion(ruta)
+                reporte = d.ejecutar_diarizacion(ruta, segmentacion=False)
                 reporte_fijo = d.ejecutar_diarizacion(ruta, num_speakers=2)
             encoder.assert_not_called()
         self.assertEqual(reporte['hablantes_detectados'], 0)
@@ -105,7 +105,7 @@ class DiarizacionTests(unittest.TestCase):
             sf.write(ruta, np.ones(80000) * 0.1, 16000)
             with patch.object(d, '_intervalos_voz', return_value=[(0, 25600), (48000, 80000)]), patch.object(d, '_encoder') as encoder:
                 encoder.return_value.embed_utterance.side_effect = [np.array([1., 0.]), np.array([0., 1.])]
-                reporte = d.ejecutar_diarizacion(ruta)
+                reporte = d.ejecutar_diarizacion(ruta, segmentacion=False)
         self.assertEqual(reporte['hablantes_detectados'], 2)
         self.assertEqual(reporte['tiempo_total_voz_seg'], 3.6)
         self.assertEqual(reporte['tiempo_silencio_seg'], 1.4)
@@ -122,7 +122,7 @@ class DiarizacionTests(unittest.TestCase):
                 patch.object(d, '_intervalos_voz', return_value=[(0, 25600), (48000, 80000)]), \
                 patch.object(d, '_encoder') as encoder:
             encoder.return_value.embed_utterance.side_effect = [np.array([1., 0.]), np.array([0., 1.])]
-            reporte = d.ejecutar_diarizacion('ejemplo.wav', num_speakers=2)
+            reporte = d.ejecutar_diarizacion('ejemplo.wav', num_speakers=2, segmentacion=False)
         self.assertEqual(reporte['hablantes_solicitados'], 2)
         self.assertEqual(reporte['hablantes_detectados'], 2)
 
@@ -229,7 +229,7 @@ class DiarizacionTests(unittest.TestCase):
                 patch.object(d, '_agrupar', wraps=d._agrupar) as agrupar, \
                 patch.object(d, '_encoder') as encoder:
             encoder.return_value.embed_utterance.side_effect = [np.array([1., 0.]), np.array([0., 1.])]
-            reporte = d.ejecutar_diarizacion('ejemplo.wav')
+            reporte = d.ejecutar_diarizacion('ejemplo.wav', segmentacion=False)
         self.assertEqual(agrupar.call_args.kwargs['estrategia'], 'espectral')
         self.assertIn('jerárquico (pocas huellas', reporte['metodo'])
 

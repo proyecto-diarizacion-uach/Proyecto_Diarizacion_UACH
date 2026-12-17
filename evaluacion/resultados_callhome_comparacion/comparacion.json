@@ -1,15 +1,15 @@
 {
   "resumen": {
     "audios": 50,
-    "der_global_sin_ayuda_pct": 21.33,
-    "der_global_con_ayuda_pct": 18.88,
-    "aciertos_cantidad_sin_ayuda": 33,
-    "der_mediano_sin_ayuda_pct": 14.809999999999999,
-    "der_mediano_con_ayuda_pct": 13.715,
-    "audios_que_mejoran": 15,
-    "audios_iguales": 24,
+    "der_global_sin_ayuda_pct": 15.95,
+    "der_global_con_ayuda_pct": 16.74,
+    "aciertos_cantidad_sin_ayuda": 37,
+    "der_mediano_sin_ayuda_pct": 11.235,
+    "der_mediano_con_ayuda_pct": 10.485,
+    "audios_que_mejoran": 5,
+    "audios_iguales": 34,
     "audios_que_empeoran": 11,
-    "mejora_media_puntos": 2.84
+    "mejora_media_puntos": -0.8
   },
   "audios": [
     {
@@ -17,11 +17,11 @@
       "voces_reales": 4,
       "voces_sin_ayuda": 4,
       "voces_con_ayuda": 4,
-      "der_sin_ayuda_pct": 16.28,
-      "der_con_ayuda_pct": 16.6,
-      "mejora_puntos": -0.32,
-      "confusion_sin_ayuda_seg": 24.23,
-      "confusion_con_ayuda_seg": 25.22
+      "der_sin_ayuda_pct": 13.66,
+      "der_con_ayuda_pct": 14.18,
+      "mejora_puntos": -0.52,
+      "confusion_sin_ayuda_seg": 16.03,
+      "confusion_con_ayuda_seg": 17.66
     },
     {
       "audio": "CallHome 003",
@@ -37,112 +37,112 @@
     {
       "audio": "CallHome 004",
       "voces_reales": 3,
-      "voces_sin_ayuda": 1,
+      "voces_sin_ayuda": 3,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 43.42,
-      "der_con_ayuda_pct": 12.62,
-      "mejora_puntos": 30.8,
-      "confusion_sin_ayuda_seg": 119.0,
-      "confusion_con_ayuda_seg": 20.02
+      "der_sin_ayuda_pct": 10.72,
+      "der_con_ayuda_pct": 10.82,
+      "mejora_puntos": -0.1,
+      "confusion_sin_ayuda_seg": 13.91,
+      "confusion_con_ayuda_seg": 14.26
     },
     {
       "audio": "CallHome 005",
       "voces_reales": 3,
       "voces_sin_ayuda": 3,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 24.77,
-      "der_con_ayuda_pct": 23.62,
-      "mejora_puntos": 1.15,
-      "confusion_sin_ayuda_seg": 45.5,
-      "confusion_con_ayuda_seg": 41.86
+      "der_sin_ayuda_pct": 16.08,
+      "der_con_ayuda_pct": 16.27,
+      "mejora_puntos": -0.19,
+      "confusion_sin_ayuda_seg": 18.1,
+      "confusion_con_ayuda_seg": 18.69
     },
     {
       "audio": "CallHome 006",
       "voces_reales": 3,
       "voces_sin_ayuda": 3,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 8.4,
-      "der_con_ayuda_pct": 7.72,
-      "mejora_puntos": 0.68,
-      "confusion_sin_ayuda_seg": 19.57,
-      "confusion_con_ayuda_seg": 17.19
+      "der_sin_ayuda_pct": 4.94,
+      "der_con_ayuda_pct": 4.83,
+      "mejora_puntos": 0.11,
+      "confusion_sin_ayuda_seg": 7.53,
+      "confusion_con_ayuda_seg": 7.16
     },
     {
       "audio": "CallHome 007",
       "voces_reales": 3,
       "voces_sin_ayuda": 3,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 7.81,
-      "der_con_ayuda_pct": 8.91,
-      "mejora_puntos": -1.1,
-      "confusion_sin_ayuda_seg": 19.86,
-      "confusion_con_ayuda_seg": 24.09
+      "der_sin_ayuda_pct": 8.32,
+      "der_con_ayuda_pct": 8.3,
+      "mejora_puntos": 0.02,
+      "confusion_sin_ayuda_seg": 21.84,
+      "confusion_con_ayuda_seg": 21.75
     },
     {
       "audio": "CallHome 008",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 8.6,
-      "der_con_ayuda_pct": 8.32,
-      "mejora_puntos": 0.28,
-      "confusion_sin_ayuda_seg": 4.59,
-      "confusion_con_ayuda_seg": 4.02
+      "der_sin_ayuda_pct": 8.43,
+      "der_con_ayuda_pct": 8.43,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 4.24,
+      "confusion_con_ayuda_seg": 4.24
     },
     {
       "audio": "CallHome 010",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 15.08,
-      "der_con_ayuda_pct": 16.01,
-      "mejora_puntos": -0.93,
-      "confusion_sin_ayuda_seg": 16.72,
-      "confusion_con_ayuda_seg": 18.22
+      "der_sin_ayuda_pct": 8.3,
+      "der_con_ayuda_pct": 8.77,
+      "mejora_puntos": -0.47,
+      "confusion_sin_ayuda_seg": 5.79,
+      "confusion_con_ayuda_seg": 6.54
     },
     {
       "audio": "CallHome 011",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 8.15,
-      "der_con_ayuda_pct": 8.15,
+      "der_sin_ayuda_pct": 7.77,
+      "der_con_ayuda_pct": 7.77,
       "mejora_puntos": 0.0,
-      "confusion_sin_ayuda_seg": 7.67,
-      "confusion_con_ayuda_seg": 7.67
+      "confusion_sin_ayuda_seg": 6.11,
+      "confusion_con_ayuda_seg": 6.11
     },
     {
       "audio": "CallHome 012",
       "voces_reales": 5,
-      "voces_sin_ayuda": 1,
+      "voces_sin_ayuda": 3,
       "voces_con_ayuda": 5,
-      "der_sin_ayuda_pct": 46.39,
-      "der_con_ayuda_pct": 31.01,
-      "mejora_puntos": 15.38,
-      "confusion_sin_ayuda_seg": 94.56,
-      "confusion_con_ayuda_seg": 60.79
+      "der_sin_ayuda_pct": 15.53,
+      "der_con_ayuda_pct": 29.56,
+      "mejora_puntos": -14.03,
+      "confusion_sin_ayuda_seg": 26.79,
+      "confusion_con_ayuda_seg": 57.6
     },
     {
       "audio": "CallHome 013",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 16.66,
-      "der_con_ayuda_pct": 16.55,
-      "mejora_puntos": 0.11,
-      "confusion_sin_ayuda_seg": 26.43,
-      "confusion_con_ayuda_seg": 26.15
+      "der_sin_ayuda_pct": 13.2,
+      "der_con_ayuda_pct": 13.42,
+      "mejora_puntos": -0.22,
+      "confusion_sin_ayuda_seg": 17.11,
+      "confusion_con_ayuda_seg": 17.69
     },
     {
       "audio": "CallHome 014",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 10.26,
-      "der_con_ayuda_pct": 10.38,
-      "mejora_puntos": -0.12,
-      "confusion_sin_ayuda_seg": 20.09,
-      "confusion_con_ayuda_seg": 20.5
+      "der_sin_ayuda_pct": 7.0,
+      "der_con_ayuda_pct": 7.0,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 8.51,
+      "confusion_con_ayuda_seg": 8.51
     },
     {
       "audio": "CallHome 015",
@@ -150,76 +150,76 @@
       "voces_sin_ayuda": 1,
       "voces_con_ayuda": 3,
       "der_sin_ayuda_pct": 45.52,
-      "der_con_ayuda_pct": 54.19,
-      "mejora_puntos": -8.67,
+      "der_con_ayuda_pct": 54.34,
+      "mejora_puntos": -8.82,
       "confusion_sin_ayuda_seg": 150.85,
-      "confusion_con_ayuda_seg": 183.8
+      "confusion_con_ayuda_seg": 184.38
     },
     {
       "audio": "CallHome 016",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 14.42,
-      "der_con_ayuda_pct": 13.61,
-      "mejora_puntos": 0.81,
-      "confusion_sin_ayuda_seg": 24.42,
-      "confusion_con_ayuda_seg": 21.27
+      "der_sin_ayuda_pct": 10.61,
+      "der_con_ayuda_pct": 10.61,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 9.64,
+      "confusion_con_ayuda_seg": 9.64
     },
     {
       "audio": "CallHome 017",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 7.86,
-      "der_con_ayuda_pct": 7.82,
-      "mejora_puntos": 0.04,
-      "confusion_sin_ayuda_seg": 12.95,
-      "confusion_con_ayuda_seg": 12.82
+      "der_sin_ayuda_pct": 6.45,
+      "der_con_ayuda_pct": 6.45,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 7.9,
+      "confusion_con_ayuda_seg": 7.9
     },
     {
       "audio": "CallHome 019",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 7.62,
-      "der_con_ayuda_pct": 7.44,
-      "mejora_puntos": 0.18,
-      "confusion_sin_ayuda_seg": 21.66,
-      "confusion_con_ayuda_seg": 21.0
+      "der_sin_ayuda_pct": 3.14,
+      "der_con_ayuda_pct": 3.14,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 5.36,
+      "confusion_con_ayuda_seg": 5.36
     },
     {
       "audio": "CallHome 020",
       "voces_reales": 7,
       "voces_sin_ayuda": 7,
       "voces_con_ayuda": 7,
-      "der_sin_ayuda_pct": 28.34,
-      "der_con_ayuda_pct": 28.97,
-      "mejora_puntos": -0.63,
-      "confusion_sin_ayuda_seg": 65.12,
-      "confusion_con_ayuda_seg": 66.88
+      "der_sin_ayuda_pct": 23.16,
+      "der_con_ayuda_pct": 26.38,
+      "mejora_puntos": -3.22,
+      "confusion_sin_ayuda_seg": 50.62,
+      "confusion_con_ayuda_seg": 59.64
     },
     {
       "audio": "CallHome 021",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 15.88,
-      "der_con_ayuda_pct": 15.83,
-      "mejora_puntos": 0.05,
-      "confusion_sin_ayuda_seg": 14.32,
-      "confusion_con_ayuda_seg": 14.14
+      "der_sin_ayuda_pct": 14.66,
+      "der_con_ayuda_pct": 14.66,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 10.29,
+      "confusion_con_ayuda_seg": 10.29
     },
     {
       "audio": "CallHome 022",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 12.04,
-      "der_con_ayuda_pct": 12.89,
-      "mejora_puntos": -0.85,
-      "confusion_sin_ayuda_seg": 10.64,
-      "confusion_con_ayuda_seg": 13.94
+      "der_sin_ayuda_pct": 10.34,
+      "der_con_ayuda_pct": 10.36,
+      "mejora_puntos": -0.02,
+      "confusion_sin_ayuda_seg": 4.03,
+      "confusion_con_ayuda_seg": 4.13
     },
     {
       "audio": "CallHome 023",
@@ -235,68 +235,68 @@
     {
       "audio": "CallHome 024",
       "voces_reales": 3,
-      "voces_sin_ayuda": 1,
+      "voces_sin_ayuda": 3,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 44.53,
-      "der_con_ayuda_pct": 29.78,
-      "mejora_puntos": 14.75,
-      "confusion_sin_ayuda_seg": 118.24,
-      "confusion_con_ayuda_seg": 70.49
+      "der_sin_ayuda_pct": 27.62,
+      "der_con_ayuda_pct": 27.39,
+      "mejora_puntos": 0.23,
+      "confusion_sin_ayuda_seg": 63.5,
+      "confusion_con_ayuda_seg": 62.76
     },
     {
       "audio": "CallHome 025",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 13.63,
-      "der_con_ayuda_pct": 13.83,
-      "mejora_puntos": -0.2,
-      "confusion_sin_ayuda_seg": 33.38,
-      "confusion_con_ayuda_seg": 34.04
+      "der_sin_ayuda_pct": 8.25,
+      "der_con_ayuda_pct": 8.31,
+      "mejora_puntos": -0.06,
+      "confusion_sin_ayuda_seg": 15.08,
+      "confusion_con_ayuda_seg": 15.29
     },
     {
       "audio": "CallHome 026",
       "voces_reales": 5,
-      "voces_sin_ayuda": 1,
+      "voces_sin_ayuda": 3,
       "voces_con_ayuda": 5,
-      "der_sin_ayuda_pct": 55.89,
+      "der_sin_ayuda_pct": 26.16,
       "der_con_ayuda_pct": 16.23,
-      "mejora_puntos": 39.66,
-      "confusion_sin_ayuda_seg": 151.23,
-      "confusion_con_ayuda_seg": 31.41
+      "mejora_puntos": 9.93,
+      "confusion_sin_ayuda_seg": 61.41,
+      "confusion_con_ayuda_seg": 31.42
     },
     {
       "audio": "CallHome 027",
       "voces_reales": 3,
-      "voces_sin_ayuda": 1,
+      "voces_sin_ayuda": 2,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 33.31,
-      "der_con_ayuda_pct": 10.05,
-      "mejora_puntos": 23.26,
-      "confusion_sin_ayuda_seg": 113.55,
-      "confusion_con_ayuda_seg": 16.42
+      "der_sin_ayuda_pct": 14.63,
+      "der_con_ayuda_pct": 8.14,
+      "mejora_puntos": 6.49,
+      "confusion_sin_ayuda_seg": 35.57,
+      "confusion_con_ayuda_seg": 8.46
     },
     {
       "audio": "CallHome 030",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 14.54,
-      "der_con_ayuda_pct": 14.14,
-      "mejora_puntos": 0.4,
-      "confusion_sin_ayuda_seg": 19.36,
-      "confusion_con_ayuda_seg": 17.86
+      "der_sin_ayuda_pct": 11.98,
+      "der_con_ayuda_pct": 11.98,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 9.84,
+      "confusion_con_ayuda_seg": 9.84
     },
     {
       "audio": "CallHome 032",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 9.62,
-      "der_con_ayuda_pct": 9.87,
-      "mejora_puntos": -0.25,
-      "confusion_sin_ayuda_seg": 22.95,
-      "confusion_con_ayuda_seg": 23.92
+      "der_sin_ayuda_pct": 4.68,
+      "der_con_ayuda_pct": 4.68,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 3.73,
+      "confusion_con_ayuda_seg": 3.73
     },
     {
       "audio": "CallHome 033",
@@ -304,43 +304,43 @@
       "voces_sin_ayuda": 1,
       "voces_con_ayuda": 2,
       "der_sin_ayuda_pct": 40.29,
-      "der_con_ayuda_pct": 10.79,
-      "mejora_puntos": 29.5,
+      "der_con_ayuda_pct": 8.84,
+      "mejora_puntos": 31.45,
       "confusion_sin_ayuda_seg": 136.03,
-      "confusion_con_ayuda_seg": 28.86
+      "confusion_con_ayuda_seg": 21.77
     },
     {
       "audio": "CallHome 034",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 6.59,
-      "der_con_ayuda_pct": 6.61,
-      "mejora_puntos": -0.02,
-      "confusion_sin_ayuda_seg": 13.83,
-      "confusion_con_ayuda_seg": 13.88
+      "der_sin_ayuda_pct": 5.15,
+      "der_con_ayuda_pct": 5.15,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 7.78,
+      "confusion_con_ayuda_seg": 7.78
     },
     {
       "audio": "CallHome 035",
       "voces_reales": 3,
-      "voces_sin_ayuda": 1,
+      "voces_sin_ayuda": 2,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 17.63,
-      "der_con_ayuda_pct": 31.44,
-      "mejora_puntos": -13.81,
-      "confusion_sin_ayuda_seg": 55.7,
-      "confusion_con_ayuda_seg": 109.1
+      "der_sin_ayuda_pct": 6.69,
+      "der_con_ayuda_pct": 32.04,
+      "mejora_puntos": -25.35,
+      "confusion_sin_ayuda_seg": 13.39,
+      "confusion_con_ayuda_seg": 111.41
     },
     {
       "audio": "CallHome 036",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 5.34,
-      "der_con_ayuda_pct": 5.34,
+      "der_sin_ayuda_pct": 3.06,
+      "der_con_ayuda_pct": 3.06,
       "mejora_puntos": 0.0,
-      "confusion_sin_ayuda_seg": 12.03,
-      "confusion_con_ayuda_seg": 12.03
+      "confusion_sin_ayuda_seg": 2.59,
+      "confusion_con_ayuda_seg": 2.59
     },
     {
       "audio": "CallHome 037",
@@ -348,164 +348,164 @@
       "voces_sin_ayuda": 1,
       "voces_con_ayuda": 2,
       "der_sin_ayuda_pct": 13.79,
-      "der_con_ayuda_pct": 22.3,
-      "mejora_puntos": -8.51,
+      "der_con_ayuda_pct": 17.21,
+      "mejora_puntos": -3.42,
       "confusion_sin_ayuda_seg": 42.85,
-      "confusion_con_ayuda_seg": 73.38
+      "confusion_con_ayuda_seg": 55.11
     },
     {
       "audio": "CallHome 038",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 18.99,
-      "der_con_ayuda_pct": 15.92,
-      "mejora_puntos": 3.07,
-      "confusion_sin_ayuda_seg": 44.52,
-      "confusion_con_ayuda_seg": 32.36
+      "der_sin_ayuda_pct": 11.75,
+      "der_con_ayuda_pct": 11.93,
+      "mejora_puntos": -0.18,
+      "confusion_sin_ayuda_seg": 15.82,
+      "confusion_con_ayuda_seg": 16.53
     },
     {
       "audio": "CallHome 039",
       "voces_reales": 2,
-      "voces_sin_ayuda": 1,
+      "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 49.36,
-      "der_con_ayuda_pct": 26.65,
-      "mejora_puntos": 22.71,
-      "confusion_sin_ayuda_seg": 52.97,
-      "confusion_con_ayuda_seg": 11.71
+      "der_sin_ayuda_pct": 23.58,
+      "der_con_ayuda_pct": 24.14,
+      "mejora_puntos": -0.56,
+      "confusion_sin_ayuda_seg": 6.13,
+      "confusion_con_ayuda_seg": 7.16
     },
     {
       "audio": "CallHome 040",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 22.43,
-      "der_con_ayuda_pct": 22.61,
-      "mejora_puntos": -0.18,
-      "confusion_sin_ayuda_seg": 10.1,
-      "confusion_con_ayuda_seg": 10.42
+      "der_sin_ayuda_pct": 20.91,
+      "der_con_ayuda_pct": 20.8,
+      "mejora_puntos": 0.11,
+      "confusion_sin_ayuda_seg": 7.38,
+      "confusion_con_ayuda_seg": 7.17
     },
     {
       "audio": "CallHome 041",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 8.9,
-      "der_con_ayuda_pct": 8.02,
-      "mejora_puntos": 0.88,
-      "confusion_sin_ayuda_seg": 22.97,
-      "confusion_con_ayuda_seg": 19.69
+      "der_sin_ayuda_pct": 4.3,
+      "der_con_ayuda_pct": 4.37,
+      "mejora_puntos": -0.07,
+      "confusion_sin_ayuda_seg": 5.83,
+      "confusion_con_ayuda_seg": 6.09
     },
     {
       "audio": "CallHome 042",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 9.5,
-      "der_con_ayuda_pct": 9.14,
-      "mejora_puntos": 0.36,
-      "confusion_sin_ayuda_seg": 13.26,
-      "confusion_con_ayuda_seg": 11.81
+      "der_sin_ayuda_pct": 8.26,
+      "der_con_ayuda_pct": 8.32,
+      "mejora_puntos": -0.06,
+      "confusion_sin_ayuda_seg": 8.21,
+      "confusion_con_ayuda_seg": 8.46
     },
     {
       "audio": "CallHome 043",
       "voces_reales": 5,
       "voces_sin_ayuda": 4,
       "voces_con_ayuda": 5,
-      "der_sin_ayuda_pct": 18.83,
-      "der_con_ayuda_pct": 16.44,
-      "mejora_puntos": 2.39,
-      "confusion_sin_ayuda_seg": 41.3,
-      "confusion_con_ayuda_seg": 33.79
+      "der_sin_ayuda_pct": 17.39,
+      "der_con_ayuda_pct": 13.77,
+      "mejora_puntos": 3.62,
+      "confusion_sin_ayuda_seg": 36.77,
+      "confusion_con_ayuda_seg": 25.39
     },
     {
       "audio": "CallHome 044",
       "voces_reales": 4,
       "voces_sin_ayuda": 3,
       "voces_con_ayuda": 4,
-      "der_sin_ayuda_pct": 8.94,
-      "der_con_ayuda_pct": 9.47,
-      "mejora_puntos": -0.53,
-      "confusion_sin_ayuda_seg": 18.31,
-      "confusion_con_ayuda_seg": 19.8
+      "der_sin_ayuda_pct": 8.09,
+      "der_con_ayuda_pct": 9.24,
+      "mejora_puntos": -1.15,
+      "confusion_sin_ayuda_seg": 15.94,
+      "confusion_con_ayuda_seg": 19.17
     },
     {
       "audio": "CallHome 045",
       "voces_reales": 3,
-      "voces_sin_ayuda": 1,
+      "voces_sin_ayuda": 3,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 51.35,
-      "der_con_ayuda_pct": 27.01,
-      "mejora_puntos": 24.34,
-      "confusion_sin_ayuda_seg": 159.69,
-      "confusion_con_ayuda_seg": 78.21
+      "der_sin_ayuda_pct": 25.09,
+      "der_con_ayuda_pct": 25.53,
+      "mejora_puntos": -0.44,
+      "confusion_sin_ayuda_seg": 71.76,
+      "confusion_con_ayuda_seg": 73.24
     },
     {
       "audio": "CallHome 046",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 10.24,
-      "der_con_ayuda_pct": 9.91,
-      "mejora_puntos": 0.33,
-      "confusion_sin_ayuda_seg": 24.27,
-      "confusion_con_ayuda_seg": 23.15
+      "der_sin_ayuda_pct": 8.74,
+      "der_con_ayuda_pct": 8.74,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 19.26,
+      "confusion_con_ayuda_seg": 19.26
     },
     {
       "audio": "CallHome 047",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 13.95,
-      "der_con_ayuda_pct": 13.82,
-      "mejora_puntos": 0.13,
-      "confusion_sin_ayuda_seg": 33.12,
-      "confusion_con_ayuda_seg": 32.63
+      "der_sin_ayuda_pct": 9.39,
+      "der_con_ayuda_pct": 9.39,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 16.37,
+      "confusion_con_ayuda_seg": 16.37
     },
     {
       "audio": "CallHome 048",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 7.93,
-      "der_con_ayuda_pct": 8.13,
-      "mejora_puntos": -0.2,
-      "confusion_sin_ayuda_seg": 12.31,
-      "confusion_con_ayuda_seg": 12.97
+      "der_sin_ayuda_pct": 6.97,
+      "der_con_ayuda_pct": 6.97,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 9.26,
+      "confusion_con_ayuda_seg": 9.26
     },
     {
       "audio": "CallHome 049",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 10.84,
-      "der_con_ayuda_pct": 10.76,
-      "mejora_puntos": 0.08,
-      "confusion_sin_ayuda_seg": 27.59,
-      "confusion_con_ayuda_seg": 27.34
+      "der_sin_ayuda_pct": 10.08,
+      "der_con_ayuda_pct": 10.08,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 25.05,
+      "confusion_con_ayuda_seg": 25.05
     },
     {
       "audio": "CallHome 050",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 72.11,
-      "der_con_ayuda_pct": 72.18,
-      "mejora_puntos": -0.07,
-      "confusion_sin_ayuda_seg": 35.16,
-      "confusion_con_ayuda_seg": 35.36
+      "der_sin_ayuda_pct": 67.11,
+      "der_con_ayuda_pct": 67.11,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 20.83,
+      "confusion_con_ayuda_seg": 20.83
     },
     {
       "audio": "CallHome 051",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 13.07,
-      "der_con_ayuda_pct": 12.9,
-      "mejora_puntos": 0.17,
-      "confusion_sin_ayuda_seg": 35.95,
-      "confusion_con_ayuda_seg": 35.32
+      "der_sin_ayuda_pct": 15.53,
+      "der_con_ayuda_pct": 15.15,
+      "mejora_puntos": 0.38,
+      "confusion_sin_ayuda_seg": 45.0,
+      "confusion_con_ayuda_seg": 43.61
     },
     {
       "audio": "CallHome 052",
@@ -523,44 +523,44 @@
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 15.5,
-      "der_con_ayuda_pct": 15.64,
-      "mejora_puntos": -0.14,
-      "confusion_sin_ayuda_seg": 27.26,
-      "confusion_con_ayuda_seg": 27.84
+      "der_sin_ayuda_pct": 11.95,
+      "der_con_ayuda_pct": 11.95,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 12.68,
+      "confusion_con_ayuda_seg": 12.68
     },
     {
       "audio": "CallHome 054",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 7.49,
-      "der_con_ayuda_pct": 7.36,
-      "mejora_puntos": 0.13,
-      "confusion_sin_ayuda_seg": 9.99,
-      "confusion_con_ayuda_seg": 9.75
+      "der_sin_ayuda_pct": 4.57,
+      "der_con_ayuda_pct": 4.57,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 4.52,
+      "confusion_con_ayuda_seg": 4.52
     },
     {
       "audio": "CallHome 055",
       "voces_reales": 2,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 2,
-      "der_sin_ayuda_pct": 10.88,
-      "der_con_ayuda_pct": 10.94,
-      "mejora_puntos": -0.06,
-      "confusion_sin_ayuda_seg": 22.68,
-      "confusion_con_ayuda_seg": 22.91
+      "der_sin_ayuda_pct": 8.94,
+      "der_con_ayuda_pct": 8.94,
+      "mejora_puntos": 0.0,
+      "confusion_sin_ayuda_seg": 15.52,
+      "confusion_con_ayuda_seg": 15.52
     },
     {
       "audio": "CallHome 056",
       "voces_reales": 3,
       "voces_sin_ayuda": 2,
       "voces_con_ayuda": 3,
-      "der_sin_ayuda_pct": 19.42,
-      "der_con_ayuda_pct": 8.98,
-      "mejora_puntos": 10.44,
-      "confusion_sin_ayuda_seg": 53.86,
-      "confusion_con_ayuda_seg": 16.96
+      "der_sin_ayuda_pct": 17.72,
+      "der_con_ayuda_pct": 7.45,
+      "mejora_puntos": 10.27,
+      "confusion_sin_ayuda_seg": 47.88,
+      "confusion_con_ayuda_seg": 11.56
     }
   ]
 }

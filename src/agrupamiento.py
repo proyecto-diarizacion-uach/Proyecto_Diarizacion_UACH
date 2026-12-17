@@ -11,7 +11,7 @@ VECINOS_ESPECTRAL = 10  # Vecinas mínimas que conserva cada huella en la afinid
 FUSION_ESPECTRAL = 0.15  # Distancia coseno mínima entre huellas promedio de voces distintas.
 # Si la mayor brecha indica una sola voz, se prueba la mejor brecha de 2 o más
 # cuando alcanza esta fracción de la primera (la fusión decide si es la misma
-# persona). Ajustado con 20 llamadas CallHome; una sola persona no se divide.
+# persona). Ajustado con 20 llamadas CallHome y validado con las otras 30.
 RELACION_BRECHA = 0.75
 
 
